@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ever Derma Clinic – طنطا | نموذج تجريبي</title>
+<meta name="description" content="Ever Derma Clinic – الجلدية والتجميل والليزر في طنطا. احجزي على واتساب.">
+<style>
+  :root{
+    --bg:#f6f8f9; --white:#ffffff; --ink:#14212b; --ink-2:#5a6b76;
+    --teal:#0f6b6b; --teal-2:#12857f; --mint:#e6f2f0; --line:rgba(20,33,43,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  .demo-bar{background:#e9eef0;color:#4a5a64;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+  .demo-bar b{color:var(--teal)}
+
+  header.hero{
+    background:linear-gradient(180deg,#ffffff 0%, #f2f7f7 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{padding-block:32px 38px;display:grid;gap:24px}
+  .topline{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--teal);font-weight:700;letter-spacing:.5px}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 0 4px rgba(18,133,127,.15)}
+  h1{font-size:clamp(23px,6.4vw,32px);line-height:1.4;margin:14px 0 0;font-weight:800;letter-spacing:-.3px;overflow-wrap:break-word}
+  h1 small{display:block;font-size:15px;font-weight:600;color:var(--ink-2);margin-top:8px;letter-spacing:0}
+  .lede{font-size:15px;color:var(--ink-2);max-width:46ch;margin:14px 0 0}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .cta-row .btn{flex:1 1 180px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 18px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;max-width:100%;white-space:normal;text-align:center}
+  .btn-main{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(15,107,107,.22)}
+  .btn-line{border-color:rgba(20,33,43,.16);background:#fff;color:var(--ink)}
+  .btn:active{transform:translateY(1px)}
+
+  .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .trust span{font-size:12.5px;color:#3f545f;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+
+  section{padding:34px 0}
+  .sec-head{margin-bottom:16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  h2{font-size:23px;margin:0;font-weight:800;letter-spacing:-.2px}
+  .sec-note{font-size:12.5px;color:var(--ink-2)}
+
+  .grid{display:grid;gap:12px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .svc h3{font-size:16.5px;margin:0 0 6px;font-weight:700}
+  .svc p{margin:0;font-size:13.6px;color:var(--ink-2)}
+  .svc .en{display:block;font-size:11.5px;letter-spacing:1.2px;color:var(--teal);font-weight:700;margin-bottom:6px}
+
+  .branch{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px}
+  .branch b{font-size:15.5px}
+  .branch span{font-size:13.5px;color:var(--ink-2)}
+  .branch .tag{font-size:11.5px;color:var(--teal);background:var(--mint);border-radius:6px;padding:2px 8px;justify-self:start;font-weight:700}
+
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .step i{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+  .step p{margin:0;font-size:14px}
+
+  .contact{background:#0f1e26;color:#eaf1f2;border-radius:18px;padding:24px 20px}
+  .contact h2{color:#fff;font-size:21px;margin:0 0 14px}
+  .nums{display:grid;gap:8px;margin-bottom:16px}
+  .num{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 14px;font-size:15px}
+  .num span{font-size:12.5px;color:#a9c2c6}
+  .num bdi{font-weight:700;letter-spacing:.4px;direction:ltr}
+
+  footer{padding:26px 0 92px;text-align:center;font-size:12.5px;color:var(--ink-2)}
+  footer strong{color:var(--teal)}
+
+  .book-bar{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .book-bar p{margin:0;font-size:12.5px;color:var(--ink-2)}
+  .book-bar .btn{min-height:44px;padding:11px 18px;font-size:14px}
+
+  @media (min-width:760px){
+    .hero-inner{padding-block:56px 60px;max-width:780px;margin:0 auto}
+    h1{font-size:46px}
+    .lede{font-size:16.5px}
+    section{padding:48px 0}
+    h2{font-size:27px}
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    footer{padding-bottom:40px}
+    .book-bar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">نموذج تجريبي من <b>بنيان</b> — الصفحة دي عرض تصميم وليست الموقع الرسمي للعيادة</div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="topline"><span class="pulse"></span> EVER DERMA CLINIC · طنطا</div>
+      <h1>الجلدية والتجميل والليزر
+        <small>عيادة متخصصة في الجلدية والتجميل والليزر — فرعين في طنطا</small>
+      </h1>
+      <p class="lede">تشخيص صح قبل أي جلسة، وخطة علاج على حسب حالة البشرة — في فرعين في طنطا.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="https://wa.me/20105057799?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20Ever%20Derma" target="_blank" rel="noopener">احجزي استشارة على واتساب</a>
+        <a class="btn btn-line" href="tel:+201112979640">اتصلي بالعيادة</a>
+      </div>
+      <div class="trust">
+        <span>تشخيص قبل العلاج</span>
+        <span>جلدية · تجميل · ليزر</span>
+        <span>فرعين في طنطا</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الخدمات</h2>
+      <span class="sec-note">الخدمات اللي العيادة بتنزلها في بوستاتها</span>
+    </div>
+    <div class="grid">
+      <article class="svc">
+        <span class="en">BIOSTIMULATOR</span>
+        <h3>جلسة BioStimulator</h3>
+        <p>جلسة لاستعادة حيوية البشرة وتماسكها، بإشراقة طبيعية.</p>
+      </article>
+      <article class="svc">
+        <span class="en">PN SKIN BOOSTER</span>
+        <h3>جلسة PN Skin Booster</h3>
+        <p>ترطيب عميق للبشرة، تحسين مرونتها، واستعادة إشراقتها الطبيعية.</p>
+      </article>
+      <article class="svc">
+        <span class="en">FACIAL ASSESSMENT</span>
+        <h3>تقييم ملامح الوجه</h3>
+        <p>تقييم لعدم تماثل الوجه وتحديد السبب، وهل محتاجة تدخل تجميلي ولا لأ — بهدف التوازن والحفاظ على الملامح الطبيعية.</p>
+      </article>
+      <article class="svc">
+        <span class="en">DERMATOLOGY &amp; LASER</span>
+        <h3>الأمراض الجلدية والليزر</h3>
+        <p>تخصص العيادة: تشخيص وعلاج مشاكل البشرة والليزر، بعد استشارة تحدد الخطة المناسبة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><h2>الفروع</h2><span class="sec-note">فرعين في طنطا</span></div>
+    <div class="grid">
+      <div class="branch">
+        <span class="tag">الفرع الأول</span>
+        <b>توت عنخ آمون مع المؤيد – 112</b>
+        <span>أمام مدرسة الجيل المسلم.</span>
+      </div>
+      <div class="branch">
+        <span class="tag">الفرع الثاني</span>
+        <b>آخر شارع سعيد – برج الصفوة</b>
+        <span>بجوار كازيون، الدور الأول.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>الحجز في 3 خطوات</h2></div>
+    <div class="steps">
+      <div class="step"><i>1</i><p>دوسي «احجزي استشارة على واتساب» وهيفتح شات مع العيادة.</p></div>
+      <div class="step"><i>2</i><p>اكتبي المشكلة والفرع اللي يناسبك، والعيادة تأكدلك الميعاد.</p></div>
+      <div class="step"><i>3</i><p>الاستشارة تحدد الخطة، وبعدها الجلسات المناسبة لحالتك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <h2>الحجز والتواصل</h2>
+      <div class="nums">
+        <a class="num" href="https://wa.me/20105057799" target="_blank" rel="noopener"><span>واتساب</span><bdi>01050557799</bdi></a>
+        <a class="num" href="tel:+201112979640"><span>موبايل</span><bdi>01112979640</bdi></a>
+        <a class="num" href="tel:+20403235535"><span>أرضي</span><bdi>0403235535</bdi></a>
+      </div>
+      <a class="btn btn-main" href="https://wa.me/20105057799?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20Ever%20Derma" target="_blank" rel="noopener">احجزي استشارة على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>نموذج تجريبي من <strong>بنيان</strong> — الاسم والعنوانين والأرقام والخدمات كلها من بوستات العيادة المنشورة. الصفحة مش الموقع الرسمي، والأسعار والمواعيد بتتأكد من العيادة على واتساب.</p>
+  </div>
+</footer>
+
+<div class="book-bar">
+  <p>Ever Derma Clinic<br><span style="opacity:.75">جلدية · تجميل · ليزر</span></p>
+  <a class="btn btn-main" href="https://wa.me/20105057799?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20Ever%20Derma" target="_blank" rel="noopener">احجزي استشارة</a>
+</div>
+
+</body>
+</html>
