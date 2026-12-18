@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مارمارينا بيوتي سنتر · طنطا — نموذج تجريبي من بنيان</title>
+<meta name="description" content="نموذج تجريبي لصفحة مركز تجميل: الخدمات والمواعيد والمكان، وزر حجز على واتساب. من بنيان.">
+<meta name="theme-color" content="#5C2437">
+<meta property="og:title" content="مارمارينا بيوتي سنتر · طنطا — نموذج تجريبي من بنيان">
+<meta property="og:description" content="الخدمات والمواعيد والمكان في صفحة واحدة، والحجز على واتساب.">
+<style>
+:root{
+  --plum:#5C2437; --plum-2:#7A3450; --rose:#C98A9E; --blush:#F7EDEE;
+  --cream:#FBF8F4; --gold:#B98F4E; --ink:#241A1D; --ink-2:#6B5A60; --line:#EADFD9;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;
+  line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif; font-weight:700; margin:0; line-height:1.35}
+a{color:inherit}
+.wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+
+.demo-bar{background:var(--plum); color:#fff; text-align:center; font-size:13px; padding:9px 16px; letter-spacing:.2px}
+.demo-bar b{color:#F2D9A8; font-weight:600}
+
+.top{position:sticky; top:0; z-index:5; background:rgba(251,248,244,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(6px)}
+.top-in{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 20px; max-width:1040px; margin:0 auto}
+.brand{display:flex; align-items:center; gap:10px}
+.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--blush);border:1px solid var(--line);display:grid;place-items:center;color:var(--plum);font-family:"Noto Naskh Arabic",serif;font-size:20px}
+.brand-name{font-family:"Noto Naskh Arabic",serif;font-size:19px;color:var(--plum);line-height:1.2}
+.brand-sub{font-size:11.5px;color:var(--ink-2);line-height:1.3}
+.nav{display:none; gap:22px; font-size:14.5px; color:var(--ink-2)}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--plum)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 20px; border-radius:999px; text-decoration:none; font-weight:600; font-size:15.5px; border:1px solid transparent; transition:.15s}
+.btn-wa{background:var(--plum); color:#fff}
+.btn-wa:hover{background:var(--plum-2)}
+.btn-ghost{background:transparent; color:var(--plum); border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--rose)}
+.top .btn{min-height:40px; padding:0 16px; font-size:14px}
+
+.hero{position:relative; overflow:hidden; padding:44px 0 36px; background:
+  radial-gradient(120% 90% at 85% 0%, #F4E3E6 0%, rgba(244,227,230,0) 60%),
+  radial-gradient(90% 80% at 0% 100%, #F6EFE2 0%, rgba(246,239,226,0) 55%),
+  var(--cream)}
+.hero-grid{display:grid; gap:26px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--plum); background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px}
+.hero h1{font-size:clamp(32px,8vw,54px); margin:16px 0 10px; color:var(--plum)}
+.hero p.lead{font-size:clamp(15.5px,4.2vw,18px); color:var(--ink-2); margin:0 0 22px; max-width:36ch}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px}
+.facts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px}
+.fact{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+.fact b{display:block; font-size:14.5px; color:var(--plum)}
+.fact span{font-size:13px; color:var(--ink-2)}
+.hero-art{position:relative; border-radius:22px; background:linear-gradient(160deg,#F3E1E5,#EBD6C6 60%,#F7EFE6); border:1px solid var(--line); min-height:260px; display:grid; place-items:center; overflow:hidden}
+.hero-art .mono{font-family:"Noto Naskh Arabic",serif; font-size:clamp(64px,18vw,120px); color:rgba(92,36,55,.16); line-height:1}
+.hero-art .note{position:absolute; inset-inline:16px; bottom:14px; text-align:center; font-size:12px; color:var(--ink-2)}
+
+section{padding:34px 0}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:6px}
+h2{font-size:clamp(23px,5.6vw,30px); color:var(--plum)}
+.sec-sub{color:var(--ink-2); font-size:14.5px; margin:0 0 20px}
+
+.services{display:grid; gap:12px; grid-template-columns:1fr}
+.svc{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:grid; gap:4px}
+.svc h3{font-size:17.5px; color:var(--ink)}
+.svc p{margin:0; font-size:14px; color:var(--ink-2); line-height:1.7}
+.svc .tag{font-size:12px; color:var(--gold); letter-spacing:.3px}
+
+.split{display:grid; gap:14px}
+.card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px}
+.card h3{font-size:18px; color:var(--plum); margin-bottom:8px}
+.hours{list-style:none; margin:0; padding:0; font-size:14.5px}
+.hours li{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line)}
+.hours li:last-child{border-bottom:0}
+.hours .k{color:var(--ink-2)}
+.hours .v{font-weight:600; font-variant-numeric:tabular-nums}
+.addr{font-size:14.5px; color:var(--ink-2); margin:0 0 14px}
+.addr b{color:var(--ink); font-weight:600}
+.tel{display:inline-flex; flex-direction:row-reverse; gap:8px; align-items:center; font-size:15px; color:var(--plum); text-decoration:none; font-variant-numeric:tabular-nums; direction:ltr}
+.tel + .tel{margin-top:8px}
+
+.about p{font-size:15.5px; color:var(--ink-2); margin:0 0 12px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+.chip{font-size:13px; color:var(--plum); background:var(--blush); border:1px solid var(--line); border-radius:999px; padding:5px 12px}
+
+.cta{background:linear-gradient(150deg,var(--plum),#7A3450); color:#fff; border-radius:22px; padding:28px 22px; text-align:center}
+.cta h2{color:#fff; margin-bottom:8px}
+.cta p{margin:0 auto 20px; max-width:44ch; color:rgba(255,255,255,.85); font-size:15px}
+.cta .btn{background:#fff; color:var(--plum)}
+.cta .btn:hover{background:#F7EDEE}
+.cta .fine{margin-top:14px; font-size:12.5px; color:rgba(255,255,255,.7)}
+
+footer{padding:30px 0 40px; border-top:1px solid var(--line); margin-top:10px}
+.foot{display:grid; gap:10px; font-size:13px; color:var(--ink-2)}
+.foot b{color:var(--plum)}
+.foot .mark{font-family:"Noto Naskh Arabic",serif; font-size:17px; color:var(--plum)}
+
+@media (min-width:720px){
+  .nav{display:flex}
+  .hero-grid{grid-template-columns:1.15fr .85fr; align-items:center; gap:40px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:420px}
+  .services{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1.1fr .9fr}
+  section{padding:44px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">نموذج تجريبي من <b>بنيان</b> — صفحة مقترحة للمركز، ومش الموقع الرسمي بتاعهم</div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-mark">م</div>
+      <div>
+        <div class="brand-name">مارمارينا</div>
+        <div class="brand-sub">بيوتي سنتر · طنطا</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#services">الخدمات</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#place">المكان</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/201149744744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF">احجزي على واتساب</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">مركز تجميل · طنطا</span>
+        <h1>كل حاجة لجمالك<br>في مكان واحد</h1>
+        <p class="lead">العناية بالشعر والبشرة، وتجهيز العرايس، والميكروبليدينج والنيلز — في مركز واحد في طنطا، والحجز على واتساب.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/201149744744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF">احجزي على واتساب</a>
+          <a class="btn btn-ghost" href="#services">شوفي الخدمات</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>١١ ص – ١١ م</b><span>كل يوم</span></div>
+          <div class="fact"><b>شارع المعتصم</b><span>طنطا، بين سعيد وحسان بن ثابت</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="mono">مرمرينا</div>
+        <div class="note">مكان صورة من شغل المركز</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2>الخدمات</h2></div>
+      <p class="sec-sub">دي الخدمات اللي المركز بيعرضها على صفحته. الأسعار مش منشورة — اسألي عليها على واتساب.</p>
+      <div class="services">
+        <article class="svc"><h3>تجهيز العرايس</h3><p>تجهيز كامل للعروسة، من أول الاستعداد لحد يوم الفرح.</p></article>
+        <article class="svc"><h3>ميكروبليدينج الحواجب</h3><p>رسمة حواجب بتفاصيل دقيقة تكمّل ملامح الوجه.</p></article>
+        <article class="svc"><h3>صبغات الشعر</h3><p>صبغة لون واحد، أو لونين في لوك واحد.</p></article>
+        <article class="svc"><h3>معالجة الشعر</h3><p>بروتين، كولاجين، فيلر، وكافيار — لشعر ناعم ولامع.</p></article>
+        <article class="svc"><h3>ديتوكس الشعر</h3><p>تنضيف عميق لفروة الرأس، مع تريتمنت تشي.</p></article>
+        <article class="svc"><h3>حمام مغربي</h3><p>تكبيس وتنظيف كامل للجسم بمنتجات مغربية طبيعية.</p></article>
+        <article class="svc"><h3>العناية بالبشرة</h3><p>تنظيف كامل للبشرة وتوريض الشفايف.</p></article>
+        <article class="svc"><h3>النيلز</h3><p>أشكال وستايلات مختلفة للأظافر.</p></article>
+        <article class="svc"><h3>رسم الحنة</h3><p>حنة للعرايس والمناسبات.</p></article>
+        <article class="svc"><h3>منتجات مغربية طبيعية</h3><p>منتجات للعناية متاحة عند المركز.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card" id="hours">
+        <h3>المواعيد</h3>
+        <ul class="hours">
+          <li><span class="k">السبت – الخميس</span><span class="v">١١ الصبح – ١١ بالليل</span></li>
+          <li><span class="k">الجمعة</span><span class="v">١١ الصبح – ١١ بالليل</span></li>
+          <li><span class="k">الحجز</span><span class="v">بميعاد مسبق</span></li>
+        </ul>
+        <p class="addr" style="margin-top:12px">المواعيد زي ما هي مكتوبة على صفحة المركز، وبنأكد الميعاد على واتساب قبل ما تيجي.</p>
+      </div>
+      <div class="card" id="place">
+        <h3>المكان والتواصل</h3>
+        <p class="addr"><b>مارمارينا بيوتي سنتر</b><br>طنطا، شارع المعتصم مع مروان بن الحكم<br>بين شارع سعيد وشارع حسان بن ثابت</p>
+        <a class="tel" href="https://wa.me/201149744744" dir="ltr">01149744744 · واتساب</a>
+        <a class="tel" href="tel:+20403304720" dir="ltr">0403304720 · تليفون</a>
+        <p style="margin:16px 0 0"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D9%85%D8%A7%D8%B1%D9%8A%D9%86%D8%A7+%D8%A8%D9%8A%D9%88%D8%AA%D9%8A+%D8%B3%D9%86%D8%AA%D8%B1+%D8%B7%D9%86%D8%B7%D8%A7+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D8%B5%D9%85">افتحي المكان على الخريطة</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <h2>عن المركز</h2>
+      <p>مارمارينا بيوتي سنتر مركز تجميل في طنطا، بيقدّم خدمات العناية بالشعر والبشرة وتجهيز العرايس، ومعاه منتجات مغربية طبيعية للعناية.</p>
+      <p>الصفحة دي بتجمع الخدمات والمواعيد والمكان في صفحة واحدة، وكل حجز بيتم على واتساب برسالة جاهزة.</p>
+      <div class="chips">
+        <span class="chip">تجهيز عرايس</span>
+        <span class="chip">ميكروبليدينج</span>
+        <span class="chip">صبغات</span>
+        <span class="chip">بروتين وكولاجين</span>
+        <span class="chip">ديتوكس شعر</span>
+        <span class="chip">حمام مغربي</span>
+        <span class="chip">نيلز</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>عايزة تحجزي ميعاد؟</h2>
+        <p>ابعتي على واتساب الخدمة والوقت اللي يناسبك، وهنأكدلك الميعاد.</p>
+        <a class="btn" href="https://wa.me/201149744744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF">احجزي على واتساب</a>
+        <div class="fine">في النسخة الحقيقية، الزرار بيفتح واتساب المركز برسالة فيها الخدمة والوقت.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="mark">بنيان</div>
+    <div><b>نموذج تجريبي.</b> الصفحة دي مقترح من بنيان لمركز مارمارينا، ومش الموقع الرسمي للمركز. بيانات الخدمات والمواعيد والعنوان والأرقام كلها من صفحة المركز نفسها، ومفيش أسعار أو أرقام من عندنا.</div>
+    <div>بنيان · مواقع سريعة للمحلات والعيادات · <a href="https://bunyandigital.github.io/">bunyandigital.github.io</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
