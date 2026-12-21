@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# نماذج معمولة لعميل بعينه (أسماء محلات حقيقية) — مش مطلوب تتأرشف
+Disallow: /demo-marmarena/
+Disallow: /demo-ninos/
+Disallow: /demo-emy-beauty/
+Disallow: /demo-ever-derma/
+Disallow: /demo-kebda-elfalah/
+
+Sitemap: https://bunyandigital.github.io/sitemap.xml
