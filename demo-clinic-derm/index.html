@@ -15,14 +15,13 @@
 <meta property="og:title" content="نور دِرم — عيادة جلدية وليزر في المعادي | نموذج تجريبي من بنيان">
 <meta property="og:description" content="عيادة جلدية وليزر في المعادي: الخدمات والأسعار مكتوبة، والحجز على الموقع في دقيقة، والمواعيد بتتحدث لحظيًا. نموذج تجريبي من بنيان.">
 <meta property="og:url" content="https://bunyandigital.github.io/demo-clinic-derm/">
-<meta property="og:image" content="https://bunyandigital.github.io/demo-clinic-derm/assets/hero.jpg">
+<meta property="og:image" content="https://bunyandigital.github.io/demo-clinic-derm/assets/img-clinic.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6b62">
-<link rel="preconnect" href="https://images.pexels.com">
 <link rel="preload" href="assets/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/cairo-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "نور دِرم", "description": "عيادة جلدية وليزر — نموذج تجريبي من بنيان", "url": "https://bunyandigital.github.io/demo-clinic-derm/", "telephone": "+201060594850", "priceRange": "350-1200 EGP", "currenciesAccepted": "EGP", "paymentAccepted": "نقدًا في العيادة", "address": {"@type": "PostalAddress", "streetAddress": "شارع 9", "addressLocality": "المعادي", "addressRegion": "القاهرة", "addressCountry": "EG"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.9602, "longitude": 31.2569}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"], "opens": "11:00", "closes": "20:00"}], "medicalSpecialty": "Dermatology", "availableService": [{"@type": "MedicalProcedure", "name": "استشارة جلدية"}, {"@type": "MedicalProcedure", "name": "فحص شامة بالدرموسكوب"}, {"@type": "MedicalProcedure", "name": "تنظيف بشرة عميق"}, {"@type": "MedicalProcedure", "name": "تقشير كيميائي"}, {"@type": "MedicalProcedure", "name": "ليزر إزالة الشعر"}, {"@type": "MedicalProcedure", "name": "بلازما للشعر"}, {"@type": "MedicalProcedure", "name": "جلسة علاج حب الشباب"}]}</script>
 </head>
 <body>
@@ -68,7 +67,7 @@
     <p class="hint" style="text-align:right;margin:0 0 12px">اختار الخدمة، بعدها اليوم والساعة، واكتب اسمك ورقمك. كله في شاشة واحدة.</p>
     <div id="bookForm">
       <span class="lbl" id="svcLbl">١. الخدمة</span>
-      <div class="svc-pick" id="svcPick" role="group" aria-labelledby="svcLbl"></div>
+      <div class="svc-pick" id="svcPick" role="group" aria-labelledby="svcLbl"><button type="button" class="pick" data-id="consult"><b>استشارة جلدية</b><span>350 ج.م · 30 دقيقة</span></button><button type="button" class="pick" data-id="mole"><b>فحص شامة بالدرموسكوب</b><span>450 ج.م · 20 دقيقة</span></button><button type="button" class="pick" data-id="clean"><b>تنظيف بشرة عميق</b><span>650 ج.م · 45 دقيقة</span></button><button type="button" class="pick" data-id="peel"><b>تقشير كيميائي</b><span>900 ج.م · 30 دقيقة</span></button><button type="button" class="pick" data-id="laser-s"><b>ليزر إزالة الشعر — منطقة صغيرة</b><span>500 ج.م · 20 دقيقة</span></button><button type="button" class="pick" data-id="laser-l"><b>ليزر إزالة الشعر — منطقة كبيرة</b><span>1,000 ج.م · 45 دقيقة</span></button><button type="button" class="pick" data-id="plasma"><b>بلازما للشعر</b><span>1,200 ج.م · 40 دقيقة</span></button><button type="button" class="pick" data-id="acne"><b>جلسة علاج حب الشباب</b><span>700 ج.م · 30 دقيقة</span></button></div>
 
       <span class="lbl" id="dateLbl">٢. اليوم</span>
       <div class="dates" id="dateRow" role="group" aria-labelledby="dateLbl"></div>
@@ -115,7 +114,7 @@
 
   <h2 id="services">الخدمات والأسعار</h2>
   <p>كل خدمة بسعرها ومدتها. السعر المكتوب للجلسة الواحدة، ولو محتاج خطة علاج الطبيبة بتقولك عليها في الاستشارة.</p>
-  <div class="grid" id="svcGrid"></div>
+  <div class="grid" id="svcGrid"><div class="svc" data-svc="consult"><div class="top"><b>استشارة جلدية</b><span class="price">350 ج.م</span></div><span>30 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="mole"><div class="top"><b>فحص شامة بالدرموسكوب</b><span class="price">450 ج.م</span></div><span>20 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="clean"><div class="top"><b>تنظيف بشرة عميق</b><span class="price">650 ج.م</span></div><span>45 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="peel"><div class="top"><b>تقشير كيميائي</b><span class="price">900 ج.م</span></div><span>30 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="laser-s"><div class="top"><b>ليزر إزالة الشعر — منطقة صغيرة</b><span class="price">500 ج.م</span></div><span>20 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="laser-l"><div class="top"><b>ليزر إزالة الشعر — منطقة كبيرة</b><span class="price">1,000 ج.م</span></div><span>45 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="plasma"><div class="top"><b>بلازما للشعر</b><span class="price">1,200 ج.م</span></div><span>40 دقيقة</span><button type="button">احجز</button></div><div class="svc" data-svc="acne"><div class="top"><b>جلسة علاج حب الشباب</b><span class="price">700 ج.م</span></div><span>30 دقيقة</span><button type="button">احجز</button></div></div>
   <div class="chips" aria-label="تفاصيل الخدمات">
     <a href="service-laser.html">ليزر إزالة الشعر</a>
     <a href="service-skin.html">تنظيف وتقشير</a>
@@ -139,7 +138,7 @@
       <p>الحجز كله على الموقع، والاستشارة بتحدد الخطة المناسبة لبشرتك قبل أي جلسة.</p>
       <div class="btns"><a class="btn ghost" href="doctor.html">تعرف على الطبيبة</a></div>
     </div>
-    <img src="https://images.pexels.com/photos/7446683/pexels-photo-7446683.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="جلسة جلدية داخل العيادة" width="900" height="600" loading="lazy">
+    <img src="assets/img-clinic.jpg" alt="جلسة جلدية داخل العيادة" width="900" height="600" loading="lazy" decoding="async" onerror="this.style.display='none'">
   </div>
 
   <h2 id="gallery">قبل وبعد</h2>
@@ -217,8 +216,8 @@
   <div class="btns" style="margin-top:26px">
     <a class="btn" href="#booking">احجز ميعادك</a>
   </div>
-<script src="assets/booking.js?v=6" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
-<script src="assets/ba.js?v=3" defer></script>
+<script src="assets/booking.js?v=7" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
+<script src="assets/ba.js?v=4" defer></script>
 <script src="assets/offers.js?v=4" defer></script>
 <script src="assets/extra.js?v=6" defer></script>
 
