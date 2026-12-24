@@ -60,6 +60,17 @@
     var idx = new Date().getDay();
     if (rows[idx]) rows[idx].className = 'today';
   }
-  function init() { attach(); todayRow(); }
+  function syncSticky() {
+    var s = document.querySelector('.sticky'), c = document.querySelector('.card');
+    if (!s || !c) return;
+    var r = c.getBoundingClientRect();
+    var inView = r.top < (window.innerHeight || 0) && r.bottom > 0;
+    s.style.display = inView ? 'none' : '';
+  }
+  function init() { attach(); todayRow(); syncSticky();
+    window.addEventListener('scroll', syncSticky, { passive: true });
+    window.addEventListener('resize', syncSticky);
+    setTimeout(syncSticky, 800);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
