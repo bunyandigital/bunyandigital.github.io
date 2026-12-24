@@ -226,12 +226,33 @@
     document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  // the service list and prices are already in the HTML, so they show on first paint;
+  // these handlers make the static buttons work before /api/config comes back.
+  function pickService(id) {
+    state.svc = id; state.time = null;
+    renderPicks(); renderTimes();
+  }
+  svcPick.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]');
+    if (b) pickService(b.getAttribute('data-id'));
+  });
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var card = b.closest('[data-svc]');
+    if (!card) return;
+    pickService(card.getAttribute('data-svc'));
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   get('/api/config').then(function (c) {
     cfg = c; services = c.services || [];
     renderServices();
     renderDates();
     renderTimes();
   }).catch(function () {
-    grid.innerHTML = '<div class="empty">مش قادرين نحمّل الخدمات دلوقتي.</div>';
+    // keep the static service list and prices visible instead of blanking the section
+    timeEmpty.textContent = 'مش قادرين نحمّل المواعيد دلوقتي. جرّب تحديث الصفحة.';
+    timeEmpty.hidden = false;
   });
 })();
