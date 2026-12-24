@@ -1,0 +1,26 @@
+{
+  "offers": [
+    {
+      "id": "of-1",
+      "title": "خصم ٢٠٪ على جلسات الليزر",
+      "descr": "على كل جلسة ليزر إزالة شعر لحد آخر الشهر",
+      "price_before": 1000,
+      "price_after": 800,
+      "branch": "all",
+      "starts": "2026-12-20",
+      "ends": "2026-12-31",
+      "active": true
+    },
+    {
+      "id": "of-2",
+      "title": "تنظيف بشرة + استشارة",
+      "descr": "الباكدج بسعر أقل في فرع المعادي",
+      "price_before": 1000,
+      "price_after": 850,
+      "branch": "maadi",
+      "starts": "2026-12-01",
+      "ends": "2026-12-10",
+      "active": true
+    }
+  ]
+}

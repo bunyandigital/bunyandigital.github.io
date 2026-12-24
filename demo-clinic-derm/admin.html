@@ -31,6 +31,18 @@
   .badge{display:inline-block;background:#eef6f4;color:#0a4f48;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
   .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   .muted{color:var(--muted);font-size:13.5px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{background:#fff;color:var(--teal);border:1px solid var(--hair);border-radius:12px;padding:10px 18px;font-weight:700;margin:0}
+  .tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  select{width:100%;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
+  .offer{border:1px solid var(--hair);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .offer h3{margin:0 0 4px;font-size:16.5px}
+  .offer .p{color:var(--teal);font-weight:800}
+  .offer .old{color:var(--muted);text-decoration:line-through;font-weight:500;margin-inline-start:6px}
+  .offer .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .offer button{margin:0;padding:8px 14px;font-size:14px}
+  .off{color:#a3231b}
   @media(max-width:640px){table,thead,tbody,th,td,tr{display:block} thead{display:none} tr{border:1px solid var(--hair);border-radius:12px;margin-bottom:10px;padding:6px 10px;background:#fff} td{border:0;padding:4px 0} td:before{content:attr(data-l) " ";color:var(--muted);font-size:12.5px}}
 </style>
 </head>
@@ -48,6 +60,11 @@
   </div>
 
   <div id="panel" hidden>
+    <div class="tabs">
+      <button class="tab on" id="tabBtnBookings" type="button">الحجوزات</button>
+      <button class="tab" id="tabBtnOffers" type="button">العروض</button>
+    </div>
+    <div id="tabBookings">
     <div class="bar">
       <span class="badge" id="count">—</span>
       <button class="ghost" id="refresh" type="button">تحديث</button>
@@ -58,6 +75,47 @@
         <tbody id="rows"></tbody>
       </table>
       <p class="muted" id="emptyRow" hidden>مفيش حجوزات لسه.</p>
+    </div>
+    </div>
+
+    <div id="tabOffers" hidden>
+      <div class="card" id="ghNote" hidden>
+        <h2 style="font-size:16px;margin:0 0 6px">صلاحية الحفظ (مرة واحدة)</h2>
+        <p class="muted" style="margin:0 0 6px">عشان الصفحة تقدر تحفظ العروض في ملف الموقع، الصق توكن جيت هاب بصلاحية كتابة على الريبو. بيتحفظ على الجهاز ده بس، ومش بيتبعت لأي حد.</p>
+        <label for="ghToken">توكن جيت هاب</label>
+        <input id="ghToken" type="password" placeholder="github_pat_...">
+        <button id="ghSave" type="button">حفظ الصلاحية</button>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:17px;margin:0 0 6px" id="offerFormTitle">عرض جديد</h2>
+        <label for="oTitle">عنوان العرض</label>
+        <input id="oTitle" type="text" placeholder="خصم على جلسات الليزر">
+        <label for="oDesc">وصف قصير</label>
+        <input id="oDesc" type="text" placeholder="على كل جلسة لحد آخر الشهر">
+        <div class="two">
+          <div><label for="oBefore">السعر قبل</label><input id="oBefore" type="number" inputmode="numeric" placeholder="1000"></div>
+          <div><label for="oAfter">السعر بعد</label><input id="oAfter" type="number" inputmode="numeric" placeholder="800"></div>
+        </div>
+        <div class="two">
+          <div><label for="oStart">من تاريخ</label><input id="oStart" type="date"></div>
+          <div><label for="oEnd">لحد تاريخ</label><input id="oEnd" type="date"></div>
+        </div>
+        <label for="oBranch">الفرع</label>
+        <select id="oBranch"><option value="all">كل الفروع</option></select>
+        <div class="err" id="offerErr"></div>
+        <button id="offerSave" type="button">حفظ العرض</button>
+        <button class="ghost" id="offerReset" type="button">عرض جديد</button>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="bar">
+          <span class="badge" id="offersCount">—</span>
+          <button class="ghost" id="offersRefresh" type="button">تحديث</button>
+        </div>
+        <div id="offersList"></div>
+        <p class="muted" id="offersEmpty" hidden>مفيش عروض لسه. اكتب عرض فوق واضغط حفظ.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -129,6 +187,243 @@
     if (e.key === 'Enter') document.getElementById('loginBtn').click();
   });
   document.getElementById('refresh').addEventListener('click', load);
+
+  /* ================= العروض (ملف JSON في الريبو) ================= */
+  var GH = { owner: 'bunyandigital', repo: 'bunyandigital.github.io', branch: 'main', path: 'demo-clinic-derm/offers.json' };
+  var editingId = '';
+  var offerErr = document.getElementById('offerErr');
+  var offersList = document.getElementById('offersList');
+  var BRANCHES = [{ id: 'all', name: 'كل الفروع' }, { id: 'maadi', name: 'المعادي' }, { id: 'tagamoa', name: 'التجمع الخامس' }];
+
+  function el(id) { return document.getElementById(id); }
+  function token() { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } }
+  function todayCairo() {
+    try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function b64enc(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function ghHeaders() {
+    var h = { 'accept': 'application/vnd.github+json' };
+    var t = token();
+    if (t) h['authorization'] = 'Bearer ' + t;
+    return h;
+  }
+  function readOffers() {
+    var url = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + GH.path + '?ref=' + GH.branch + '&t=' + Date.now();
+    return fetch(url, { headers: ghHeaders(), cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('read ' + r.status);
+      return r.json().then(function (j) {
+        var data = { offers: [] };
+        try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
+        return { sha: j.sha, offers: data.offers || [] };
+      });
+    });
+  }
+  function writeOffers(offers, msg) {
+    var url = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + GH.path;
+    return readOffers().then(function (cur) {
+      var body = {
+        message: msg || 'offers: update from admin page',
+        content: b64enc(JSON.stringify({ offers: offers }, null, 2)),
+        sha: cur.sha,
+        branch: GH.branch
+      };
+      var h = ghHeaders();
+      h['content-type'] = 'application/json';
+      return fetch(url, { method: 'PUT', headers: h, body: JSON.stringify(body) }).then(function (r) {
+        if (!r.ok) throw new Error('write ' + r.status);
+        return r.json();
+      });
+    });
+  }
+
+  function tabShow(which) {
+    var b = which === 'offers';
+    el('tabBookings').hidden = b;
+    el('tabOffers').hidden = !b;
+    el('tabBtnBookings').className = 'tab' + (b ? '' : ' on');
+    el('tabBtnOffers').className = 'tab' + (b ? ' on' : '');
+    if (b) loadOffers();
+  }
+  el('tabBtnBookings').addEventListener('click', function () { tabShow('bookings'); });
+  el('tabBtnOffers').addEventListener('click', function () { tabShow('offers'); });
+
+  function fmtDate(s) {
+    if (!s) return '';
+    var d = new Date(s + 'T00:00:00');
+    return md.format(d);
+  }
+  function branchName(id) {
+    var b = BRANCHES.filter(function (x) { return x.id === id; })[0];
+    return b ? b.name : id;
+  }
+  function fillBranches() {
+    var sel = el('oBranch');
+    if (sel.options.length > 1) return;
+    BRANCHES.forEach(function (b) {
+      if (b.id === 'all') return;
+      var o = document.createElement('option');
+      o.value = b.id; o.textContent = b.name;
+      sel.appendChild(o);
+    });
+  }
+
+  function renderOffers(list) {
+    var today = todayCairo();
+    offersList.innerHTML = '';
+    el('offersEmpty').hidden = list.length > 0;
+    el('offersCount').textContent = list.length + ' عرض';
+    list.forEach(function (o) {
+      var live = o.active !== false && o.starts <= today && o.ends >= today;
+      var state = live ? 'شغال على الموقع' : (o.active === false ? 'متوقف' : 'مستني ميعاده أو خلص');
+      var div = document.createElement('div');
+      div.className = 'offer';
+      div.innerHTML =
+        '<h3>' + o.title + '</h3>' +
+        (o.descr ? '<div class="muted">' + o.descr + '</div>' : '') +
+        '<div class="p">' + (o.price_after || 0) + ' ج.م' + (o.price_before ? '<span class="old">' + o.price_before + ' ج.م</span>' : '') + '</div>' +
+        '<div class="muted">' + fmtDate(o.starts) + ' ← ' + fmtDate(o.ends) + ' · ' + branchName(o.branch) + ' · <span class="' + (live ? '' : 'off') + '">' + state + '</span></div>';
+      var row = document.createElement('div');
+      row.className = 'row';
+
+      var t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'ghost';
+      t.textContent = o.active === false ? 'تشغيل' : 'إيقاف';
+      t.addEventListener('click', function () {
+        t.disabled = true;
+        readOffers().then(function (cur) {
+          var next = cur.offers.map(function (x) { return x.id === o.id ? Object.assign({}, x, { active: x.active === false }) : x; });
+          return writeOffers(next, (o.active === false ? 'عرض تشغيل: ' : 'عرض إيقاف: ') + o.title);
+        }).then(function () { setTimeout(loadOffers, 1200); }).catch(function () { t.disabled = false; showErr('مش قادرين نحفظ التغيير.'); });
+      });
+      row.appendChild(t);
+
+      var e = document.createElement('button');
+      e.type = 'button';
+      e.className = 'ghost';
+      e.textContent = 'تعديل';
+      e.addEventListener('click', function () {
+        editingId = o.id;
+        el('offerFormTitle').textContent = 'تعديل العرض';
+        el('oTitle').value = o.title || '';
+        el('oDesc').value = o.descr || '';
+        el('oBefore').value = o.price_before || '';
+        el('oAfter').value = o.price_after || '';
+        el('oStart').value = o.starts || '';
+        el('oEnd').value = o.ends || '';
+        el('oBranch').value = o.branch || 'all';
+        el('offerErr').classList.remove('show');
+        el('offerSave').textContent = 'حفظ التعديل';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      row.appendChild(e);
+
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'ghost';
+      d.textContent = 'حذف';
+      d.addEventListener('click', function () {
+        if (!confirm('تحذف العرض ده؟')) return;
+        d.disabled = true;
+        readOffers().then(function (cur) {
+          return writeOffers(cur.offers.filter(function (x) { return x.id !== o.id; }), 'عرض حذف: ' + o.title);
+        }).then(function () { setTimeout(loadOffers, 1200); }).catch(function () { d.disabled = false; showErr('مش قادرين نحذف العرض.'); });
+      });
+      row.appendChild(d);
+
+      div.appendChild(row);
+      offersList.appendChild(div);
+    });
+  }
+
+  function showErr(msg) { offerErr.textContent = msg; offerErr.classList.add('show'); }
+
+  function loadOffers() {
+    fillBranches();
+    el('offersEmpty').hidden = true;
+    readOffers().then(function (cur) {
+      el('ghNote').hidden = !!token();
+      renderOffers(cur.offers);
+    }).catch(function () {
+      el('offersCount').textContent = '—';
+      el('offersEmpty').hidden = false;
+      el('offersEmpty').textContent = 'مش قادرين نقرأ ملف العروض. راجع صلاحية الوصول وجرب تحديث.';
+    });
+  }
+
+  function resetForm() {
+    editingId = '';
+    el('offerFormTitle').textContent = 'عرض جديد';
+    el('oTitle').value = ''; el('oDesc').value = '';
+    el('oBefore').value = ''; el('oAfter').value = '';
+    el('oStart').value = ''; el('oEnd').value = '';
+    el('oBranch').value = 'all';
+    el('offerErr').classList.remove('show');
+    el('offerSave').textContent = 'حفظ العرض';
+  }
+
+  el('offerReset').addEventListener('click', resetForm);
+  el('offersRefresh').addEventListener('click', loadOffers);
+
+  el('ghSave').addEventListener('click', function () {
+    var v = el('ghToken').value.trim();
+    if (!v) return;
+    try { localStorage.setItem('gh_token', v); } catch (e) {}
+    el('ghToken').value = '';
+    el('ghNote').hidden = true;
+    loadOffers();
+  });
+
+  el('offerSave').addEventListener('click', function () {
+    var o = {
+      id: editingId || ('of-' + Date.now()),
+      title: el('oTitle').value.trim(),
+      descr: el('oDesc').value.trim(),
+      price_before: Number(el('oBefore').value) || 0,
+      price_after: Number(el('oAfter').value) || 0,
+      starts: el('oStart').value,
+      ends: el('oEnd').value,
+      branch: el('oBranch').value,
+      active: true
+    };
+    var msg = '';
+    if (!o.title) msg = 'اكتب عنوان العرض.';
+    else if (!o.starts || !o.ends) msg = 'اختار تاريخ البداية والنهاية.';
+    else if (o.ends < o.starts) msg = 'تاريخ النهاية قبل البداية.';
+    else if (!o.price_after) msg = 'اكتب سعر بعد الخصم.';
+    else if (o.price_before && o.price_before <= o.price_after) msg = 'السعر قبل لازم يبقى أكبر من السعر بعد.';
+    if (msg) { showErr(msg); return; }
+    offerErr.classList.remove('show');
+    var btn = el('offerSave');
+    btn.disabled = true;
+    readOffers().then(function (cur) {
+      var found = false;
+      var list = cur.offers.map(function (x) {
+        if (x.id === o.id) { found = true; return Object.assign({}, x, o, { active: x.active }); }
+        return x;
+      });
+      if (!found) list.push(o);
+      return writeOffers(list, (found ? 'عرض تعديل: ' : 'عرض جديد: ') + o.title);
+    }).then(function () {
+      btn.disabled = false;
+      resetForm();
+      setTimeout(loadOffers, 1500);
+    }).catch(function () {
+      btn.disabled = false;
+      showErr('مش قادرين نحفظ العرض. اتأكد إن صلاحية الكتابة على الريبو موجودة.');
+    });
+  });
 })();
 </script>
 </body>
