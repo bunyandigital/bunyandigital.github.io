@@ -139,3 +139,26 @@ footer{margin-top:44px;background:var(--cream);border-top:1px solid var(--hair);
 .offer-price s{color:#8a9994;font-size:13px}
 .offer-cta{background:#0f6b62;color:#fff;text-decoration:none;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700}
 @media(max-width:420px){.offer-card{gap:8px}.offer-cta{padding:8px 14px}}
+
+/* ---- before / after ---- */
+.ba-wrap{margin:26px 0 6px}
+.ba-note{font-size:12.5px;color:#7b8a85;margin:0 0 10px}
+.ba-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.ba-chip{background:#fff;border:1px solid #cfe5dd;color:#0f6b62;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;font-family:inherit}
+.ba-chip.on{background:#0f6b62;color:#fff;border-color:#0f6b62}
+.ba-grid{display:grid;gap:14px}
+.ba-case{margin:0;background:#fff;border:1px solid #e2ebe8;border-radius:14px;overflow:hidden}
+.ba-frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#eef4f2;touch-action:pan-y}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{filter:saturate(.72) contrast(.94) brightness(.97)}
+.ba-top{position:absolute;inset:0;width:50%;overflow:hidden}
+.ba-top .ba-img{width:100vw;max-width:none}
+.ba-tag{position:absolute;top:10px;font-size:12px;font-weight:800;background:rgba(18,35,43,.72);color:#fff;border-radius:999px;padding:3px 10px}
+.ba-tag-before{right:10px}
+.ba-tag-after{left:10px}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-1px);cursor:ew-resize;touch-action:none}
+.ba-line{position:absolute;inset:0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#0f6b62;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.22);font-size:15px}
+.ba-case figcaption{padding:10px 12px;font-size:14px;color:#12232b}
+.ba-cap{display:block;color:#5b6b66;font-size:13px;margin-top:3px}
+@media(min-width:640px){.ba-grid{grid-template-columns:1fr 1fr}}
