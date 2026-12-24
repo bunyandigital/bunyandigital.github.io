@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "نور دِرم", "description": "عيادة جلدية وليزر — نموذج تجريبي من بنيان", "url": "https://bunyandigital.github.io/demo-clinic-derm/", "telephone": "+201060594850", "priceRange": "350-1200 EGP", "currenciesAccepted": "EGP", "paymentAccepted": "نقدًا في العيادة", "address": {"@type": "PostalAddress", "streetAddress": "شارع 9", "addressLocality": "المعادي", "addressRegion": "القاهرة", "addressCountry": "EG"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.9602, "longitude": 31.2569}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"], "opens": "11:00", "closes": "20:00"}], "medicalSpecialty": "Dermatology", "availableService": [{"@type": "MedicalProcedure", "name": "استشارة جلدية"}, {"@type": "MedicalProcedure", "name": "فحص شامة بالدرموسكوب"}, {"@type": "MedicalProcedure", "name": "تنظيف بشرة عميق"}, {"@type": "MedicalProcedure", "name": "تقشير كيميائي"}, {"@type": "MedicalProcedure", "name": "ليزر إزالة الشعر"}, {"@type": "MedicalProcedure", "name": "بلازما للشعر"}, {"@type": "MedicalProcedure", "name": "جلسة علاج حب الشباب"}]}</script>
 </head>
 <body>
@@ -31,7 +31,7 @@
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="نور دِرم — الرئيسية"><span class="mark" aria-hidden="true">ن</span> نور دِرم</a>
-    <nav class="links" id="siteNav" aria-label="روابط الموقع"><a href="index.html" aria-current=page>الرئيسية</a><a href="services.html">الخدمات</a><a href="doctor.html">الدكتور</a><a href="articles.html">مقالات</a><a href="#faq">أسئلة</a></nav>
+    <nav class="links" id="siteNav" aria-label="روابط الموقع"><a href="index.html" aria-current="page">الرئيسية</a><a href="services.html">الخدمات</a><a href="#about">عن العيادة</a><a href="doctor.html">الطبيب</a><a href="#gallery">المعرض</a><a href="#offersBox">العروض</a><a href="#faq">الأسئلة</a><a href="#hours">تواصل</a></nav>
     <a class="cta" href="#booking">احجز ميعادك</a>
     <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
   </div>
@@ -132,7 +132,7 @@
     <div><b>متابعة بعد الجلسة</b><p>تعليمات العناية بتوصلك، ولو حصل أي حاجة بتكلمنا على واتساب.</p></div>
   </div>
 
-  <h2>عن العيادة</h2>
+  <h2 id="about">عن العيادة</h2>
   <div class="about">
     <div>
       <p>عيادة جلدية وليزر في المعادي، بتشتغل على مشاكل البشرة والشعر: حب الشباب والتصبغات والشامات، جلسات ليزر إزالة الشعر، تنظيف وتقشير، وبلازما للشعر.</p>
@@ -142,7 +142,7 @@
     <img src="https://images.pexels.com/photos/7446683/pexels-photo-7446683.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="جلسة جلدية داخل العيادة" width="900" height="600" loading="lazy">
   </div>
 
-  <h2>قبل وبعد</h2>
+  <h2 id="gallery">قبل وبعد</h2>
   <div class="ba-wrap" id="baBox" hidden>
     <p class="ba-note">صور توضيحية لنموذج — مش نتايج حقيقية. في النسخة النهائية بتحط صور العيادة بموافقة المريض الكتابية، بنفس الإضاءة والزاوية، وبدون أي تعديل.</p>
     <div class="ba-filters" id="baFilters"></div>
@@ -240,6 +240,6 @@
   </div>
 </footer>
 <div class="sticky"><a href="#booking">احجز ميعادك</a></div>
-<script src="assets/nav.js?v=1" defer></script>
+<script src="assets/nav.js?v=2" defer></script>
 </body>
 </html>
