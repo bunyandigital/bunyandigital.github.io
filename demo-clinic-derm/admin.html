@@ -80,9 +80,12 @@
     </div>
 
     <div id="tabOffers" hidden>
-      <div class="card" id="ghNote">
-        <h2 style="font-size:16px;margin:0 0 6px">الحفظ من الصفحة دي</h2>
-        <p class="muted" style="margin:0">الصفحة دي بتقرأ العروض وحالات قبل/بعد من ملفات الموقع. الإضافة والتعديل والإيقاف بيشتغلوا بحساب العيادة نفسه عند التسليم (مسار محمي على السيرفر)، ومش بنحط أي مفتاح أو صلاحية في صفحة أو في متصفح.</p>
+      <div class="card" id="ghNote" hidden>
+        <h2 style="font-size:16px;margin:0 0 6px">توكن الكتابة (مرة واحدة)</h2>
+        <p class="muted" style="margin:0 0 6px">الصق توكن جيت هاب بصلاحية كتابة على ريبو الموقع. بيتخزن في المتصفح ده بس، ومش بيتبعت لأي حد ومش موجود في كود الصفحة.</p>
+        <label for="ghToken">التوكن</label>
+        <input id="ghToken" type="password" placeholder="github_pat_...">
+        <button id="ghSave" type="button">حفظ التوكن</button>
       </div>
 
       <div class="card">
@@ -227,7 +230,7 @@
   var BRANCHES = [{ id: 'all', name: 'كل الفروع' }, { id: 'maadi', name: 'المعادي' }, { id: 'tagamoa', name: 'التجمع الخامس' }];
 
   function el(id) { return document.getElementById(id); }
-  function token() { return ''; }
+  function token() { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } }
   function todayCairo() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
@@ -520,6 +523,15 @@
     baErr.classList.remove('show');
     el('baSave').textContent = 'حفظ الحالة';
   }
+  el('ghSave').addEventListener('click', function () {
+    var v = el('ghToken').value.trim();
+    if (!v) return;
+    try { localStorage.setItem('gh_token', v); } catch (e) {}
+    el('ghToken').value = '';
+    el('ghNote').hidden = true;
+    loadOffers();
+  });
+
   el('baReset').addEventListener('click', resetBa);
   el('baRefresh').addEventListener('click', loadBa);
 
