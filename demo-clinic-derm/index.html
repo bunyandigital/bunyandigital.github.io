@@ -21,7 +21,7 @@
 <link rel="preload" href="assets/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/cairo-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "نور دِرم", "description": "عيادة جلدية وليزر — نموذج تجريبي من بنيان", "url": "https://bunyandigital.github.io/demo-clinic-derm/", "telephone": "+201060594850", "priceRange": "350-1200 EGP", "currenciesAccepted": "EGP", "paymentAccepted": "نقدًا في العيادة", "address": {"@type": "PostalAddress", "streetAddress": "شارع 9", "addressLocality": "المعادي", "addressRegion": "القاهرة", "addressCountry": "EG"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.9602, "longitude": 31.2569}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"], "opens": "11:00", "closes": "20:00"}], "medicalSpecialty": "Dermatology", "availableService": [{"@type": "MedicalProcedure", "name": "استشارة جلدية"}, {"@type": "MedicalProcedure", "name": "فحص شامة بالدرموسكوب"}, {"@type": "MedicalProcedure", "name": "تنظيف بشرة عميق"}, {"@type": "MedicalProcedure", "name": "تقشير كيميائي"}, {"@type": "MedicalProcedure", "name": "ليزر إزالة الشعر"}, {"@type": "MedicalProcedure", "name": "بلازما للشعر"}, {"@type": "MedicalProcedure", "name": "جلسة علاج حب الشباب"}]}</script>
 </head>
 <body>
@@ -64,36 +64,55 @@
 
   <h2 id="booking">احجز ميعادك</h2>
   <div class="card">
-    <p class="hint" style="text-align:right;margin:0 0 12px">اختار الخدمة، بعدها اليوم والساعة، واكتب اسمك ورقمك. كله في شاشة واحدة.</p>
+    <div class="steps" id="stepsBar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="hint" style="text-align:right;margin:0 0 12px">اختار الفرع، بعدها الخدمة واليوم والساعة، وفي الآخر بياناتك. كله في شاشة واحدة.</p>
     <div id="bookForm">
-      <span class="lbl" id="svcLbl">١. الخدمة</span>
-      <div class="svc-pick" id="svcPick" role="group" aria-labelledby="svcLbl"><button type="button" class="pick" data-id="consult"><b>استشارة جلدية</b><span>350 ج.م · 30 دقيقة</span></button><button type="button" class="pick" data-id="mole"><b>فحص شامة بالدرموسكوب</b><span>450 ج.م · 20 دقيقة</span></button><button type="button" class="pick" data-id="clean"><b>تنظيف بشرة عميق</b><span>650 ج.م · 45 دقيقة</span></button><button type="button" class="pick" data-id="peel"><b>تقشير كيميائي</b><span>900 ج.م · 30 دقيقة</span></button><button type="button" class="pick" data-id="laser-s"><b>ليزر إزالة الشعر — منطقة صغيرة</b><span>500 ج.م · 20 دقيقة</span></button><button type="button" class="pick" data-id="laser-l"><b>ليزر إزالة الشعر — منطقة كبيرة</b><span>1,000 ج.م · 45 دقيقة</span></button><button type="button" class="pick" data-id="plasma"><b>بلازما للشعر</b><span>1,200 ج.م · 40 دقيقة</span></button><button type="button" class="pick" data-id="acne"><b>جلسة علاج حب الشباب</b><span>700 ج.م · 30 دقيقة</span></button></div>
 
-      <span class="lbl" id="dateLbl">٢. اليوم</span>
-      <div class="dates" id="dateRow" role="group" aria-labelledby="dateLbl"></div>
-
-      <span class="lbl" id="timeLbl">٣. الساعة</span>
-      <div class="times" id="timeRow" role="group" aria-labelledby="timeLbl"></div>
-      <div class="empty" id="timeEmpty">اختار الخدمة واليوم، وهتلاقي المواعيد الفاضية هنا.</div>
-
-      <div class="row" style="margin-top:18px">
-        <div>
-          <label for="fName">اسمك</label>
-          <input id="fName" autocomplete="name" placeholder="اسمك" required>
-        </div>
-        <div>
-          <label for="fPhone">رقم الموبايل</label>
-          <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-          <div aria-hidden="true" style="position:absolute;top:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none">
-            <label for="fWeb">موقعك</label>
-            <input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
+      <div class="step" data-step="1">
+        <span class="lbl" id="brLbl">١. الفرع</span>
+        <div class="branch-row" id="branchRow" role="group" aria-labelledby="brLbl">
+          <button class="branch" type="button" data-branch="maadi"><b>فرع المعادي</b><span>شارع ٩، المعادي، القاهرة</span><em>١١ ص — ٨ م</em></button>
+          <button class="branch" type="button" data-branch="tagamoa"><b>فرع التجمع الخامس</b><span>التسعين الشمالي، التجمع الخامس</span><em>١٢ م — ٦ م</em></button>
         </div>
       </div>
 
-      <div class="err" id="formErr" role="alert" aria-live="polite"></div>
-      <button class="btn wide" id="doBook" type="button">احجز الميعاد</button>
-      <p class="hint">مفيش دفع أونلاين. الدفع في العيادة، والسعر النهائي بيتأكد قبل الجلسة.</p>
+      <div class="step locked" data-step="2" aria-disabled="true">
+        <span class="lbl" id="svcLbl">٢. الخدمة</span>
+        <div class="svc-pick" id="svcPick" role="group" aria-labelledby="svcLbl"><button type="button" class="pick" data-id="consult"><b>استشارة جلدية</b><span>350 ج.م · 30 دقيقة</span></button><button type="button" class="pick" data-id="mole"><b>فحص شامة بالدرموسكوب</b><span>450 ج.م · 20 دقيقة</span></button><button type="button" class="pick" data-id="clean"><b>تنظيف بشرة عميق</b><span>650 ج.م · 45 دقيقة</span></button><button type="button" class="pick" data-id="peel"><b>تقشير كيميائي</b><span>900 ج.م · 30 دقيقة</span></button><button type="button" class="pick" data-id="laser-s"><b>ليزر إزالة الشعر — منطقة صغيرة</b><span>500 ج.م · 20 دقيقة</span></button><button type="button" class="pick" data-id="laser-l"><b>ليزر إزالة الشعر — منطقة كبيرة</b><span>1,000 ج.م · 45 دقيقة</span></button><button type="button" class="pick" data-id="plasma"><b>بلازما للشعر</b><span>1,200 ج.م · 40 دقيقة</span></button><button type="button" class="pick" data-id="acne"><b>جلسة علاج حب الشباب</b><span>700 ج.م · 30 دقيقة</span></button></div>
+      </div>
+
+      <div class="step locked" data-step="3" aria-disabled="true">
+        <span class="lbl" id="dateLbl">٣. اليوم</span>
+        <div class="dates" id="dateRow" role="group" aria-labelledby="dateLbl"></div>
+        <div class="empty" id="dateEmpty">اختار الفرع والخدمة الأول.</div>
+      </div>
+
+      <div class="step locked" data-step="4" aria-disabled="true">
+        <span class="lbl" id="timeLbl">٤. الساعة</span>
+        <div class="times" id="timeRow" role="group" aria-labelledby="timeLbl"></div>
+        <div class="empty" id="timeEmpty">اختار الفرع والخدمة واليوم، وهتلاقي المواعيد الفاضية هنا.</div>
+      </div>
+
+      <div class="step locked" data-step="5" aria-disabled="true">
+        <span class="lbl">٥. بياناتك</span>
+        <div class="row">
+          <div>
+            <label for="fName">اسمك</label>
+            <input id="fName" autocomplete="name" placeholder="اسمك" required>
+          </div>
+          <div>
+            <label for="fPhone">رقم الموبايل</label>
+            <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+            <div aria-hidden="true" style="position:absolute;top:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none">
+              <label for="fWeb">موقعك</label>
+              <input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <div class="err" id="formErr" role="alert" aria-live="polite"></div>
+        <button class="btn wide" id="doBook" type="button">احجز الميعاد</button>
+        <p class="hint">مفيش دفع أونلاين. الدفع في العيادة، والسعر النهائي بيتأكد قبل الجلسة.</p>
+      </div>
     </div>
 
     <section id="doneBox" hidden aria-live="polite">
@@ -216,7 +235,7 @@
   <div class="btns" style="margin-top:26px">
     <a class="btn" href="#booking">احجز ميعادك</a>
   </div>
-<script src="assets/booking.js?v=7" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
+<script src="assets/booking.js?v=8" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
 <script src="assets/ba.js?v=4" defer></script>
 <script src="assets/offers.js?v=4" defer></script>
 <script src="assets/extra.js?v=6" defer></script>

@@ -64,15 +64,17 @@
       <button class="tab on" id="tabBtnBookings" type="button">الحجوزات</button>
       <button class="tab" id="tabBtnOffers" type="button">العروض</button>
       <button class="tab" id="tabBtnBa" type="button">قبل وبعد</button>
+      <button class="tab" id="tabBtnBranches" type="button">الفروع</button>
     </div>
     <div id="tabBookings">
     <div class="bar">
       <span class="badge" id="count">—</span>
+      <select id="branchFilter" style="margin:0;max-width:190px"><option value="">كل الفروع</option></select>
       <button class="ghost" id="refresh" type="button">تحديث</button>
     </div>
     <div class="card">
       <table>
-        <thead><tr><th>رقم الحجز</th><th>الخدمة</th><th>الميعاد</th><th>الاسم</th><th>الرقم</th><th>الحالة</th><th></th></tr></thead>
+        <thead><tr><th>رقم الحجز</th><th>الفرع</th><th>الخدمة</th><th>الميعاد</th><th>الاسم</th><th>الرقم</th><th>الحالة</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <p class="muted" id="emptyRow" hidden>مفيش حجوزات لسه.</p>
@@ -116,6 +118,50 @@
         </div>
         <div id="offersList"></div>
         <p class="muted" id="offersEmpty" hidden>مفيش عروض لسه. اكتب عرض فوق واضغط حفظ.</p>
+      </div>
+    </div>
+
+    <div id="tabBranches" hidden>
+      <div class="card">
+        <h2 style="font-size:17px;margin:0 0 6px" id="brFormTitle">فرع جديد</h2>
+        <div class="two">
+          <div><label for="bCode">الكود (حروف إنجليزي)</label><input id="bCode" type="text" placeholder="maadi"></div>
+          <div><label for="bOrder">الترتيب</label><input id="bOrder" type="number" inputmode="numeric" placeholder="1"></div>
+        </div>
+        <label for="bName">اسم الفرع</label>
+        <input id="bName" type="text" placeholder="فرع المعادي">
+        <label for="bAddr">العنوان</label>
+        <input id="bAddr" type="text" placeholder="شارع 9، المعادي، القاهرة">
+        <div class="two">
+          <div><label for="bPhone">التليفون</label><input id="bPhone" type="text" inputmode="tel" placeholder="01000000000"></div>
+          <div><label for="bMap">رابط الخريطة</label><input id="bMap" type="url" placeholder="https://maps..."></div>
+        </div>
+        <div class="two">
+          <div><label for="bOpen">يفتح</label><input id="bOpen" type="time" value="11:00"></div>
+          <div><label for="bClose">يقفل</label><input id="bClose" type="time" value="20:00"></div>
+        </div>
+        <label>أيام العمل</label>
+        <div class="days" id="bDays" style="display:flex;flex-wrap:wrap;gap:8px">
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="6" style="width:auto"> السبت</label>
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="0" style="width:auto"> الأحد</label>
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="1" style="width:auto"> الاتنين</label>
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="2" style="width:auto"> التلات</label>
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="3" style="width:auto"> الأربع</label>
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="4" style="width:auto"> الخميس</label>
+          <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-day="5" style="width:auto"> الجمعة</label>
+        </div>
+        <div class="err" id="brErr"></div>
+        <button id="brSave" type="button">حفظ الفرع</button>
+        <button class="ghost" id="brReset" type="button">فرع جديد</button>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="bar">
+          <span class="badge" id="brCount">—</span>
+          <button class="ghost" id="brRefresh" type="button">تحديث</button>
+        </div>
+        <div id="brList"></div>
+        <p class="muted" id="brEmpty" hidden>مفيش فروع لسه.</p>
       </div>
     </div>
 
@@ -177,7 +223,7 @@
   }
 
   function load() {
-    post('/api/admin/bookings', { pass: pass }).then(function (res) {
+    post('/api/admin/bookings', { pass: pass, branch: (el('branchFilter') && el('branchFilter').value) || '' }).then(function (res) {
       if (res.status !== 200) { loginErr.classList.add('show'); return; }
       loginErr.classList.remove('show');
       loginCard.hidden = true;
@@ -185,6 +231,7 @@
       var list = res.body.bookings || [];
       var active = list.filter(function (b) { return b.status === 'booked'; }).length;
       document.getElementById('count').textContent = list.length + ' حجز · ' + active + ' نشط';
+      if (!branchCache.length) loadBranches();
       rows.innerHTML = '';
       document.getElementById('emptyRow').hidden = list.length > 0;
       list.forEach(function (b) {
@@ -192,6 +239,7 @@
         var tr = document.createElement('tr');
         tr.innerHTML =
           '<td data-l="رقم" class="code">' + b.code + '</td>' +
+          '<td data-l="الفرع">' + (b.branch_name || branchName(b.branch_id) || '—') + '</td>' +
           '<td data-l="الخدمة">' + b.service_name + '</td>' +
           '<td data-l="الميعاد">' + wd.format(d) + ' ' + md.format(d) + ' · ' + label12(b.time) + '</td>' +
           '<td data-l="الاسم">' + b.name + '</td>' +
@@ -231,6 +279,7 @@
   var offerErr = document.getElementById('offerErr');
   var offersList = document.getElementById('offersList');
   var BRANCHES = [{ id: 'all', name: 'كل الفروع' }, { id: 'maadi', name: 'المعادي' }, { id: 'tagamoa', name: 'التجمع الخامس' }];
+  var branchCache = [];
 
   function el(id) { return document.getElementById(id); }
   function token() { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } }
@@ -288,15 +337,19 @@
     el('tabBookings').hidden = which !== 'bookings';
     el('tabOffers').hidden = which !== 'offers';
     el('tabBa').hidden = which !== 'ba';
+    el('tabBranches').hidden = which !== 'branches';
     el('tabBtnBookings').className = 'tab' + (which === 'bookings' ? ' on' : '');
     el('tabBtnOffers').className = 'tab' + (which === 'offers' ? ' on' : '');
     el('tabBtnBa').className = 'tab' + (which === 'ba' ? ' on' : '');
+    el('tabBtnBranches').className = 'tab' + (which === 'branches' ? ' on' : '');
     if (which === 'offers') loadOffers();
     if (which === 'ba') loadBa();
+    if (which === 'branches') loadBranches();
   }
   el('tabBtnBookings').addEventListener('click', function () { tabShow('bookings'); });
   el('tabBtnOffers').addEventListener('click', function () { tabShow('offers'); });
   el('tabBtnBa').addEventListener('click', function () { tabShow('ba'); });
+  el('tabBtnBranches').addEventListener('click', function () { tabShow('branches'); });
 
   function fmtDate(s) {
     if (!s) return '';
@@ -310,7 +363,8 @@
   function fillBranches() {
     var sel = el('oBranch');
     if (sel.options.length > 1) return;
-    BRANCHES.forEach(function (b) {
+    var list = branchCache.length ? branchCache.map(function (b) { return { id: b.id, name: b.name }; }) : BRANCHES;
+    list.forEach(function (b) {
       if (b.id === 'all') return;
       var o = document.createElement('option');
       o.value = b.id; o.textContent = b.name;
@@ -388,6 +442,162 @@
   }
 
   function showErr(msg) { offerErr.textContent = msg; offerErr.classList.add('show'); }
+
+  /* ---------- branches ---------- */
+  var editingBranch = '';
+  function minutesOf(v) { var p = String(v || '').split(':'); return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0); }
+  function hhmm(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
+  function brShowErr(m) { var e = el('brErr'); e.textContent = m; e.classList.add('show'); }
+  function brClearErr() { var e = el('brErr'); e.textContent = ''; e.classList.remove('show'); }
+  function branchHours(b) {
+    var h = b && b.hours;
+    if (typeof h === 'string') { try { h = JSON.parse(h); } catch (e) { h = null; } }
+    return h || {};
+  }
+  function dayNames(h) {
+    var names = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+    var days = (h && h.days) || {};
+    var on = names.filter(function (n, i) { return days[String(i)]; });
+    return on.length === 7 ? 'كل الأيام' : (on.length ? on.join(' · ') : 'مقفول');
+  }
+  function resetBranch() {
+    editingBranch = '';
+    el('brFormTitle').textContent = 'فرع جديد';
+    el('bCode').value = ''; el('bCode').disabled = false;
+    el('bName').value = ''; el('bAddr').value = ''; el('bPhone').value = '';
+    el('bMap').value = ''; el('bOpen').value = '11:00'; el('bClose').value = '20:00';
+    el('bOrder').value = '';
+    Array.prototype.forEach.call(el('bDays').querySelectorAll('input[type=checkbox]'), function (c) {
+      c.checked = ['0', '1', '2', '3', '4', '6'].indexOf(c.getAttribute('data-day')) >= 0;
+    });
+    el('brSave').textContent = 'حفظ الفرع';
+    brClearErr();
+  }
+  function setBranchForm(b) {
+    var h = branchHours(b);
+    editingBranch = b.id;
+    el('brFormTitle').textContent = 'تعديل: ' + b.name;
+    el('bCode').value = b.id; el('bCode').disabled = true;
+    el('bName').value = b.name || ''; el('bAddr').value = b.address || '';
+    el('bPhone').value = b.phone || ''; el('bMap').value = b.map_link || '';
+    el('bOpen').value = hhmm(Number.isFinite(Number(h.open)) ? Number(h.open) : 660);
+    el('bClose').value = hhmm(Number.isFinite(Number(h.close)) ? Number(h.close) : 1200);
+    el('bOrder').value = b.sort || '';
+    Array.prototype.forEach.call(el('bDays').querySelectorAll('input[type=checkbox]'), function (c) {
+      c.checked = !!(h.days || {})[c.getAttribute('data-day')];
+    });
+    el('brSave').textContent = 'حفظ التعديل';
+    brClearErr();
+  }
+  function renderBranchList(list) {
+    var box = el('brList');
+    box.innerHTML = '';
+    el('brEmpty').hidden = list.length > 0;
+    el('brCount').textContent = list.length + ' فرع';
+    list.forEach(function (b) {
+      var h = branchHours(b);
+      var div = document.createElement('div');
+      div.className = 'offer';
+      div.innerHTML =
+        '<h3>' + b.name + (b.active ? '' : ' <span class="cancelled">(مخفي)</span>') + '</h3>' +
+        '<div class="muted">' + (b.address || '—') + '</div>' +
+        '<div class="muted">' + (b.phone || '—') + ' · ' + hhmm(Number(h.open || 660)) + ' — ' + hhmm(Number(h.close || 1200)) + '</div>' +
+        '<div class="muted">' + dayNames(h) + '</div>';
+      var row = document.createElement('div');
+      row.className = 'row';
+      var e = document.createElement('button');
+      e.type = 'button'; e.className = 'ghost'; e.textContent = 'تعديل';
+      e.addEventListener('click', function () { setBranchForm(b); });
+      row.appendChild(e);
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'ghost'; t.textContent = b.active ? 'إخفاء' : 'إظهار';
+      t.addEventListener('click', function () {
+        t.disabled = true;
+        post('/api/admin/branch-toggle', { pass: pass, id: b.id, active: !b.active })
+          .then(function () { setTimeout(loadBranches, 400); })
+          .catch(function () { t.disabled = false; brShowErr('مش قادرين نحدّث الفرع.'); });
+      });
+      row.appendChild(t);
+      div.appendChild(row);
+      box.appendChild(div);
+    });
+  }
+  function fillBranchFilter(list) {
+    var sel = el('branchFilter');
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">كل الفروع</option>';
+    list.forEach(function (b) {
+      var o = document.createElement('option');
+      o.value = b.id; o.textContent = b.name;
+      sel.appendChild(o);
+    });
+    sel.value = cur;
+  }
+  function loadBranches() {
+    post('/api/admin/branches', { pass: pass }).then(function (res) {
+      if (res.status !== 200) return;
+      branchCache = res.body.branches || [];
+      renderBranchList(branchCache);
+      fillBranchFilter(branchCache);
+      var sel = el('oBranch');
+      if (sel) {
+        var cur = sel.value;
+        sel.innerHTML = '<option value="all">كل الفروع</option>';
+        branchCache.forEach(function (b) {
+          if (!b.active) return;
+          var o = document.createElement('option');
+          o.value = b.id; o.textContent = b.name;
+          sel.appendChild(o);
+        });
+        sel.value = cur || 'all';
+      }
+    }).catch(function () {
+      el('brEmpty').hidden = false;
+      el('brEmpty').textContent = 'مش قادرين نقرأ الفروع.';
+    });
+  }
+  function saveBranch() {
+    brClearErr();
+    var days = {};
+    Array.prototype.forEach.call(el('bDays').querySelectorAll('input[type=checkbox]'), function (c) {
+      days[c.getAttribute('data-day')] = c.checked ? 1 : 0;
+    });
+    var body = {
+      pass: pass,
+      id: editingBranch || el('bCode').value.trim().toLowerCase(),
+      name: el('bName').value.trim(),
+      address: el('bAddr').value.trim(),
+      phone: el('bPhone').value.trim(),
+      map_link: el('bMap').value.trim(),
+      open: minutesOf(el('bOpen').value),
+      close: minutesOf(el('bClose').value),
+      days: days,
+      sort: Number(el('bOrder').value) || 0,
+      active: true
+    };
+    if (!body.id) { brShowErr('اكتب كود للفرع (حروف إنجليزي).'); return; }
+    if (!body.name) { brShowErr('اكتب اسم الفرع.'); return; }
+    if (!(body.open < body.close)) { brShowErr('وقت الفتح لازم يبقى قبل وقت القفل.'); return; }
+    var btn = el('brSave');
+    btn.disabled = true;
+    post('/api/admin/branch-save', body).then(function (res) {
+      btn.disabled = false;
+      if (res.status === 200 && res.body && res.body.ok) {
+        resetBranch();
+        loadBranches();
+      } else {
+        brShowErr('مش قادرين نحفظ الفرع. راجع البيانات.');
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      brShowErr('مش قادرين نحفظ الفرع.');
+    });
+  }
+  el('brSave').addEventListener('click', saveBranch);
+  el('brReset').addEventListener('click', resetBranch);
+  el('brRefresh').addEventListener('click', loadBranches);
+  if (el('branchFilter')) el('branchFilter').addEventListener('change', load);
 
   function loadOffers() {
     fillBranches();
