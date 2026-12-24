@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع لصالونك، والحجز جوّاه — بنيان | Bunyan</title>
+<meta name="description" content="صفحة واحدة بتشرح خدماتك وأسعارك، وبتخلي العميلة تحجز ميعادها بنفسها — من غير ما تسأل «فاضل ميعاد؟» وتستنى الرد.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="موقع لصالونك، والحجز جوّاه — بنيان | Bunyan">
+<meta property="og:description" content="صفحة واحدة بتشرح خدماتك وأسعارك، وبتخلي العميلة تحجز ميعادها بنفسها. تسليم من 5 لـ7 أيام.">
+<meta property="og:image" content="https://bunyandigital.github.io/demo-atelier-noor-cms/images/hero.webp">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="https://bunyandigital.github.io/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4d3533; --ink-2:rgba(77,53,51,.72); --ink-3:rgba(77,53,51,.52);
+    --hairline:rgba(77,53,51,.12); --page:#fdfcfb; --card:#fff; --muted:#f6f2ef;
+    --green:#14433a; --amber:#e0a44a; --teal:#3f7d6e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page); color:var(--ink); font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif; font-weight:400; font-size:16px; line-height:1.85; -webkit-text-size-adjust:100%}
+  img{max-width:100%; display:block}
+  a{color:var(--green)}
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px}
+  header.bar{position:sticky; top:0; z-index:10; background:rgba(253,252,251,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--hairline)}
+  .bar-in{display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:760px; margin:0 auto; padding:10px 20px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+  .brand img{width:34px; height:34px; border-radius:9px}
+  .brand b{font-weight:700; font-size:17px; letter-spacing:-.2px}
+  .bar a.wa{display:inline-flex; align-items:center; gap:6px; background:var(--green); color:#fff; text-decoration:none; font-size:14px; font-weight:600; padding:9px 14px; border-radius:999px; white-space:nowrap}
+  h1{font-size:31px; line-height:1.35; font-weight:700; margin:26px 0 10px; letter-spacing:-.4px}
+  .fact{color:var(--teal); font-weight:600; font-size:15px; margin:0 0 16px}
+  .intro{font-size:17px; color:var(--ink-2); margin:0 0 24px}
+  .hero{border-radius:20px; overflow:hidden; border:1px solid var(--hairline); background:var(--muted)}
+  .hero img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover}
+  .cap{color:var(--ink-3); font-size:13px; margin:8px 0 0}
+  h2{font-size:22px; font-weight:700; margin:40px 0 14px; letter-spacing:-.3px}
+  p{margin:0 0 14px; color:var(--ink)}
+  .lead-key{background:var(--muted); border-inline-start:4px solid var(--teal); border-radius:10px; padding:14px 16px; font-weight:600; margin:18px 0}
+  ol.steps{list-style:none; counter-reset:s; padding:0; margin:0 0 18px}
+  ol.steps li{counter-increment:s; position:relative; padding-inline-start:44px; margin:0 0 12px; color:var(--ink)}
+  ol.steps li::before{content:counter(s); position:absolute; inset-inline-start:0; top:2px; width:28px; height:28px; border-radius:50%; background:var(--green); color:#fff; font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center}
+  .feature{margin:0 0 22px}
+  .feature .sub{display:block; color:var(--ink-3); font-size:13px; margin-bottom:2px}
+  .feature h3{font-size:17px; font-weight:700; margin:0 0 6px}
+  .feature p{margin:0; color:var(--ink-2)}
+  .pricebox{background:var(--card); border:1px solid var(--hairline); border-radius:16px; padding:18px 18px 6px; margin:0 0 18px}
+  .note{background:var(--muted); border-radius:12px; padding:14px 16px; margin:14px 0 0}
+  .note b{display:block; margin-bottom:4px}
+  .note p{margin:0; color:var(--ink-2); font-size:15px}
+  .demo{border:1px solid var(--hairline); border-radius:16px; padding:12px; margin:0 0 14px; background:var(--card); display:flex; gap:12px; align-items:flex-start}
+  .demo .thumb{position:relative; flex:0 0 88px; width:88px; height:88px; border-radius:12px; overflow:hidden; background:var(--muted)}
+  .demo .thumb img{width:100%; height:100%; object-fit:cover}
+  .demo .thumb span{position:absolute; inset-inline-start:0; bottom:0; background:rgba(20,67,58,.85); color:#fff; font-size:10px; font-weight:600; padding:2px 6px; border-start-end-radius:8px}
+  .demo .body{flex:1; min-width:0}
+  .demo p{margin:0 0 10px; font-size:15px; color:var(--ink-2)}
+  .demo p strong{color:var(--ink)}
+  .sticky-wa{display:none}
+  @media (max-width:767px){
+    body{padding-bottom:88px}
+    .sticky-wa{display:flex; align-items:center; justify-content:center; gap:8px; position:fixed; inset-inline:14px; bottom:14px; z-index:30; background:var(--green); color:#fff; text-decoration:none; font-weight:700; font-size:16px; padding:15px 18px; border-radius:14px; box-shadow:0 8px 24px rgba(20,67,58,.28)}
+  }
+  .btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; font-size:15px; padding:11px 16px; border-radius:12px; border:1px solid var(--hairline); color:var(--green); background:var(--card)}
+  .btn.primary{background:var(--green); color:#fff; border-color:var(--green); padding:14px 20px; font-size:16px}
+  .faq{margin:0 0 18px}
+  .faq h3{font-size:16px; font-weight:700; margin:0 0 4px}
+  .faq p{margin:0; color:var(--ink-2); font-size:15px}
+  footer{border-top:1px solid var(--hairline); margin-top:44px; padding:26px 0 40px; background:var(--muted)}
+  .foot-in{max-width:760px; margin:0 auto; padding:0 20px}
+  .foot-brand{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+  .foot-brand img{width:44px; height:44px; border-radius:12px}
+  .foot-brand b{font-size:18px; font-weight:700}
+  .foot-brand span{display:block; color:var(--ink-3); font-size:13px; font-weight:400}
+  .foot-wa{display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--green); font-weight:600; font-size:15px}
+  .foot-wa bdi{direction:ltr; unicode-bidi:isolate}
+  .fine{color:var(--ink-3); font-size:13px; margin:14px 0 0; line-height:1.7}
+  .who{color:var(--ink-2); font-size:15px; margin:14px 0 0}
+  @media (min-width:768px){
+    h1{font-size:40px; margin-top:40px}
+    .intro{font-size:19px}
+    h2{font-size:26px; margin-top:52px}
+    .hero img{aspect-ratio:16/9}
+    body{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="https://bunyandigital.github.io/">
+      <img src="https://bunyandigital.github.io/logo.png" alt="بنيان">
+      <b>بنيان | Bunyan</b>
+    </a>
+    <a class="wa" href="https://wa.me/201060594850?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%B6+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">واتساب</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>موقع لصالونك، والحجز جوّاه</h1>
+  <p class="fact">تسليم من 5 لـ7 أيام</p>
+  <p class="intro">صفحة واحدة بتشرح خدماتك وأسعارك، وبتخلي العميلة تحجز ميعادها بنفسها — من غير ما تسألك «فاضل ميعاد؟» وتستنى الرد.</p>
+
+  <figure style="margin:0">
+    <div class="hero"><img src="https://bunyandigital.github.io/demo-atelier-noor-cms/images/hero.webp" alt="من جوه صالون" loading="lazy"></div>
+    <figcaption class="cap">صورة توضيحية.</figcaption>
+  </figure>
+
+  <h2>المشكلة</h2>
+  <p>العميلة تسأل «فاضل ميعاد؟» على واتساب. الرد يتأخر ساعات لأنك مشغول، وترجع تلاقي الميعاد اتحجز. أو ميعادين يتحجزوا في نفس الوقت، وواحدة تزعل.</p>
+  <p>ده بيخسّرك عميلات، مش عشان شغلك ناقص — عشان مفيش مكان تشوف فيه المواعيد الفاضية وتحجز لوحدها.</p>
+
+  <h2>الحل</h2>
+  <ol class="steps">
+    <li>تختار الخدمة اللي عايزاها، بأسعارها.</li>
+    <li>تشوف المواعيد الفاضية الحقيقية وتختار منها.</li>
+    <li>تكتب اسمها ورقمها، ويظهر لها رقم حجز.</li>
+  </ol>
+  <p class="lead-key">والميعاد بيتقفل على طول. أي عميلة تانية تفتح الموقع مش هتلاقي الميعاد ده، حتى لو فتحت من موبايل تاني.</p>
+  <p>وإنت بيوصلك على واتساب كل التفاصيل: الخدمة، والميعاد، والمدة، والسعر، ورقم الحجز.</p>
+  <p>وعندك صفحة حجوزات خاصة بيك: تشوف كل الحجوزات الجاية بالاسم والرقم والسعر، وتلغي أي حجز فيرجع الميعاد يبان للناس تاني على طول.</p>
+
+  <h2>المزايا</h2>
+
+  <div class="feature">
+    <span class="sub">مش قالب جاهز</span>
+    <h3>5 صفحات بتصميم مخصوص</h3>
+    <p>الزائرة تلاقي كل حاجة في مكان واحد: الرئيسية، الخدمات والأسعار، عن المكان، صور الشغل، والتواصل. الشكل والألوان والترتيب على مزاجك إنت، مش زي أي صالون تاني.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">أغلب الزوار من الموبايل</span>
+    <h3>مظبوط على الموبايل</h3>
+    <p>الصفحات بتتقرأ وتتستخدم من شاشة الموبايل من غير تكبير ولا لف. العميلة تشوف الخدمة والسعر وتحجز وهي واقفة.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">بدل «بكام؟» كل شوية</span>
+    <h3>الخدمات والأسعار مكتوبة</h3>
+    <p>كل خدمة بسعرها ومدةها في مكان ثابت، بدل ما كل عميلة تسأل لوحدها وتستنى. وإنت اللي بتحدد اللي يظهر.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">الحجز اللي بيفرق</span>
+    <h3>الحجز من جوه الموقع</h3>
+    <p>العميلة تختار الخدمة والميعاد وتحجز لوحدها في أي وقت، حتى بالليل وإنت نايم. الميعاد بيتقفل للكل، وبيوصلك واتساب بالتفاصيل.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">لصاحب المكان بس</span>
+    <h3>صفحة الحجوزات بتاعتك</h3>
+    <p>صفحة لوحدك تشوف فيها الحجوزات الجاية، وتلغي اللي تحب، فيرجع الميعاد متاح للناس تاني على طول.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">في أي صفحة</span>
+    <h3>زرار واتساب</h3>
+    <p>زرار ثابت في كل صفحة، العميلة تدوس تكلمك على طول من غير ما تدور على رقمك.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">من غير كلام تقني</span>
+    <h3>معمول عشان جوجل يعرفك</h3>
+    <p>كل صفحة ليها عنوان ووصف واضحين، والموقع معمول عشان جوجل يعرف اسم المكان ومكانه ويقدر يطلّعه لما حد يدوّر على صالون أو عيادة في منطقتك — والموقع سريع وبيفتح مظبوط على الموبايل.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">ملكك إنت</span>
+    <h3>الدومين باسمك</h3>
+    <p>لينك زي اسم مكانك، بيتسجل باسمك وإنت اللي بتدفعه سنوي، فمش مربوط بحد.</p>
+  </div>
+  <div class="feature">
+    <span class="sub">على حسابي</span>
+    <h3>الاستضافة مجانية</h3>
+    <p>الموقع شغال على استضافة مجانية، فمش هتدفع مصاريف عشان يفضل شغال.</p>
+  </div>
+
+  <h2>السعر</h2>
+  <div class="pricebox">
+    <p>السعر بيتقال في الرسالة اللي وصلتك، وبيختلف حسب الباكدج اللي تحتاجه: موقع لوحده، أو موقع بحجز وصفحة حجوزات.</p>
+    <p>لو مش عارف إيه اللي يناسبك، كلّمني على واتساب وقوللي نوع المكان والخدمات اللي عندك، وأنا أقولك الباكدج والسعر.</p>
+    <div class="note">
+      <b>الدفع بعد ما تشوف المعاينة</b>
+      <p>بتشوف الموقع الأول على لينك معاينة. لو عاجبك، نكمّل وننشر على الدومين بتاعك. ولو مش عاجبك، مفيش حاجة عليك.</p>
+    </div>
+  </div>
+
+  <h2>الخطوات</h2>
+  <ol class="steps">
+    <li>نتفق على الخدمات والأسعار والشكل، وتبعتلي النصوص والصور اللي عندك.</li>
+    <li>أبني الموقع، ومن 5 لـ7 أيام بعد ما توصلني، بتشوف المعاينة على لينك.</li>
+    <li>بتقول التعديلات (تعديلين)، وبنظبطها.</li>
+  </ol>
+
+  <h2>إيه اللي بيحصل بعد ما توافق</h2>
+  <ol class="steps">
+    <li>بتوافق على المعاينة، ولو فيه تعديلات بنظبطها الأول.</li>
+    <li>بتدفع.</li>
+    <li>بننشر الموقع على الدومين باسمك.</li>
+    <li>بتستلم الموقع شغال، بالنصوص والصور اللي بعتهالي.</li>
+  </ol>
+
+  <h2>نماذج</h2>
+  <p>دي نماذج عملتها بنفسي، بأسماء وأسعار وصور توضيحية — مش أماكن حقيقية. افتحهم من الموبايل وشوف الحجز بنفسك:</p>
+  <div class="demo">
+    <div class="thumb"><img src="https://bunyandigital.github.io/demo-salon-booking/images/amb-1.webp" alt="من جوه نموذج همسة" loading="lazy" width="88" height="88"><span>تجريبي</span></div>
+    <div class="body">
+      <p><strong>همسة</strong> — صالون نسائي في طنطا، وفيه حجز حقيقي على السيرفر.</p>
+      <a class="btn" href="https://bunyandigital.github.io/demo-salon-booking/">افتح النموذج ↗</a>
+    </div>
+  </div>
+  <div class="demo">
+    <div class="thumb"><img src="https://bunyandigital.github.io/demo-atelier-noor-cms/images/amb-2.webp" alt="من جوه نموذج أتيليه نور" loading="lazy" width="88" height="88"><span>تجريبي</span></div>
+    <div class="body">
+      <p><strong>أتيليه نور</strong> — صالون شعر وتجميل في الزمالك، بخدمات وأسعار مختلفة.</p>
+      <a class="btn" href="https://bunyandigital.github.io/demo-atelier-noor-cms/">افتح النموذج ↗</a>
+    </div>
+  </div>
+
+  <h2>أسئلة بتتكرر</h2>
+  <div class="faq">
+    <h3>الدومين باسمي ولا باسمك؟</h3>
+    <p>باسمك إنت. بيتسجل باسمك وإنت اللي بتدفعه سنوي، فمش مربوط بحد.</p>
+  </div>
+  <div class="faq">
+    <h3>الاستضافة؟</h3>
+    <p>مجانية. مش هتدفع عشان الموقع يفضل شغال.</p>
+  </div>
+  <div class="faq">
+    <h3>أي تعديل بعد التسليم؟</h3>
+    <p>بيتقال بسعره وقتها، ومفيش أي التزام عليك.</p>
+  </div>
+  <div class="faq">
+    <h3>مين بيجهز الكلام والصور؟</h3>
+    <p>إنت بتديني النصوص والصور اللي عندك، وأنا برتبهم في الصفحات.</p>
+  </div>
+  <div class="faq">
+    <h3>هطلع الأول في جوجل؟</h3>
+    <p>مفيش حد يضمن الترتيب في جوجل. اللي بيتعمل إن جوجل يعرف اسم المكان ومكانه وخدماته، والصفحات تكون سريعة ومظبوطة على الموبايل.</p>
+  </div>
+
+  <h2>نبدأ</h2>
+  <p>ابعتلي على واتساب، وقوللي نوع المكان والخدمات اللي عندك — وأنا أقولك الباكدج المناسب والمدة.</p>
+  <p class="who">اللي هيتواصل معاك: <strong>محمد سعيد</strong>، مطور ويب من طنطا.</p>
+  <p style="margin:18px 0 8px"><a class="btn primary" href="https://wa.me/201060594850?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%B6+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">كلّمني على واتساب</a></p>
+</main>
+
+<a class="sticky-wa" href="https://wa.me/201060594850?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%B6+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">كلّمني على واتساب</a>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="https://bunyandigital.github.io/logo.png" alt="بنيان">
+      <div>
+        <b>بنيان | Bunyan</b>
+        <span>مواقع سريعة للمحلات والعيادات والبراندات</span>
+      </div>
+    </div>
+    <a class="foot-wa" href="https://wa.me/201060594850">واتساب: <bdi>+20 106 059 4850</bdi></a>
+    <p class="fine">المزايا والخطوات محدّثة 24 ديسمبر 2026. النماذج تجريبية والأسماء والأسعار فيها للتوضيح.</p>
+  </div>
+</footer>
+
+</body>
+</html>
