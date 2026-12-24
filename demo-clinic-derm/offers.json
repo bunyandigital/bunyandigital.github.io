@@ -19,7 +19,18 @@
       "price_after": 850,
       "branch": "maadi",
       "starts": "2026-12-01",
-      "ends": "2026-12-10",
+      "ends": "2026-12-31",
+      "active": true
+    },
+    {
+      "id": "of-3",
+      "title": "بلازما للشعر — ٣ جلسات",
+      "descr": "تلات جلسات بلازما لفروة الرأس بفاصل أسبوعين، بدل سعر الجلسة",
+      "price_before": 3600,
+      "price_after": 3000,
+      "branch": "all",
+      "starts": "2026-12-01",
+      "ends": "2026-12-31",
       "active": true
     }
   ]
