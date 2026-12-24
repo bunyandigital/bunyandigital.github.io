@@ -175,6 +175,9 @@
     clearErr();
     var name = document.getElementById('fName').value.trim();
     var phone = document.getElementById('fPhone').value.trim();
+    // honeypot: bots fill hidden fields, humans never see this one
+    var hp = document.getElementById('fWeb');
+    if (hp && hp.value.trim()) { fail('حصلت مشكلة. جرّب تاني.'); return; }
     if (!state.svc) { fail('اختار الخدمة الأول.'); return; }
     if (!state.date) { fail('اختار اليوم.'); return; }
     if (!state.time) { fail('اختار الساعة.'); return; }
