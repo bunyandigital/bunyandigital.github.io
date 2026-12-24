@@ -63,6 +63,7 @@
     <div class="tabs">
       <button class="tab on" id="tabBtnBookings" type="button">الحجوزات</button>
       <button class="tab" id="tabBtnOffers" type="button">العروض</button>
+      <button class="tab" id="tabBtnBa" type="button">قبل وبعد</button>
     </div>
     <div id="tabBookings">
     <div class="bar">
@@ -115,6 +116,39 @@
         </div>
         <div id="offersList"></div>
         <p class="muted" id="offersEmpty" hidden>مفيش عروض لسه. اكتب عرض فوق واضغط حفظ.</p>
+      </div>
+    </div>
+
+    <div id="tabBa" hidden>
+      <div class="card">
+        <h2 style="font-size:17px;margin:0 0 6px" id="baFormTitle">حالة جديدة</h2>
+        <label for="bTreat">نوع العلاج</label>
+        <input id="bTreat" type="text" placeholder="ليزر إزالة الشعر">
+        <label for="bCap">وصف قصير</label>
+        <input id="bCap" type="text" placeholder="٦ جلسات على منطقة الوجه بفاصل ٤ أسابيع">
+        <div class="two">
+          <div><label for="bSess">عدد الجلسات</label><input id="bSess" type="number" inputmode="numeric" placeholder="6"></div>
+          <div><label for="bDate">تاريخ الموافقة</label><input id="bDate" type="date"></div>
+        </div>
+        <label for="bImg">رابط الصورة (نفس الصورة للطرفين)</label>
+        <input id="bImg" type="url" placeholder="https://...">
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px">
+          <input id="bConsent" type="checkbox" style="width:auto">
+          <span>الموافقة المكتوبة متسجلة من المريض</span>
+        </label>
+        <p class="muted" style="margin:4px 0 0">من غير الموافقة، الحالة متظهرش على الموقع حتى لو مفعّلة.</p>
+        <div class="err" id="baErr"></div>
+        <button id="baSave" type="button">حفظ الحالة</button>
+        <button class="ghost" id="baReset" type="button">حالة جديدة</button>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="bar">
+          <span class="badge" id="baCount">—</span>
+          <button class="ghost" id="baRefresh" type="button">تحديث</button>
+        </div>
+        <div id="baList"></div>
+        <p class="muted" id="baEmpty" hidden>مفيش حالات لسه.</p>
       </div>
     </div>
   </div>
@@ -248,15 +282,18 @@
   }
 
   function tabShow(which) {
-    var b = which === 'offers';
-    el('tabBookings').hidden = b;
-    el('tabOffers').hidden = !b;
-    el('tabBtnBookings').className = 'tab' + (b ? '' : ' on');
-    el('tabBtnOffers').className = 'tab' + (b ? ' on' : '');
-    if (b) loadOffers();
+    el('tabBookings').hidden = which !== 'bookings';
+    el('tabOffers').hidden = which !== 'offers';
+    el('tabBa').hidden = which !== 'ba';
+    el('tabBtnBookings').className = 'tab' + (which === 'bookings' ? ' on' : '');
+    el('tabBtnOffers').className = 'tab' + (which === 'offers' ? ' on' : '');
+    el('tabBtnBa').className = 'tab' + (which === 'ba' ? ' on' : '');
+    if (which === 'offers') loadOffers();
+    if (which === 'ba') loadBa();
   }
   el('tabBtnBookings').addEventListener('click', function () { tabShow('bookings'); });
   el('tabBtnOffers').addEventListener('click', function () { tabShow('offers'); });
+  el('tabBtnBa').addEventListener('click', function () { tabShow('ba'); });
 
   function fmtDate(s) {
     if (!s) return '';
@@ -383,6 +420,153 @@
     el('ghToken').value = '';
     el('ghNote').hidden = true;
     loadOffers();
+  });
+
+
+  /* ---------- قبل وبعد ---------- */
+  var BA_PATH = 'demo-clinic-derm/before-after.json';
+  var editingBa = '';
+  var baErr = el('baErr');
+  var baList = el('baList');
+
+  function ghRead(path) {
+    var url = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + path + '?ref=' + GH.branch + '&t=' + Date.now();
+    return fetch(url, { headers: ghHeaders(), cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('read ' + r.status);
+      return r.json().then(function (j) {
+        var data = {};
+        try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
+        return { sha: j.sha, data: data };
+      });
+    });
+  }
+  function ghWrite(path, data, msg) {
+    var url = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + path;
+    return ghRead(path).then(function (cur) {
+      var h = ghHeaders();
+      h['content-type'] = 'application/json';
+      return fetch(url, {
+        method: 'PUT', headers: h,
+        body: JSON.stringify({ message: msg || 'update from admin page', content: b64enc(JSON.stringify(data, null, 2)), sha: cur.sha, branch: GH.branch })
+      }).then(function (r) { if (!r.ok) throw new Error('write ' + r.status); return r.json(); });
+    });
+  }
+
+  function baShowErr(m) { baErr.textContent = m; baErr.classList.add('show'); }
+
+  function renderBa(list) {
+    baList.innerHTML = '';
+    el('baEmpty').hidden = list.length > 0;
+    el('baCount').textContent = list.length + ' حالة';
+    list.forEach(function (c) {
+      var published = c.active !== false && c.consent === true;
+      var div = document.createElement('div');
+      div.className = 'offer';
+      div.innerHTML =
+        '<h3>' + c.treatmentName + (c.sessions ? ' · ' + c.sessions + ' جلسات' : '') + '</h3>' +
+        '<div class="muted">' + (c.caption || '') + '</div>' +
+        '<div class="muted">الموافقة: <b class="' + (c.consent ? '' : 'off') + '">' + (c.consent ? 'متسجلة' + (c.consentDate ? ' — ' + fmtDate(c.consentDate) : '') : 'ناقصة') + '</b> · ' +
+        (published ? 'ظاهرة على الموقع' : 'مش منشورة') + '</div>';
+      var row = document.createElement('div');
+      row.className = 'row';
+
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'ghost';
+      t.textContent = c.active === false ? 'تشغيل' : 'إيقاف';
+      t.addEventListener('click', function () {
+        t.disabled = true;
+        ghRead(BA_PATH).then(function (cur) {
+          var cases = (cur.data.cases || []).map(function (x) { return x.id === c.id ? Object.assign({}, x, { active: x.active === false }) : x; });
+          return ghWrite(BA_PATH, { cases: cases }, 'حالة قبل/بعد: ' + (c.active === false ? 'تشغيل ' : 'إيقاف ') + c.treatmentName);
+        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { t.disabled = false; baShowErr('مش قادرين نحفظ التغيير.'); });
+      });
+      row.appendChild(t);
+
+      var k = document.createElement('button');
+      k.type = 'button'; k.className = 'ghost';
+      k.textContent = c.consent ? 'إلغاء الموافقة' : 'تسجيل موافقة';
+      k.addEventListener('click', function () {
+        k.disabled = true;
+        ghRead(BA_PATH).then(function (cur) {
+          var cases = (cur.data.cases || []).map(function (x) {
+            return x.id === c.id ? Object.assign({}, x, { consent: !c.consent, consentDate: c.consent ? '' : todayCairo() }) : x;
+          });
+          return ghWrite(BA_PATH, { cases: cases }, 'موافقة قبل/بعد: ' + c.treatmentName);
+        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { k.disabled = false; baShowErr('مش قادرين نحفظ الموافقة.'); });
+      });
+      row.appendChild(k);
+
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'ghost';
+      d.textContent = 'حذف';
+      d.addEventListener('click', function () {
+        if (!confirm('تحذف الحالة دي؟')) return;
+        d.disabled = true;
+        ghRead(BA_PATH).then(function (cur) {
+          return ghWrite(BA_PATH, { cases: (cur.data.cases || []).filter(function (x) { return x.id !== c.id; }) }, 'حذف حالة قبل/بعد: ' + c.treatmentName);
+        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { d.disabled = false; baShowErr('مش قادرين نحذف الحالة.'); });
+      });
+      row.appendChild(d);
+      div.appendChild(row);
+      baList.appendChild(div);
+    });
+  }
+
+  function loadBa() {
+    el('baEmpty').hidden = true;
+    ghRead(BA_PATH).then(function (cur) {
+      el('ghNote').hidden = el('ghNote').hidden && !!token();
+      renderBa(cur.data.cases || []);
+    }).catch(function () {
+      el('baEmpty').hidden = false;
+      el('baEmpty').textContent = 'مش قادرين نقرأ ملف قبل/بعد.';
+    });
+  }
+
+  function resetBa() {
+    editingBa = '';
+    el('baFormTitle').textContent = 'حالة جديدة';
+    el('bTreat').value = ''; el('bCap').value = ''; el('bSess').value = '';
+    el('bImg').value = ''; el('bDate').value = todayCairo(); el('bConsent').checked = false;
+    baErr.classList.remove('show');
+    el('baSave').textContent = 'حفظ الحالة';
+  }
+  el('baReset').addEventListener('click', resetBa);
+  el('baRefresh').addEventListener('click', loadBa);
+
+  el('baSave').addEventListener('click', function () {
+    var c = {
+      id: editingBa || ('ba-' + Date.now()),
+      treatment: 'general',
+      treatmentName: el('bTreat').value.trim(),
+      caption: el('bCap').value.trim(),
+      sessions: Number(el('bSess').value) || 0,
+      img: el('bImg').value.trim(),
+      consent: el('bConsent').checked,
+      consentDate: el('bConsent').checked ? (el('bDate').value || todayCairo()) : '',
+      active: true
+    };
+    if (!c.treatmentName) { baShowErr('اكتب نوع العلاج.'); return; }
+    if (!c.img) { baShowErr('حط رابط الصورة.'); return; }
+    baErr.classList.remove('show');
+    var btn = el('baSave');
+    btn.disabled = true;
+    ghRead(BA_PATH).then(function (cur) {
+      var found = false;
+      var cases = (cur.data.cases || []).map(function (x) {
+        if (x.id === c.id) { found = true; return Object.assign({}, x, c, { treatment: x.treatment || 'general' }); }
+        return x;
+      });
+      if (!found) cases.push(c);
+      return ghWrite(BA_PATH, { cases: cases }, 'حالة قبل/بعد: ' + c.treatmentName);
+    }).then(function () {
+      btn.disabled = false;
+      resetBa();
+      setTimeout(loadBa, 1500);
+    }).catch(function () {
+      btn.disabled = false;
+      baShowErr('مش قادرين نحفظ الحالة. راجع صلاحية الكتابة.');
+    });
   });
 
   el('offerSave').addEventListener('click', function () {
