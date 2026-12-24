@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور دِرم — عيادة جلدية وليزر | نموذج تجريبي من بنيان</title>
+<meta name="description" content="عيادة جلدية وليزر: الخدمات والأسعار، والحجز على الموقع في ٣ خطوات. نموذج تجريبي من بنيان.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نور دِرم — عيادة جلدية وليزر | نموذج تجريبي من بنيان">
+<meta property="og:description" content="الخدمات والأسعار مكتوبة، والحجز على الموقع في ٣ خطوات، والميعاد يتقفل عليك.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12232b; --body:#3c4a50; --muted:#6b7a80; --hair:#e4ecec;
+    --teal:#0f6b62; --teal-dark:#0a4f48; --mint:#eef6f4; --cream:#f7faf9; --white:#fff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+  a{color:var(--teal);text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  .demo-bar{background:var(--ink);color:#eaf3f1;font-size:13px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+  .demo-bar b{color:#fff}
+
+  header.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+  .bar-in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+  .mark{width:38px;height:38px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;letter-spacing:-1px}
+  .bar a.cta{background:var(--teal);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+
+  h1{font-size:34px;line-height:1.35;margin:26px 0 8px;letter-spacing:-.3px}
+  h2{font-size:24px;margin:44px 0 12px;letter-spacing:-.2px}
+  h3{font-size:18px;margin:0 0 6px}
+  p{margin:0 0 12px;color:var(--body)}
+  .lead{font-size:19px;color:var(--body)}
+  .kicker{color:var(--teal);font-weight:700;font-size:15px;margin:0 0 2px}
+
+  .hero-img{border-radius:var(--radius);overflow:hidden;margin:18px 0 0;background:var(--mint)}
+  .hero-img img{width:100%;height:auto}
+  .cap{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:#fff;color:var(--teal)}
+  .btn:active{transform:translateY(1px)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .svc{border:1px solid var(--hair);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:4px}
+  .svc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .svc b{font-size:16px}
+  .svc .price{color:var(--teal);font-weight:800;white-space:nowrap}
+  .svc span{color:var(--muted);font-size:13.5px}
+  .svc button{margin-top:8px;align-self:flex-start;background:var(--mint);color:var(--teal-dark);border:0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+
+  .card{background:var(--cream);border:1px solid var(--hair);border-radius:var(--radius);padding:18px}
+  .steps-head{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+  .steps-head div{flex:1 1 0;min-width:96px;text-align:center;font-size:13px;color:var(--muted);border-bottom:3px solid var(--hair);padding-bottom:6px}
+  .steps-head div.on{color:var(--teal);border-color:var(--teal);font-weight:700}
+  .steps-head div.done{color:var(--teal-dark);border-color:#9fcdc5}
+
+  .svc-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pick{border:1px solid var(--hair);background:#fff;border-radius:12px;padding:12px;text-align:right;cursor:pointer;font-family:inherit;font-size:15px;line-height:1.5}
+  .pick.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,107,98,.12)}
+  .pick b{display:block;font-size:15.5px}
+  .pick span{color:var(--muted);font-size:13px}
+
+  .dates{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+  .date{flex:0 0 auto;min-width:64px;border:1px solid var(--hair);background:#fff;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;font-family:inherit}
+  .date b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+  .date span{font-size:14.5px;font-weight:700}
+  .date.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .date.on b{color:#dff0ec}
+  .date.off{opacity:.4;text-decoration:line-through}
+
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:4px}
+  .time{border:1px solid var(--hair);background:#fff;border-radius:10px;padding:9px 6px;text-align:center;cursor:pointer;font-family:inherit;font-size:14.5px}
+  .time.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  .empty{color:var(--muted);font-size:14.5px;padding:6px 0}
+
+  label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+  input,textarea{width:100%;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus{outline:2px solid rgba(15,107,98,.25);border-color:var(--teal)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .err{display:none;color:#a3231b;background:#fdeceb;border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:12px}
+  .err.show{display:block}
+  .nav-btns{display:flex;gap:10px;margin-top:16px}
+  .nav-btns .btn{flex:1;justify-content:center}
+
+  .sum{border:1px dashed #b9d8d2;border-radius:12px;padding:12px 14px;margin-top:6px;background:#fff}
+  .sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+  .sum span{color:var(--muted)}
+
+  .done{text-align:center;padding:8px 0 4px}
+  .code{font-size:30px;font-weight:800;color:var(--teal);letter-spacing:1px;margin:6px 0 2px}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin-top:14px}
+  .about img{border-radius:var(--radius)}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .feat div{background:var(--mint);border-radius:14px;padding:14px}
+  .feat b{display:block;margin-bottom:2px}
+  .feat p{font-size:14px;margin:0;color:#3f5a55}
+
+  .faq{border-top:1px solid var(--hair);padding:14px 0}
+  .faq p{margin:4px 0 0;font-size:15.5px}
+
+  footer{margin-top:48px;background:var(--cream);border-top:1px solid var(--hair);padding:22px 0 26px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .fine{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+  .sticky a{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:14px;border-radius:14px;font-weight:800;box-shadow:0 8px 24px rgba(10,79,72,.25)}
+  body{padding-bottom:0}
+  @media (max-width:720px){
+    .sticky{display:block}
+    body{padding-bottom:78px}
+    h1{font-size:27px}
+    h2{font-size:21px}
+    .grid,.svc-pick,.row,.about{grid-template-columns:1fr}
+    .feat{grid-template-columns:1fr}
+    .lead{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>نموذج تجريبي من بنيان</b> — الاسم والأسعار والصور للتوضيح</div>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><span class="mark">ن</span> نور دِرم</div>
+    <a class="cta" href="#booking">احجز ميعادك</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">عيادة جلدية وليزر</p>
+  <h1>خدماتك وأسعارك واضحة، وميعادك تحجزه بنفسك</h1>
+  <p class="lead">اختار الخدمة واليوم والساعة، والميعاد يتقفل عليك. مفيش رسايل ولا انتظار رد.</p>
+  <div class="btns">
+    <a class="btn" href="#booking">احجز ميعادك</a>
+    <a class="btn ghost" href="https://wa.me/201060594850?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%86%D9%88%D8%B1%20%D8%AF%D9%90%D8%B1%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" rel="noopener">اسأل على واتساب</a>
+  </div>
+
+  <figure class="hero-img">
+    <img src="https://images.pexels.com/photos/7446683/pexels-photo-7446683.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="جلسة جلدية داخل العيادة" width="1100" height="733">
+  </figure>
+  <p class="cap">صورة توضيحية من مكتبة صور مجانية.</p>
+
+  <h2>الخدمات والأسعار</h2>
+  <p>كل خدمة بسعرها ومدتها. السعر النهائي بيتأكد في العيادة قبل الجلسة.</p>
+  <div class="grid" id="svcGrid"></div>
+
+  <h2 id="booking">احجز ميعادك</h2>
+  <div class="card">
+    <div class="steps-head" id="steps">
+      <div data-s="1" class="on">١. الخدمة</div>
+      <div data-s="2">٢. اليوم والساعة</div>
+      <div data-s="3">٣. بياناتك</div>
+    </div>
+
+    <section class="step" data-step="1">
+      <p style="margin-top:0">اختار الخدمة اللي محتاجها.</p>
+      <div class="svc-pick" id="svcPick"></div>
+      <div class="nav-btns"><button class="btn" id="toStep2" type="button" disabled>التالي</button></div>
+    </section>
+
+    <section class="step" data-step="2" hidden>
+      <p style="margin-top:0">اختار اليوم، وبعدها الساعة الفاضية.</p>
+      <div class="dates" id="dateRow"></div>
+      <div class="times" id="timeRow"></div>
+      <div class="empty" id="timeEmpty" hidden></div>
+      <div class="nav-btns">
+        <button class="btn ghost" type="button" data-back="1">رجوع</button>
+        <button class="btn" id="toStep3" type="button" disabled>التالي</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="3" hidden>
+      <div class="sum" id="sumBox"></div>
+      <label for="fName">الاسم</label>
+      <input id="fName" autocomplete="name" placeholder="اسمك">
+      <label for="fPhone">رقم الموبايل</label>
+      <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <label for="fNote">ملاحظة (اختياري)</label>
+      <textarea id="fNote" rows="2" placeholder="أي حاجة تحب تقولها للعيادة"></textarea>
+      <div class="err" id="formErr"></div>
+      <div class="nav-btns">
+        <button class="btn ghost" type="button" data-back="2">رجوع</button>
+        <button class="btn" id="doBook" type="button">تأكيد الحجز</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="4" hidden>
+      <div class="done">
+        <div style="font-size:34px">✓</div>
+        <h3 style="margin:2px 0 0">الحجز اتأكد</h3>
+        <p style="margin:4px 0 0">احتفظ برقم الحجز ده:</p>
+        <div class="code" id="doneCode">—</div>
+        <div class="sum" id="doneSum"></div>
+        <p style="font-size:14px;color:#6b7a80;margin-top:10px">هنكلمك على واتساب لو حصل أي تغيير. لو عايز تلغي، كلّمنا على واتساب.</p>
+      </div>
+    </section>
+  </div>
+
+  <h2>عن العيادة</h2>
+  <div class="about">
+    <div>
+      <p>عيادة جلدية وليزر في المعادي. بنشتغل على مشاكل البشرة والشعر، وجلسات الليزر بأجهزة حديثة، وبنتابع معاك بعد الجلسة.</p>
+      <div class="feat">
+        <div><b>جلدية</b><p>حب الشباب، التصبغات، والشامات.</p></div>
+        <div><b>ليزر</b><p>إزالة الشعر لكل مناطق الجسم.</p></div>
+        <div><b>عناية</b><p>تنظيف وتقشير وبلازما.</p></div>
+      </div>
+    </div>
+    <img src="https://images.pexels.com/photos/5069498/pexels-photo-5069498.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="جلسة ليزر" width="800" height="1200" loading="lazy">
+  </div>
+
+  <h2>أسئلة بتتكرر</h2>
+  <div class="faq"><h3>الدفع أونلاين؟</h3><p>لأ. الحجز أونلاين، والدفع في العيادة.</p></div>
+  <div class="faq"><h3>ألغي الحجز؟</h3><p>كلّمنا على واتساب، أو من صفحة إدارة الحجوزات، والميعاد يرجع يبان لحد تاني.</p></div>
+  <div class="faq"><h3>الأسعار نهائية؟</h3><p>السعر المكتوب للجلسة الواحدة. لو محتاج خطة علاج، الدكتور هيقولك السعر في الاستشارة.</p></div>
+  <div class="faq"><h3>ده عيادة حقيقية؟</h3><p>لأ. ده نموذج تجريبي من بنيان، والاسم والأسعار والصور للتوضيح.</p></div>
+
+  <div class="btns" style="margin-top:26px">
+    <a class="btn" href="#booking">احجز ميعادك</a>
+    <a class="btn ghost" href="admin.html">صفحة إدارة الحجوزات</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><span class="mark">ن</span> نور دِرم</div>
+      <div style="font-size:14px;color:var(--muted)">نموذج تجريبي من <b style="color:var(--ink)">بنيان | Bunyan</b></div>
+    </div>
+    <p class="fine">ده نموذج تجريبي معمول للعرض. الاسم والأسعار والصور للتوضيح، ومفيش دكاترة حقيقيين ولا مواعيد حقيقية. الحجز شغال فعلاً على قاعدة بيانات، وأي حجز هنا للاختبار.</p>
+  </div>
+</footer>
+
+<div class="sticky"><a href="#booking">احجز ميعادك</a></div>
+
+<script src="assets/booking.js?v=1" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
+</body>
+</html>
