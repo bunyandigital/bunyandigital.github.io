@@ -221,6 +221,20 @@
     document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  // hide the sticky WhatsApp button while the booking form is on screen,
+  // so it never covers a field or the submit button
+  (function () {
+    var sticky = document.querySelector('.sticky');
+    var head = document.getElementById('booking');
+    var card = head && head.nextElementSibling;
+    if (!sticky || !card || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        sticky.style.display = e.isIntersecting ? 'none' : '';
+      });
+    }, { threshold: 0 }).observe(card);
+  })();
+
   get('/api/config').then(function (c) {
     cfg = c; services = c.services || [];
     renderServices();
