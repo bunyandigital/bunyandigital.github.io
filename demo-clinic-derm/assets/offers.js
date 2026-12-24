@@ -20,16 +20,21 @@
       });
       if (!list.length) { box.hidden = true; return; }
       box.innerHTML = '';
+      function fmtEnd(s2) {
+        try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' }).format(new Date(s2 + 'T00:00:00')); }
+        catch (e) { return s2; }
+      }
       list.forEach(function (o) {
         var d = document.createElement('div');
         d.className = 'offer-card';
         var price = '<b>' + esc(o.price_after) + ' ج.م</b>' + (o.price_before ? '<s>' + esc(o.price_before) + ' ج.م</s>' : '');
         d.innerHTML =
-          '<span class="offer-tag">عرض</span>' +
-          '<div class="offer-body"><b class="offer-title">' + esc(o.title) + '</b>' +
-          (o.descr ? '<span class="offer-desc">' + esc(o.descr) + '</span>' : '') + '</div>' +
-          '<div class="offer-price">' + price + '</div>' +
-          '<a class="offer-cta" href="#booking">احجز</a>';
+          '<div class="offer-top"><span class="offer-tag">عرض محدود</span>' +
+          (o.ends ? '<span class="offer-until">لحد ' + esc(fmtEnd(o.ends)) + '</span>' : '') + '</div>' +
+          '<b class="offer-title">' + esc(o.title) + '</b>' +
+          (o.descr ? '<span class="offer-desc">' + esc(o.descr) + '</span>' : '') +
+          '<div class="offer-foot"><div class="offer-price">' + price + '</div>' +
+          '<a class="offer-cta" href="#booking">احجز العرض</a></div>';
         box.appendChild(d);
       });
       box.hidden = false;

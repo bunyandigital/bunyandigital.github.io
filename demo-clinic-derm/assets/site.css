@@ -129,7 +129,10 @@ footer{margin-top:44px;background:var(--cream);border-top:1px solid var(--hair);
 
 /* ---- offers strip ---- */
 .offers{display:grid;gap:10px;margin:18px 0 6px}
-.offer-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #cfe5dd;border-radius:14px;padding:12px 14px;box-shadow:0 1px 0 rgba(15,107,98,.04)}
+.offer-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#f2faf7,#ffffff);border:1.5px solid #bcdcd2;border-radius:18px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(15,107,98,.07)}
+.offer-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.offer-until{font-size:12.5px;color:#5b6b66}
+.offer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
 .offer-tag{background:#0f6b62;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:3px 10px}
 .offer-body{flex:1 1 160px;min-width:0;display:flex;flex-direction:column}
 .offer-title{font-size:15.5px;color:#12232b}
@@ -161,3 +164,11 @@ footer{margin-top:44px;background:var(--cream);border-top:1px solid var(--hair);
 .ba-case figcaption{padding:10px 12px;font-size:14px;color:#12232b}
 .ba-cap{display:block;color:#5b6b66;font-size:13px;margin-top:3px}
 @media(min-width:640px){.ba-grid{grid-template-columns:1fr 1fr}}
+
+/* ---- credibility strip ---- */
+.cred{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.cred>div{background:#fff;border:1px solid #e2ebe8;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.cred-k{font-size:12px;color:#6b7a80;font-weight:700}
+.cred b{font-size:15.5px;color:#12232b}
+.cred-s{font-size:12.5px;color:#6b7a80;line-height:1.5}
+@media(min-width:700px){.cred{grid-template-columns:repeat(4,1fr)}}
