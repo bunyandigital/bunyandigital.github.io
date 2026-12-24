@@ -11,17 +11,19 @@
     var fig = document.createElement('figure');
     fig.className = 'ba-case';
     fig.setAttribute('data-treatment', c.treatment);
+    var beforeImg = c.imgBefore || c.img;
+    var afterImg = c.imgAfter || c.img;
     fig.innerHTML =
       '<div class="ba-frame" role="group" aria-label="صورة قبل وبعد">' +
-        '<img class="ba-img ba-before" src="' + esc(c.img) + '" alt="قبل — صورة توضيحية" loading="lazy">' +
-        '<img class="ba-img ba-after" src="' + esc(c.img) + '" alt="بعد — صورة توضيحية" loading="lazy">' +
+        '<img class="ba-img ba-before" src="' + esc(beforeImg) + '" alt="قبل — صورة توضيحية" loading="lazy">' +
+        '<img class="ba-img ba-after" src="' + esc(afterImg) + '" alt="بعد — صورة توضيحية" loading="lazy">' +
         '<span class="ba-tag ba-tag-before">قبل</span>' +
         '<span class="ba-tag ba-tag-after">بعد</span>' +
         '<div class="ba-handle" tabindex="0" role="slider" aria-label="اسحب لمقارنة قبل وبعد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
           '<span class="ba-line"></span><span class="ba-knob">⇄</span>' +
         '</div>' +
       '</div>' +
-      '<figcaption><b>' + esc(c.treatmentName) + '</b>' + (c.sessions ? ' · ' + esc(c.sessions) + ' جلسات' : '') +
+      '<figcaption><b>' + esc(c.treatmentName) + '</b>' + (c.sessions ? (Number(c.sessions) === 1 ? ' · جلسة واحدة' : ' · ' + esc(c.sessions) + ' جلسات') : '') +
       '<span class="ba-cap">' + esc(c.caption) + '</span></figcaption>';
     var frame = fig.querySelector('.ba-frame');
     var handle = fig.querySelector('.ba-handle');
