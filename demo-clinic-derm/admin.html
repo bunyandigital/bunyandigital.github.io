@@ -76,7 +76,6 @@
         <tbody id="rows"></tbody>
       </table>
       <p class="muted" id="emptyRow" hidden>مفيش حجوزات لسه.</p>
-      <p class="muted">الحجوزات الملغية مش بتظهر هنا.</p>
     </div>
     </div>
 
@@ -180,9 +179,9 @@
       loginErr.classList.remove('show');
       loginCard.hidden = true;
       panel.hidden = false;
-      var all = res.body.bookings || [];
-      var list = all.filter(function (b) { return b.status === 'booked'; });
-      document.getElementById('count').textContent = list.length + ' حجز نشط';
+      var list = res.body.bookings || [];
+      var active = list.filter(function (b) { return b.status === 'booked'; }).length;
+      document.getElementById('count').textContent = list.length + ' حجز · ' + active + ' نشط';
       rows.innerHTML = '';
       document.getElementById('emptyRow').hidden = list.length > 0;
       list.forEach(function (b) {
