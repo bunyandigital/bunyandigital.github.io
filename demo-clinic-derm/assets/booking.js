@@ -304,11 +304,10 @@
         var b = res.body.booking;
         document.getElementById('doneCode').textContent = b.code;
         var d = new Date(b.date + 'T00:00:00');
-        document.getElementById('doneSum').innerHTML =
-          '<div><span>الفرع</span><b>' + b.branch + '</b></div>' +
-          '<div><span>الخدمة</span><b>' + b.service + '</b></div>' +
-          '<div><span>الميعاد</span><b>' + wdLong.format(d) + ' ' + mdLong.format(d) + ' · ' + label12(b.time) + '</b></div>' +
-          '<div><span>السعر</span><b>' + money(b.price) + ' ج.م</b></div>';
+        document.getElementById('doneBranch').textContent = b.branch;
+        document.getElementById('doneService').textContent = b.service;
+        document.getElementById('doneWhen').textContent = wdLong.format(d) + ' ' + mdLong.format(d) + ' · ' + label12(b.time);
+        document.getElementById('donePrice').textContent = money(b.price) + ' ج.م';
         formBox.hidden = true;
         doneBox.hidden = false;
         doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
