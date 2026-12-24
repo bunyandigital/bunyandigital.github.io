@@ -91,6 +91,9 @@
   .err.show{display:block}
   .nav-btns{display:flex;gap:10px;margin-top:16px}
   .nav-btns .btn{flex:1;justify-content:center}
+  .lbl{display:block;font-size:13.5px;font-weight:700;color:var(--teal-dark);margin:18px 0 8px}
+  .btn.wide{width:100%;justify-content:center;margin-top:18px}
+  .hint{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
 
   .sum{border:1px dashed #b9d8d2;border-radius:12px;padding:12px 14px;margin-top:6px;background:#fff}
   .sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
@@ -121,7 +124,11 @@
     body{padding-bottom:78px}
     h1{font-size:27px}
     h2{font-size:21px}
-    .grid,.svc-pick,.row,.about{grid-template-columns:1fr}
+    .grid,.row,.about{grid-template-columns:1fr}
+    .svc-pick{grid-template-columns:1fr 1fr;gap:8px}
+    .pick{padding:10px;font-size:13.5px;line-height:1.4}
+    .pick b{font-size:13.5px}
+    .pick span{font-size:12px}
     .feat{grid-template-columns:1fr}
     .lead{font-size:17px}
   }
@@ -157,52 +164,42 @@
 
   <h2 id="booking">احجز ميعادك</h2>
   <div class="card">
-    <div class="steps-head" id="steps">
-      <div data-s="1" class="on">١. الخدمة</div>
-      <div data-s="2">٢. اليوم والساعة</div>
-      <div data-s="3">٣. بياناتك</div>
+    <div id="bookForm">
+      <label class="lbl" for="svcPick">الخدمة</label>
+      <div class="svc-pick" id="svcPick"></div>
+
+      <label class="lbl" for="dateRow">اليوم</label>
+      <div class="dates" id="dateRow"></div>
+
+      <label class="lbl" for="timeRow">الساعة</label>
+      <div class="times" id="timeRow"></div>
+      <div class="empty" id="timeEmpty">اختار الخدمة واليوم، وهتلاقي المواعيد الفاضية هنا.</div>
+
+      <div class="row" style="margin-top:18px">
+        <div>
+          <label for="fName">اسمك</label>
+          <input id="fName" autocomplete="name" placeholder="اسمك">
+        </div>
+        <div>
+          <label for="fPhone">رقم الموبايل</label>
+          <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+
+      <div class="err" id="formErr"></div>
+      <button class="btn wide" id="doBook" type="button">احجز الميعاد</button>
+      <p class="hint">مفيش دفع أونلاين. الدفع في العيادة.</p>
     </div>
 
-    <section class="step" data-step="1">
-      <p style="margin-top:0">اختار الخدمة اللي محتاجها.</p>
-      <div class="svc-pick" id="svcPick"></div>
-      <div class="nav-btns"><button class="btn" id="toStep2" type="button" disabled>التالي</button></div>
-    </section>
-
-    <section class="step" data-step="2" hidden>
-      <p style="margin-top:0">اختار اليوم، وبعدها الساعة الفاضية.</p>
-      <div class="dates" id="dateRow"></div>
-      <div class="times" id="timeRow"></div>
-      <div class="empty" id="timeEmpty" hidden></div>
-      <div class="nav-btns">
-        <button class="btn ghost" type="button" data-back="1">رجوع</button>
-        <button class="btn" id="toStep3" type="button" disabled>التالي</button>
-      </div>
-    </section>
-
-    <section class="step" data-step="3" hidden>
-      <div class="sum" id="sumBox"></div>
-      <label for="fName">الاسم</label>
-      <input id="fName" autocomplete="name" placeholder="اسمك">
-      <label for="fPhone">رقم الموبايل</label>
-      <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
-      <label for="fNote">ملاحظة (اختياري)</label>
-      <textarea id="fNote" rows="2" placeholder="أي حاجة تحب تقولها للعيادة"></textarea>
-      <div class="err" id="formErr"></div>
-      <div class="nav-btns">
-        <button class="btn ghost" type="button" data-back="2">رجوع</button>
-        <button class="btn" id="doBook" type="button">تأكيد الحجز</button>
-      </div>
-    </section>
-
-    <section class="step" data-step="4" hidden>
+    <section id="doneBox" hidden>
       <div class="done">
         <div style="font-size:34px">✓</div>
         <h3 style="margin:2px 0 0">الحجز اتأكد</h3>
         <p style="margin:4px 0 0">احتفظ برقم الحجز ده:</p>
         <div class="code" id="doneCode">—</div>
         <div class="sum" id="doneSum"></div>
-        <p style="font-size:14px;color:#6b7a80;margin-top:10px">هنكلمك على واتساب لو حصل أي تغيير. لو عايز تلغي، كلّمنا على واتساب.</p>
+        <p style="font-size:14px;color:var(--muted);margin-top:10px">هنكلمك على واتساب لو حصل أي تغيير.</p>
+        <button class="btn ghost" id="again" type="button" style="margin-top:12px">احجز ميعاد تاني</button>
       </div>
     </section>
   </div>
@@ -244,6 +241,6 @@
 
 <div class="sticky"><a href="#booking">احجز ميعادك</a></div>
 
-<script src="assets/booking.js?v=1" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
+<script src="assets/booking.js?v=2" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
 </body>
 </html>
