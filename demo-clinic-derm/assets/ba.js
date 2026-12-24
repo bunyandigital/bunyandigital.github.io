@@ -28,7 +28,7 @@
     var pct = 50;
     function setPct(p) {
       pct = Math.max(2, Math.min(98, p));
-      frame.style.setProperty('--p', pct);
+      frame.style.setProperty('--p', String(pct));
       handle.style.left = pct + '%';
       handle.setAttribute('aria-valuenow', Math.round(pct));
     }
