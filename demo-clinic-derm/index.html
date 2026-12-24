@@ -127,11 +127,10 @@
   </div>
 
   <h2>قبل وبعد</h2>
-  <div class="note">الصور بتتضاف من حالات العيادة الحقيقية بعد موافقة المريض الكتابية. في النسخة النهائية القسم ده بيتعرض بصور من عندك، ومفيش صور مركّبة ولا نتائج متوقعة مكتوبة.</div>
-  <div class="cards3">
-    <article><span class="tag">مكان صورة</span><h3>حالة ١ — قبل</h3><p>صورة من العيادة بموافقة المريض.</p></article>
-    <article><span class="tag">مكان صورة</span><h3>حالة ١ — بعد</h3><p>نفس الإضاءة ونفس الزاوية، وبدون تعديل.</p></article>
-    <article><span class="tag">مكان صورة</span><h3>حالة ٢</h3><p>قبل وبعد لجلسات الليزر.</p></article>
+  <div class="ba-wrap" id="baBox" hidden>
+    <p class="ba-note">صور توضيحية لنموذج — مش نتايج حقيقية. في النسخة النهائية بتحط صور العيادة بموافقة المريض الكتابية، بنفس الإضاءة والزاوية، وبدون أي تعديل.</p>
+    <div class="ba-filters" id="baFilters"></div>
+    <div class="ba-grid" id="baGrid"></div>
   </div>
 
   <h2>آراء المرضى</h2>
@@ -185,6 +184,7 @@
     <a class="btn ghost" href="admin.html">صفحة إدارة الحجوزات</a>
   </div>
 <script src="assets/booking.js?v=4" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
+<script src="assets/ba.js?v=1" defer></script>
 <script src="assets/offers.js?v=1" defer></script>
 <script src="assets/extra.js?v=5" defer></script>
 
