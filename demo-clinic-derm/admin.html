@@ -80,12 +80,9 @@
     </div>
 
     <div id="tabOffers" hidden>
-      <div class="card" id="ghNote" hidden>
-        <h2 style="font-size:16px;margin:0 0 6px">صلاحية الحفظ (مرة واحدة)</h2>
-        <p class="muted" style="margin:0 0 6px">عشان الصفحة تقدر تحفظ العروض في ملف الموقع، الصق توكن جيت هاب بصلاحية كتابة على الريبو. بيتحفظ على الجهاز ده بس، ومش بيتبعت لأي حد.</p>
-        <label for="ghToken">توكن جيت هاب</label>
-        <input id="ghToken" type="password" placeholder="github_pat_...">
-        <button id="ghSave" type="button">حفظ الصلاحية</button>
+      <div class="card" id="ghNote">
+        <h2 style="font-size:16px;margin:0 0 6px">الحفظ من الصفحة دي</h2>
+        <p class="muted" style="margin:0">الصفحة دي بتقرأ العروض وحالات قبل/بعد من ملفات الموقع. الإضافة والتعديل والإيقاف بيشتغلوا بحساب العيادة نفسه عند التسليم (مسار محمي على السيرفر)، ومش بنحط أي مفتاح أو صلاحية في صفحة أو في متصفح.</p>
       </div>
 
       <div class="card">
@@ -134,9 +131,9 @@
         <input id="bImg" type="url" placeholder="https://...">
         <label style="display:flex;gap:8px;align-items:center;margin-top:12px">
           <input id="bConsent" type="checkbox" style="width:auto">
-          <span>الموافقة المكتوبة متسجلة من المريض</span>
+          <span>الموافقة المكتوبة متسجلة من المريض (تسجيل لقرار، مش دليل موافقة)</span>
         </label>
-        <p class="muted" style="margin:4px 0 0">من غير الموافقة، الحالة متظهرش على الموقع حتى لو مفعّلة.</p>
+        <p class="muted" style="margin:4px 0 0">من غير الموافقة، الحالة متظهرش على الموقع. وفي النموذج ممنوع أي صورة مريض حقيقية أو نتيجة حقيقية.</p>
         <div class="err" id="baErr"></div>
         <button id="baSave" type="button">حفظ الحالة</button>
         <button class="ghost" id="baReset" type="button">حالة جديدة</button>
@@ -230,7 +227,7 @@
   var BRANCHES = [{ id: 'all', name: 'كل الفروع' }, { id: 'maadi', name: 'المعادي' }, { id: 'tagamoa', name: 'التجمع الخامس' }];
 
   function el(id) { return document.getElementById(id); }
-  function token() { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } }
+  function token() { return ''; }
   function todayCairo() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
@@ -342,7 +339,7 @@
         readOffers().then(function (cur) {
           var next = cur.offers.map(function (x) { return x.id === o.id ? Object.assign({}, x, { active: x.active === false }) : x; });
           return writeOffers(next, (o.active === false ? 'عرض تشغيل: ' : 'عرض إيقاف: ') + o.title);
-        }).then(function () { setTimeout(loadOffers, 1200); }).catch(function () { t.disabled = false; showErr('مش قادرين نحفظ التغيير.'); });
+        }).then(function () { setTimeout(loadOffers, 1200); }).catch(function () { t.disabled = false; showErr('الحفظ من الصفحة دي مش متفعّل في النموذج. بيتوصل بحساب العيادة عند التسليم.'); });
       });
       row.appendChild(t);
 
@@ -375,7 +372,7 @@
         d.disabled = true;
         readOffers().then(function (cur) {
           return writeOffers(cur.offers.filter(function (x) { return x.id !== o.id; }), 'عرض حذف: ' + o.title);
-        }).then(function () { setTimeout(loadOffers, 1200); }).catch(function () { d.disabled = false; showErr('مش قادرين نحذف العرض.'); });
+        }).then(function () { setTimeout(loadOffers, 1200); }).catch(function () { d.disabled = false; showErr('الحفظ من الصفحة دي مش متفعّل في النموذج.'); });
       });
       row.appendChild(d);
 
@@ -413,14 +410,6 @@
   el('offerReset').addEventListener('click', resetForm);
   el('offersRefresh').addEventListener('click', loadOffers);
 
-  el('ghSave').addEventListener('click', function () {
-    var v = el('ghToken').value.trim();
-    if (!v) return;
-    try { localStorage.setItem('gh_token', v); } catch (e) {}
-    el('ghToken').value = '';
-    el('ghNote').hidden = true;
-    loadOffers();
-  });
 
 
   /* ---------- قبل وبعد ---------- */
@@ -478,7 +467,7 @@
         ghRead(BA_PATH).then(function (cur) {
           var cases = (cur.data.cases || []).map(function (x) { return x.id === c.id ? Object.assign({}, x, { active: x.active === false }) : x; });
           return ghWrite(BA_PATH, { cases: cases }, 'حالة قبل/بعد: ' + (c.active === false ? 'تشغيل ' : 'إيقاف ') + c.treatmentName);
-        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { t.disabled = false; baShowErr('مش قادرين نحفظ التغيير.'); });
+        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { t.disabled = false; baShowErr('الحفظ من الصفحة دي مش متفعّل في النموذج. بيتوصل بحساب العيادة عند التسليم.'); });
       });
       row.appendChild(t);
 
@@ -492,7 +481,7 @@
             return x.id === c.id ? Object.assign({}, x, { consent: !c.consent, consentDate: c.consent ? '' : todayCairo() }) : x;
           });
           return ghWrite(BA_PATH, { cases: cases }, 'موافقة قبل/بعد: ' + c.treatmentName);
-        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { k.disabled = false; baShowErr('مش قادرين نحفظ الموافقة.'); });
+        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { k.disabled = false; baShowErr('تسجيل الموافقة من الصفحة دي مش متفعّل في النموذج.'); });
       });
       row.appendChild(k);
 
@@ -504,7 +493,7 @@
         d.disabled = true;
         ghRead(BA_PATH).then(function (cur) {
           return ghWrite(BA_PATH, { cases: (cur.data.cases || []).filter(function (x) { return x.id !== c.id; }) }, 'حذف حالة قبل/بعد: ' + c.treatmentName);
-        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { d.disabled = false; baShowErr('مش قادرين نحذف الحالة.'); });
+        }).then(function () { setTimeout(loadBa, 1200); }).catch(function () { d.disabled = false; baShowErr('الحفظ من الصفحة دي مش متفعّل في النموذج.'); });
       });
       row.appendChild(d);
       div.appendChild(row);
@@ -565,7 +554,7 @@
       setTimeout(loadBa, 1500);
     }).catch(function () {
       btn.disabled = false;
-      baShowErr('مش قادرين نحفظ الحالة. راجع صلاحية الكتابة.');
+      baShowErr('الحفظ من الصفحة دي مش متفعّل في النموذج. بيتوصل بحساب العيادة عند التسليم.');
     });
   });
 
@@ -605,7 +594,7 @@
       setTimeout(loadOffers, 1500);
     }).catch(function () {
       btn.disabled = false;
-      showErr('مش قادرين نحفظ العرض. اتأكد إن صلاحية الكتابة على الريبو موجودة.');
+      showErr('الحفظ من الصفحة دي مش متفعّل في النموذج. بيتوصل بحساب العيادة عند التسليم.');
     });
   });
 })();
