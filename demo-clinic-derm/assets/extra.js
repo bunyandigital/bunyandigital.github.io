@@ -37,22 +37,20 @@
   }
   function attach() {
     var box = document.getElementById('doneBox'), btn = document.getElementById('icsBtn');
-    if (!box || !btn || !('MutationObserver' in window)) return;
-    new MutationObserver(function () {
+    if (!box || !btn) return;
+    var lastCode = null;
+    setInterval(function () {
       if (box.hidden) return;
-      var tries = 0;
-      (function wait() {
-        var b = window.__lastBooking;
-        if (!b && tries++ < 12) { setTimeout(wait, 250); return; }
-        if (!b) return;
-        try {
+      var b = window.__lastBooking;
+      if (!b || b.code === lastCode) return;
+      try {
         var blob = new Blob([icsFor(b)], { type: 'text/calendar;charset=utf-8' });
         btn.href = URL.createObjectURL(blob);
         btn.setAttribute('download', 'nour-derm-' + b.code + '.ics');
         btn.hidden = false;
-        } catch (e) {}
-      })();
-    }).observe(box, { attributes: true, attributeFilter: ['hidden'] });
+        lastCode = b.code;
+      } catch (e) {}
+    }, 400);
   }
   function todayRow() {
     var rows = document.querySelectorAll('.hours tbody tr');
