@@ -173,7 +173,6 @@ footer{margin-top:44px;background:var(--cream);border-top:1px solid var(--hair);
 .cred-s{font-size:12.5px;color:#6b7a80;line-height:1.5}
 @media(min-width:700px){.cred{grid-template-columns:repeat(4,1fr)}}
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 /* ===== restyle: نفس روح المراجع (تايبوغرافي كبير، حبات كروت كبيرة، أزرار Pill) ===== */
 :root{--ink:#0c2a25;--body:#3b4a46;--hair:#e3ece9;--teal:#0f6b62;--teal-dark:#0a4a44;--radius:22px}
@@ -198,4 +197,4 @@ h3{font-weight:800}
 .offer-card{border-radius:22px}
 .cred>div{border-radius:18px}
 .ba-frame{border-radius:20px 20px 0 0}
-@media(min-width:900px){h1{font-size:52px}.hero-band{padding:44px 40px 34px;border-radius:0 0 34px 34px}.wrap{padding:0 24px}}
+@media(min-width:900px){h1{font-size:52px}.hero-band{padding:44px 40px 34px;border-radius:0 0 34px 34px;margin:0 -24px}.wrap{padding:0 24px}}
