@@ -1,4 +1,4 @@
-/* Clinic demo booking widget — talks to the Cloudflare Worker API */
+/* Clinic demo booking — one simple form, talks to the Cloudflare Worker API */
 (function () {
   var grid = document.getElementById('svcGrid');
   if (!grid) return;
@@ -10,9 +10,9 @@
   var dateRow = document.getElementById('dateRow');
   var timeRow = document.getElementById('timeRow');
   var timeEmpty = document.getElementById('timeEmpty');
-  var toStep2 = document.getElementById('toStep2');
-  var toStep3 = document.getElementById('toStep3');
   var err = document.getElementById('formErr');
+  var formBox = document.getElementById('bookForm');
+  var doneBox = document.getElementById('doneBox');
 
   function get(path) {
     return fetch(API + path, { headers: { accept: 'application/json' } }).then(function (r) {
@@ -56,11 +56,9 @@
         '<span>' + s.dur + ' دقيقة</span>' +
         '<button type="button">احجز</button>';
       card.querySelector('button').addEventListener('click', function () {
-        state.svc = s.id;
-        renderPicks();
+        state.svc = s.id; state.time = null;
+        renderPicks(); renderTimes();
         document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        goStep(1);
-        toStep2.disabled = false;
       });
       grid.appendChild(card);
 
@@ -71,8 +69,7 @@
       pick.innerHTML = '<b>' + s.name + '</b><span>' + money(s.price) + ' ج.م · ' + s.dur + ' دقيقة</span>';
       pick.addEventListener('click', function () {
         state.svc = s.id; state.time = null;
-        renderPicks();
-        toStep2.disabled = false;
+        renderPicks(); renderTimes();
       });
       svcPick.appendChild(pick);
     });
@@ -87,7 +84,7 @@
   function dayList() {
     var out = [], base = new Date();
     base.setHours(0, 0, 0, 0);
-    var total = (cfg && cfg.days) || 14;
+    var total = Math.min((cfg && cfg.days) || 7, 7);
     for (var i = 0; i < total; i++) {
       var d = new Date(base.getTime());
       d.setDate(base.getDate() + i);
@@ -111,17 +108,25 @@
       b.innerHTML = '<b>' + wdShort.format(d) + '</b><span>' + d.getDate() + ' ' + mdShort.format(d) + '</span>';
       if (!closed) b.addEventListener('click', function () {
         state.date = k; state.time = null;
-        renderDates(); loadTimes();
+        renderDates(); renderTimes();
       });
       dateRow.appendChild(b);
     });
   }
 
-  function loadTimes() {
+  function renderTimes() {
     var svc = currentSvc();
     timeRow.innerHTML = '';
-    toStep3.disabled = true;
-    if (!svc || !state.date) { timeEmpty.hidden = true; return; }
+    if (!svc) {
+      timeEmpty.textContent = 'اختار الخدمة الأول.';
+      timeEmpty.hidden = false;
+      return;
+    }
+    if (!state.date) {
+      timeEmpty.textContent = 'اختار اليوم، وهتلاقي المواعيد الفاضية هنا.';
+      timeEmpty.hidden = false;
+      return;
+    }
     timeEmpty.textContent = 'بنحمّل المواعيد…';
     timeEmpty.hidden = false;
     get('/api/availability?date=' + encodeURIComponent(state.date) + '&service=' + encodeURIComponent(svc.id))
@@ -139,7 +144,7 @@
           b.className = 'time' + (state.time === t ? ' on' : '');
           b.textContent = label12(t);
           b.addEventListener('click', function () {
-            state.time = t; loadTimes(); toStep3.disabled = false;
+            state.time = t; renderTimes();
           });
           timeRow.appendChild(b);
         });
@@ -150,53 +155,40 @@
       });
   }
 
-  function goStep(n) {
-    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (el) {
-      el.hidden = el.getAttribute('data-step') !== String(n);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('#steps div'), function (el) {
-      var s = parseInt(el.getAttribute('data-s'), 10);
-      el.className = s === n ? 'on' : (s < n ? 'done' : '');
-    });
-    if (n === 2) { renderDates(); loadTimes(); }
-    if (n === 3) fillSummary();
-  }
-
-  function fillSummary() {
+  function fillSummary(el) {
     var svc = currentSvc();
     var d = new Date(state.date + 'T00:00:00');
-    document.getElementById('sumBox').innerHTML =
+    el.innerHTML =
       '<div><span>الخدمة</span><b>' + svc.name + '</b></div>' +
       '<div><span>الميعاد</span><b>' + wdLong.format(d) + ' ' + mdLong.format(d) + ' · ' + label12(state.time) + '</b></div>' +
-      '<div><span>المدة</span><b>' + svc.dur + ' دقيقة</b></div>' +
       '<div><span>السعر</span><b>' + money(svc.price) + ' ج.م</b></div>';
   }
 
-  function fail(msg) { err.textContent = msg; err.className = 'err show'; }
-  function clearErr() { err.className = 'err'; }
-
-  document.getElementById('toStep2').addEventListener('click', function () { goStep(2); });
-  toStep3.addEventListener('click', function () { clearErr(); goStep(3); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) {
-    b.addEventListener('click', function () { goStep(parseInt(b.getAttribute('data-back'), 10)); });
-  });
+  function fail(msg) {
+    err.textContent = msg;
+    err.className = 'err show';
+    if (err.scrollIntoView) err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function clearErr() { err.className = 'err'; err.textContent = ''; }
 
   document.getElementById('doBook').addEventListener('click', function () {
     clearErr();
     var name = document.getElementById('fName').value.trim();
     var phone = document.getElementById('fPhone').value.trim();
-    var note = document.getElementById('fNote').value.trim();
+    if (!state.svc) { fail('اختار الخدمة الأول.'); return; }
+    if (!state.date) { fail('اختار اليوم.'); return; }
+    if (!state.time) { fail('اختار الساعة.'); return; }
     if (!name) { fail('اكتب اسمك.'); return; }
     if (phone.replace(/\D/g, '').length < 8) { fail('اكتب رقم موبايل صح.'); return; }
     var btn = this;
     btn.disabled = true; btn.textContent = 'بنحجز…';
-    post('/api/book', { service: state.svc, date: state.date, time: state.time, name: name, phone: phone, note: note })
+    post('/api/book', { service: state.svc, date: state.date, time: state.time, name: name, phone: phone, note: '' })
       .then(function (res) {
-        btn.disabled = false; btn.textContent = 'تأكيد الحجز';
+        btn.disabled = false; btn.textContent = 'احجز الميعاد';
         if (res.status !== 200 || !res.body.booking) {
           var e = (res.body && res.body.error) || 'unknown';
-          if (e === 'taken') { fail('الميعاد ده اتحجز قبلك. اختار ميعاد تاني.'); goStep(2); loadTimes(); }
-          else if (e === 'closed') { fail('العيادة مقفولة في اليوم ده. اختار يوم تاني.'); goStep(2); }
+          if (e === 'taken') { fail('الميعاد ده اتحجز قبلك. اختار ميعاد تاني.'); state.time = null; renderTimes(); }
+          else if (e === 'closed') { fail('العيادة مقفولة في اليوم ده. اختار يوم تاني.'); }
           else if (e === 'contact') { fail('راجع الاسم والرقم.'); }
           else { fail('مش قادرين نحجز دلوقتي. جرّب تاني.'); }
           return;
@@ -208,17 +200,32 @@
           '<div><span>الخدمة</span><b>' + b.service + '</b></div>' +
           '<div><span>الميعاد</span><b>' + wdLong.format(d) + ' ' + mdLong.format(d) + ' · ' + label12(b.time) + '</b></div>' +
           '<div><span>السعر</span><b>' + money(b.price) + ' ج.م</b></div>';
-        goStep(4);
+        formBox.hidden = true;
+        doneBox.hidden = false;
+        doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'تأكيد الحجز';
+        btn.disabled = false; btn.textContent = 'احجز الميعاد';
         fail('مش قادرين نحجز دلوقتي. جرّب تاني.');
       });
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    state.svc = null; state.date = null; state.time = null;
+    document.getElementById('fName').value = '';
+    document.getElementById('fPhone').value = '';
+    clearErr();
+    renderPicks(); renderDates(); renderTimes();
+    doneBox.hidden = true;
+    formBox.hidden = false;
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   get('/api/config').then(function (c) {
     cfg = c; services = c.services || [];
     renderServices();
+    renderDates();
+    renderTimes();
   }).catch(function () {
     grid.innerHTML = '<div class="empty">مش قادرين نحمّل الخدمات دلوقتي.</div>';
   });
