@@ -31,7 +31,7 @@
       "starts": "2026-12-24",
       "ends": "2026-12-31",
       "branch": "all",
-      "active": true
+      "active": false
     }
   ]
 }
