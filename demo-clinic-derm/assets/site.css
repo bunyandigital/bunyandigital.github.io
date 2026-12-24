@@ -123,7 +123,7 @@ footer{margin-top:44px;background:var(--cream);border-top:1px solid var(--hair);
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* ---- offers strip ---- */
-.offers{display:grid;gap:10px;margin:18px 0 6px}
+.offers{display:block;margin:18px 0 6px}
 .offer-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#f2faf7,#ffffff);border:1.5px solid #bcdcd2;border-radius:18px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(15,107,98,.07); border-radius:22px}
 .offer-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .offer-until{font-size:12.5px;color:#5b6b66}
@@ -135,6 +135,18 @@ footer{margin-top:44px;background:var(--cream);border-top:1px solid var(--hair);
 .offer-price b{color:#0f6b62;font-size:17px}
 .offer-price s{color:#8a9994;font-size:13px}
 .offer-cta{background:#0f6b62;color:#fff;text-decoration:none;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700}
+.of-vp{overflow:hidden;border-radius:22px}
+.of-track{display:flex;align-items:stretch;transition:transform .5s cubic-bezier(.4,0,.2,1);will-change:transform}
+.of-track>.offer-card{flex:0 0 100%;min-width:100%;touch-action:pan-y}
+.of-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.of-arrow{width:34px;height:34px;border-radius:999px;border:1px solid var(--hair);background:#fff;color:var(--teal);display:grid;place-items:center;cursor:pointer;padding:0}
+.of-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.of-arrow:hover{background:var(--mint)}
+.of-dots{display:flex;align-items:center;gap:8px}
+.of-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#c8dad5;cursor:pointer;transition:width .2s ease,background .2s ease}
+.of-dot[aria-current="true"]{background:var(--teal);width:22px}
+@media(max-width:720px){.of-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.of-track{transition:none}.of-dot{transition:none}}
 @media(max-width:420px){.offer-card{gap:8px}.offer-cta{padding:8px 14px}}
 /* ---- before / after ---- */
 .ba-wrap{margin:26px 0 6px}
