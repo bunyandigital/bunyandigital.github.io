@@ -1,26 +1,11 @@
 /* Small extras: add-to-calendar after a booking, and highlight today's hours row. */
 (function () {
-  try {
-    var of = window.fetch;
-    if (typeof of === 'function') {
-      window.fetch = function (u, o) {
-        var p = of.apply(this, arguments);
-        try {
-          if (String(u).indexOf('/api/book') > -1) {
-            p.then(function (r) { try { r.clone().json().then(function (j) { if (j && j.booking) window.__lastBooking = j.booking; }); } catch (e) {} });
-          }
-        } catch (e) {}
-        return p;
-      };
-    }
-  } catch (e) {}
-
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function icsFor(b) {
     var d = String(b.date).replace(/-/g, '');
     var m = b.time, hh = Math.floor(m / 60), mm = m % 60;
     var start = d + 'T' + pad(hh) + pad(mm) + '00';
-    var endMin = m + (b.minutes || 45);
+    var endMin = m + (b.dur || 45);
     var end = d + 'T' + pad(Math.floor(endMin / 60)) + pad(endMin % 60) + '00';
     var lines = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bunyan//Nour Derm//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
@@ -36,21 +21,18 @@
     return lines.join('\r\n');
   }
   function attach() {
-    var box = document.getElementById('doneBox'), btn = document.getElementById('icsBtn');
-    if (!box || !btn) return;
-    var lastCode = null;
-    setInterval(function () {
-      if (box.hidden) return;
-      var b = window.__lastBooking;
-      if (!b || b.code === lastCode) return;
+    var btn = document.getElementById('icsBtn');
+    if (!btn) return;
+    document.addEventListener('booking:done', function (e) {
+      var b = e.detail;
+      if (!b || !b.code) return;
       try {
         var blob = new Blob([icsFor(b)], { type: 'text/calendar;charset=utf-8' });
         btn.href = URL.createObjectURL(blob);
         btn.setAttribute('download', 'nour-derm-' + b.code + '.ics');
         btn.hidden = false;
-        lastCode = b.code;
-      } catch (e) {}
-    }, 400);
+      } catch (err) {}
+    });
   }
   function todayRow() {
     var rows = document.querySelectorAll('.hours tbody tr');

@@ -20,6 +20,7 @@
       });
       if (!list.length) { box.hidden = true; return; }
       box.innerHTML = '';
+      var bookHref = document.getElementById('booking') ? '#booking' : 'index.html#booking';
       function fmtEnd(s2) {
         try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' }).format(new Date(s2 + 'T00:00:00')); }
         catch (e) { return s2; }
@@ -34,7 +35,7 @@
           '<b class="offer-title">' + esc(o.title) + '</b>' +
           (o.descr ? '<span class="offer-desc">' + esc(o.descr) + '</span>' : '') +
           '<div class="offer-foot"><div class="offer-price">' + price + '</div>' +
-          '<a class="offer-cta" href="#booking">احجز العرض</a></div>';
+          '<a class="offer-cta" href="' + bookHref + '">احجز العرض</a></div>';
         box.appendChild(d);
       });
       box.hidden = false;
