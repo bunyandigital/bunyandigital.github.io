@@ -40,14 +40,18 @@
     if (!box || !btn || !('MutationObserver' in window)) return;
     new MutationObserver(function () {
       if (box.hidden) return;
-      var b = window.__lastBooking;
-      if (!b) return;
-      try {
+      var tries = 0;
+      (function wait() {
+        var b = window.__lastBooking;
+        if (!b && tries++ < 12) { setTimeout(wait, 250); return; }
+        if (!b) return;
+        try {
         var blob = new Blob([icsFor(b)], { type: 'text/calendar;charset=utf-8' });
         btn.href = URL.createObjectURL(blob);
         btn.setAttribute('download', 'nour-derm-' + b.code + '.ics');
         btn.hidden = false;
-      } catch (e) {}
+        } catch (e) {}
+      })();
     }).observe(box, { attributes: true, attributeFilter: ['hidden'] });
   }
   function todayRow() {
