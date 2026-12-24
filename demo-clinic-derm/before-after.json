@@ -14,7 +14,7 @@
     {
       "id": "ba-2",
       "treatment": "acne",
-      "treatmentName": "علاج حب الشباب",
+      "treatmentName": "تنظيف وعلاج حب الشباب",
       "caption": "٤ جلسات علاج حب الشباب + روتين منزلي، بفاصل ٣ أسابيع.",
       "sessions": 4,
       "img": "https://images.pexels.com/photos/3762879/pexels-photo-3762879.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -25,7 +25,7 @@
     {
       "id": "ba-3",
       "treatment": "skin",
-      "treatmentName": "تنظيف وتفتيح البشرة",
+      "treatmentName": "تقشير وتفتيح البشرة",
       "caption": "٣ جلسات تنظيف عميق وتفتيح، بفاصل أسبوعين.",
       "sessions": 3,
       "img": "https://images.pexels.com/photos/3985329/pexels-photo-3985329.jpeg?auto=compress&cs=tinysrgb&w=900",
