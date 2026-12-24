@@ -6,7 +6,7 @@
 
   var API = (document.currentScript && document.currentScript.getAttribute('data-api')) || '';
   var cfg = null, services = [], branches = [];
-  var state = { branch: null, svc: null, date: null, time: null };
+  var state = { branch: null, svc: null, date: null, time: null, allDays: false };
 
   var branchRow = document.getElementById('branchRow');
   var grid = document.getElementById('svcGrid');
@@ -58,7 +58,7 @@
     if (d.length > 10 && d.indexOf('20') === 0) d = '0' + d.slice(2);
     return d;
   }
-  function phoneOk(d) { return /^01\d{9}$/.test(d); }
+  function phoneOk(d) { return /^01[0125]\d{8}$/.test(d); }
   function branchObj(id) {
     for (var i = 0; i < branches.length; i++) if (branches[i].id === id) return branches[i];
     return null;
@@ -160,7 +160,7 @@
   function dayList() {
     var out = [], base = new Date();
     base.setHours(0, 0, 0, 0);
-    var total = Math.min((cfg && cfg.days) || 7, 7);
+    var total = Math.min((cfg && cfg.days) || 14, 14);
     for (var i = 0; i < total; i++) {
       var d = new Date(base.getTime());
       d.setDate(base.getDate() + i);
@@ -185,7 +185,9 @@
       return;
     }
     dateEmpty.hidden = true;
-    dayList().forEach(function (d) {
+    var list = dayList();
+    var shown = state.allDays ? list : list.slice(0, 8);
+    shown.forEach(function (d) {
       var k = keyOf(d), closed = branchClosedDay(d);
       var b = document.createElement('button');
       b.type = 'button';
@@ -194,10 +196,18 @@
       b.innerHTML = '<b>' + wdShort.format(d) + '</b><span>' + d.getDate() + ' ' + mdShort.format(d) + '</span>';
       if (!closed) b.addEventListener('click', function () {
         state.date = k; state.time = null;
-        renderDates(); renderTimes();
+        renderDates(); renderTimes(); paintSteps();
       });
       dateRow.appendChild(b);
     });
+    if (list.length > 8) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'dates-more';
+      more.textContent = state.allDays ? 'أيام أقل' : 'شوفي باقي الأيام';
+      more.addEventListener('click', function () { state.allDays = !state.allDays; renderDates(); });
+      dateRow.appendChild(more);
+    }
   }
 
   /* ---------- times ---------- */
@@ -222,6 +232,11 @@
           return;
         }
         var slots = res.slots || [];
+        if (state.date === keyOf(new Date())) {
+          var d0 = new Date();
+          var nowMins = d0.getHours() * 60 + d0.getMinutes();
+          slots = slots.filter(function (t) { return t > nowMins + 30; });
+        }
         if (!slots.length) {
           timeEmpty.hidden = false;
           timeEmpty.textContent = 'مفيش مواعيد فاضية في اليوم ده. جرّب يوم تاني.';
@@ -292,7 +307,7 @@
     if (state.time == null) { fail('اختار الساعة.'); return; }
     if (!name) { fail('اكتب اسمك.'); return; }
     var phoneN = normPhone(phone);
-    if (!phoneOk(phoneN)) { fail('رقم الموبايل لازم ١١ رقم ويبدأ بـ 01. مثال: 01012345678 أو +201012345678.'); return; }
+    if (!phoneOk(phoneN)) { fail('رقم الموبايل لازم 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015 — وممكن تكتبيه بـ +20 أو 0020.'); return; }
 
     var btn = this;
     btn.disabled = true; btn.textContent = 'بنحجز…';
@@ -328,7 +343,7 @@
   });
 
   document.getElementById('again').addEventListener('click', function () {
-    state = { branch: null, svc: null, date: null, time: null };
+    state = { branch: null, svc: null, date: null, time: null, allDays: false };
     document.getElementById('fName').value = '';
     document.getElementById('fPhone').value = '';
     clearErr();
@@ -345,7 +360,7 @@
     cfg = c;
     services = c.services || [];
     branches = c.branches || [];
-    if (branches.length) renderBranches(branches);
+    /* the branch buttons and their hours stay exactly as written in the HTML */
     renderServices();
     renderDates();
     renderTimes();
