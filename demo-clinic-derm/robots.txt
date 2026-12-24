@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /demo-clinic-derm/admin.html
 
 Sitemap: https://bunyandigital.github.io/demo-clinic-derm/sitemap.xml
