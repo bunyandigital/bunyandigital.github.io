@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "نور دِرم", "description": "عيادة جلدية وليزر — نموذج تجريبي من بنيان", "url": "https://bunyandigital.github.io/demo-clinic-derm/", "telephone": "+201060594850", "priceRange": "350-1200 EGP", "currenciesAccepted": "EGP", "paymentAccepted": "نقدًا في العيادة", "address": {"@type": "PostalAddress", "streetAddress": "شارع 9", "addressLocality": "المعادي", "addressRegion": "القاهرة", "addressCountry": "EG"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.9602, "longitude": 31.2569}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"], "opens": "11:00", "closes": "20:00"}], "medicalSpecialty": "Dermatology", "availableService": [{"@type": "MedicalProcedure", "name": "استشارة جلدية"}, {"@type": "MedicalProcedure", "name": "فحص شامة بالدرموسكوب"}, {"@type": "MedicalProcedure", "name": "تنظيف بشرة عميق"}, {"@type": "MedicalProcedure", "name": "تقشير كيميائي"}, {"@type": "MedicalProcedure", "name": "ليزر إزالة الشعر"}, {"@type": "MedicalProcedure", "name": "بلازما للشعر"}, {"@type": "MedicalProcedure", "name": "جلسة علاج حب الشباب"}]}</script>
 </head>
 <body>
@@ -30,8 +30,9 @@
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="نور دِرم — الرئيسية"><span class="mark" aria-hidden="true">ن</span> نور دِرم</a>
-    <nav class="links" aria-label="روابط الموقع"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="doctor.html">الدكتور</a><a href="articles.html">مقالات</a><a href="index.html#faq">أسئلة</a></nav>
+    <nav class="links" id="siteNav" aria-label="روابط الموقع"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="doctor.html">الدكتور</a><a href="articles.html">مقالات</a><a href="index.html#faq">أسئلة</a></nav>
     <a class="cta" href="index.html#booking">احجز ميعادك</a>
+    <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -70,3 +71,4 @@
   </div>
 </footer>
 <div class="sticky"><a href="index.html#booking">احجز ميعادك</a></div>
+<script src="assets/nav.js?v=1" defer></script>

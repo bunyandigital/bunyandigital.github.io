@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "نور دِرم", "description": "عيادة جلدية وليزر — نموذج تجريبي من بنيان", "url": "https://bunyandigital.github.io/demo-clinic-derm/", "telephone": "+201060594850", "priceRange": "350-1200 EGP", "currenciesAccepted": "EGP", "paymentAccepted": "نقدًا في العيادة", "address": {"@type": "PostalAddress", "streetAddress": "شارع 9", "addressLocality": "المعادي", "addressRegion": "القاهرة", "addressCountry": "EG"}, "geo": {"@type": "GeoCoordinates", "latitude": 29.9602, "longitude": 31.2569}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"], "opens": "11:00", "closes": "20:00"}], "medicalSpecialty": "Dermatology", "availableService": [{"@type": "MedicalProcedure", "name": "استشارة جلدية"}, {"@type": "MedicalProcedure", "name": "فحص شامة بالدرموسكوب"}, {"@type": "MedicalProcedure", "name": "تنظيف بشرة عميق"}, {"@type": "MedicalProcedure", "name": "تقشير كيميائي"}, {"@type": "MedicalProcedure", "name": "ليزر إزالة الشعر"}, {"@type": "MedicalProcedure", "name": "بلازما للشعر"}, {"@type": "MedicalProcedure", "name": "جلسة علاج حب الشباب"}]}</script>
 </head>
 <body>
@@ -30,8 +30,9 @@
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="نور دِرم — الرئيسية"><span class="mark" aria-hidden="true">ن</span> نور دِرم</a>
-    <nav class="links" aria-label="روابط الموقع"><a href="index.html" aria-current=page>الرئيسية</a><a href="services.html">الخدمات</a><a href="doctor.html">الدكتور</a><a href="articles.html">مقالات</a><a href="index.html#faq">أسئلة</a></nav>
+    <nav class="links" id="siteNav" aria-label="روابط الموقع"><a href="index.html" aria-current=page>الرئيسية</a><a href="services.html">الخدمات</a><a href="doctor.html">الدكتور</a><a href="articles.html">مقالات</a><a href="index.html#faq">أسئلة</a></nav>
     <a class="cta" href="index.html#booking">احجز ميعادك</a>
+    <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -147,13 +148,32 @@
     <div class="ba-grid" id="baGrid"></div>
   </div>
 
-  <h2>آراء المرضى</h2>
-  <div class="note">التقييمات هنا بتتجمع بعد الزيارة، والتقييم الحقيقي بس هو اللي بيظهر. القسم جاهز، وناقص بس ربطه بجوجل أو بفورم تقييم بعد الزيارة.</div>
-  <div class="cards3">
-    <article><span class="tag">نموذج توضيحي</span><h3>مكان تقييم</h3><p>هنا يظهر تقييم المريض بعد الزيارة، بالنجوم والتعليق.</p></article>
-    <article><span class="tag">نموذج توضيحي</span><h3>مكان تقييم</h3><p>التقييمات مرتبة بالأحدث، وبتتقفل لو اتأكد إنها مش من مريض.</p></article>
-    <article><span class="tag">نموذج توضيحي</span><h3>مكان تقييم</h3><p>وزرار «قيّم زيارتك» بيتبعت على واتساب بعد الميعاد.</p></article>
+  <section class="rev" aria-labelledby="revTitle">
+  <h2 id="revTitle">آراء المرضى</h2>
+  <p class="rev-note">آراء توضيحية للنموذج — الأسماء والكلام من عندنا، مش من مرضى حقيقيين. في النسخة النهائية بتتحط آراء حقيقية بموافقة صاحبها.</p>
+  <div class="rev-grid">
+    <figure class="rev-card">
+      <div class="rev-stars" role="img" aria-label="خمسة من خمسة">★★★★★</div>
+      <blockquote>«دخلت مش عارفة أبدأ منين، وخرجت بخطة واضحة ومواعيد محددة. الالتزام بالمواعيد فرق معايا جدًا.»</blockquote>
+      <figcaption><b>مريم ع.</b><span>استشارة جلدية</span></figcaption>
+    </figure>
+    <figure class="rev-card">
+      <div class="rev-stars" role="img" aria-label="خمسة من خمسة">★★★★★</div>
+      <blockquote>«حجزت من الموبايل في أقل من دقيقة، ووصلني تأكيد بالميعاد. من غير مكالمات ولا انتظار.»</blockquote>
+      <figcaption><b>أحمد س.</b><span>ليزر إزالة الشعر</span></figcaption>
+    </figure>
+    <figure class="rev-card">
+      <div class="rev-stars" role="img" aria-label="أربعة من خمسة">★★★★☆</div>
+      <blockquote>«شرحوا كل خطوة قبل الجلسة وقالوا إيه اللي متوقع بعدها، وحسيت إن فيه متابعة مش جلسة وخلاص.»</blockquote>
+      <figcaption><b>نور ه.</b><span>تنظيف بشرة عميق</span></figcaption>
+    </figure>
+    <figure class="rev-card">
+      <div class="rev-stars" role="img" aria-label="خمسة من خمسة">★★★★★</div>
+      <blockquote>«المكان نضيف والاستقبال محترم، والسعر كان واضح من الأول من غير مفاجآت.»</blockquote>
+      <figcaption><b>سارة م.</b><span>تقشير كيميائي</span></figcaption>
+    </figure>
   </div>
+  </section>
 
   <h2 id="hours">المواعيد والموقع</h2>
   <table class="hours">
@@ -219,3 +239,4 @@
   </div>
 </footer>
 <div class="sticky"><a href="index.html#booking">احجز ميعادك</a></div>
+<script src="assets/nav.js?v=1" defer></script>
