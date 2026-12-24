@@ -6,7 +6,7 @@ a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;right:-9999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;z-index:60}
+.skip{position:absolute;right:0;top:-60px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;z-index:60}
 .skip:focus{right:12px}
 :focus-visible{outline:3px solid rgba(15,107,98,.45);outline-offset:2px}
 .demo-bar{background:var(--ink);color:#eaf3f1;font-size:13px;text-align:center;padding:7px 12px;letter-spacing:.2px}
