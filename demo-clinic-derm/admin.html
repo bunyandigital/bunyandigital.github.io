@@ -130,8 +130,11 @@
           <div><label for="bSess">عدد الجلسات</label><input id="bSess" type="number" inputmode="numeric" placeholder="6"></div>
           <div><label for="bDate">تاريخ الموافقة</label><input id="bDate" type="date"></div>
         </div>
-        <label for="bImg">رابط الصورة (نفس الصورة للطرفين)</label>
-        <input id="bImg" type="url" placeholder="https://...">
+        <label for="bImgBefore">رابط صورة «قبل»</label>
+        <input id="bImgBefore" type="url" placeholder="https://...">
+        <label for="bImgAfter">رابط صورة «بعد»</label>
+        <input id="bImgAfter" type="url" placeholder="https://...">
+        <p class="muted" style="margin:4px 0 0">لازم صورتين مختلفتين — لو نفس الصورة في الطرفين الحالة مش هتتحفظ.</p>
         <label style="display:flex;gap:8px;align-items:center;margin-top:12px">
           <input id="bConsent" type="checkbox" style="width:auto">
           <span>الموافقة المكتوبة متسجلة من المريض (تسجيل لقرار، مش دليل موافقة)</span>
@@ -458,7 +461,12 @@
         '<h3>' + c.treatmentName + (c.sessions ? ' · ' + c.sessions + ' جلسات' : '') + '</h3>' +
         '<div class="muted">' + (c.caption || '') + '</div>' +
         '<div class="muted">الموافقة: <b class="' + (c.consent ? '' : 'off') + '">' + (c.consent ? 'متسجلة' + (c.consentDate ? ' — ' + fmtDate(c.consentDate) : '') : 'ناقصة') + '</b> · ' +
-        (published ? 'ظاهرة على الموقع' : 'مش منشورة') + '</div>';
+        (published ? 'ظاهرة على الموقع' : 'مش منشورة') + '</div>' +
+        ((c.imgBefore || c.img || c.imgAfter) ?
+          '<div style="display:flex;gap:8px;margin:8px 0 2px">' +
+          (c.imgBefore || c.img ? '<img src="' + (c.imgBefore || c.img) + '" alt="قبل" loading="lazy" style="height:58px;border-radius:8px;border:1px solid var(--hair);object-fit:cover">' : '') +
+          (c.imgAfter || c.img ? '<img src="' + (c.imgAfter || c.img) + '" alt="بعد" loading="lazy" style="height:58px;border-radius:8px;border:1px solid var(--hair);object-fit:cover">' : '') +
+          '</div>' : '');
       var row = document.createElement('div');
       row.className = 'row';
 
@@ -519,7 +527,7 @@
     editingBa = '';
     el('baFormTitle').textContent = 'حالة جديدة';
     el('bTreat').value = ''; el('bCap').value = ''; el('bSess').value = '';
-    el('bImg').value = ''; el('bDate').value = todayCairo(); el('bConsent').checked = false;
+    el('bImgBefore').value = ''; el('bImgAfter').value = ''; el('bDate').value = todayCairo(); el('bConsent').checked = false;
     baErr.classList.remove('show');
     el('baSave').textContent = 'حفظ الحالة';
   }
@@ -542,13 +550,16 @@
       treatmentName: el('bTreat').value.trim(),
       caption: el('bCap').value.trim(),
       sessions: Number(el('bSess').value) || 0,
-      img: el('bImg').value.trim(),
+      imgBefore: el('bImgBefore').value.trim(),
+      imgAfter: el('bImgAfter').value.trim(),
       consent: el('bConsent').checked,
       consentDate: el('bConsent').checked ? (el('bDate').value || todayCairo()) : '',
       active: true
     };
     if (!c.treatmentName) { baShowErr('اكتب نوع العلاج.'); return; }
-    if (!c.img) { baShowErr('حط رابط الصورة.'); return; }
+    if (!c.imgBefore || !c.imgAfter) { baShowErr('حط رابط صورة «قبل» ورابط صورة «بعد».'); return; }
+    if (c.imgBefore === c.imgAfter) { baShowErr('الصورتين لازم يكونوا مختلفين — مش نفس الصورة في الطرفين.'); return; }
+    c.img = c.imgBefore;
     baErr.classList.remove('show');
     var btn = el('baSave');
     btn.disabled = true;
