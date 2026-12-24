@@ -121,7 +121,12 @@
         <h3 style="margin:2px 0 0">الحجز اتأكد</h3>
         <p style="margin:4px 0 0">احتفظ برقم الحجز ده:</p>
         <div class="code" id="doneCode">—</div>
-        <div class="sum" id="doneSum"></div>
+        <div class="sum" id="doneSum">
+          <div><span>الفرع</span><b id="doneBranch">—</b></div>
+          <div><span>الخدمة</span><b id="doneService">—</b></div>
+          <div><span>الميعاد</span><b id="doneWhen">—</b></div>
+          <div><span>السعر</span><b id="donePrice">—</b></div>
+        </div>
         <div class="btns" style="justify-content:center">
           <a class="btn ghost" id="icsBtn" href="#" hidden download="nour-derm.ics">ضيفه على تقويمك</a>
         </div>
@@ -235,7 +240,7 @@
   <div class="btns" style="margin-top:26px">
     <a class="btn" href="#booking">احجز ميعادك</a>
   </div>
-<script src="assets/booking.js?v=9" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
+<script src="assets/booking.js?v=10" data-api="https://clinic-booking-api.bunyandigital.workers.dev"></script>
 <script src="assets/ba.js?v=4" defer></script>
 <script src="assets/offers.js?v=4" defer></script>
 <script src="assets/extra.js?v=6" defer></script>
