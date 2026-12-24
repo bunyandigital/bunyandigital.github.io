@@ -198,3 +198,28 @@ h3{font-weight:800}
 .cred>div{border-radius:18px}
 .ba-frame{border-radius:20px 20px 0 0}
 @media(min-width:900px){h1{font-size:52px}.hero-band{padding:44px 40px 34px;border-radius:0 0 34px 34px;margin:0 -24px}.wrap{padding:0 24px}}
+
+/* ===== burger + mobile menu ===== */
+.bar-in{position:relative}
+.burger{display:none;background:transparent;border:1px solid var(--hair);border-radius:12px;width:40px;height:38px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;margin:2.5px 0;transition:transform .18s ease,opacity .18s ease}
+@media (max-width:720px){
+  .burger{display:flex}
+  .nav-open nav.links{display:flex;position:absolute;top:calc(100% + 1px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--hair);box-shadow:0 14px 26px rgba(8,58,53,.12);padding:6px 16px 10px;z-index:30}
+  .nav-open nav.links a{padding:13px 6px;border-bottom:1px solid var(--hair);font-size:16px;font-weight:700}
+  .nav-open nav.links a:last-child{border-bottom:0}
+  .nav-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-open .burger span:nth-child(2){opacity:0}
+  .nav-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* ===== reviews ===== */
+.rev-note{font-size:12.5px;color:var(--muted);margin:-2px 0 16px;line-height:1.7}
+.rev-grid{display:grid;gap:12px}
+.rev-card{margin:0;background:var(--white);border:1px solid var(--hair);border-radius:22px;padding:16px 18px 14px;box-shadow:0 4px 14px rgba(12,42,37,.05)}
+.rev-stars{color:#d9a300;font-size:15px;letter-spacing:3px;line-height:1}
+.rev-card blockquote{margin:10px 0 12px;font-size:15.5px;line-height:1.75;color:var(--ink)}
+.rev-card figcaption{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rev-card figcaption b{font-size:14.5px;color:var(--ink)}
+.rev-card figcaption span{font-size:12.5px;color:var(--muted)}
+@media (min-width:640px){.rev-grid{grid-template-columns:1fr 1fr}}
