@@ -200,19 +200,36 @@
   </section>
 
   <h2 id="hours">المواعيد والموقع</h2>
-  <table class="hours">
-    <caption class="cap" style="text-align:right;caption-side:top">مواعيد العمل — بتتحدث تلقائيًا مع صفحة الحجز</caption>
-    <thead><tr><th scope="col">اليوم</th><th scope="col">من</th><th scope="col">لـ</th></tr></thead>
-    <tbody>
-      <tr><td>السبت</td><td>11 ص</td><td>8 م</td></tr>
-      <tr><td>الأحد</td><td>11 ص</td><td>8 م</td></tr>
-      <tr><td>الاثنين</td><td>11 ص</td><td>8 م</td></tr>
-      <tr><td>الثلاثاء</td><td>11 ص</td><td>8 م</td></tr>
-      <tr><td>الأربعاء</td><td>11 ص</td><td>8 م</td></tr>
-      <tr><td>الخميس</td><td>11 ص</td><td>8 م</td></tr>
-      <tr><td>الجمعة</td><td colspan="2">مقفول</td></tr>
-    </tbody>
-  </table>
+  <div id="hoursByBranch">
+    <h3 class="hours-branch" style="margin:18px 0 8px">فرع المعادي</h3>
+    <table class="hours" data-branch="maadi">
+      <caption class="cap" style="text-align:right;caption-side:top">مواعيد العمل — بتتحدث تلقائيًا مع صفحة الحجز</caption>
+      <thead><tr><th scope="col">اليوم</th><th scope="col">من</th><th scope="col">لـ</th></tr></thead>
+      <tbody>
+        <tr><td>السبت</td><td>11 ص</td><td>8 م</td></tr>
+        <tr><td>الأحد</td><td>11 ص</td><td>8 م</td></tr>
+        <tr><td>الاثنين</td><td>11 ص</td><td>8 م</td></tr>
+        <tr><td>الثلاثاء</td><td>11 ص</td><td>8 م</td></tr>
+        <tr><td>الأربعاء</td><td>11 ص</td><td>8 م</td></tr>
+        <tr><td>الخميس</td><td>11 ص</td><td>8 م</td></tr>
+        <tr><td>الجمعة</td><td colspan="2">مقفول</td></tr>
+      </tbody>
+    </table>
+    <h3 class="hours-branch" style="margin:18px 0 8px">فرع التجمع الخامس</h3>
+    <table class="hours" data-branch="tagamoa">
+      <caption class="cap" style="text-align:right;caption-side:top">مواعيد العمل — بتتحدث تلقائيًا مع صفحة الحجز</caption>
+      <thead><tr><th scope="col">اليوم</th><th scope="col">من</th><th scope="col">لـ</th></tr></thead>
+      <tbody>
+        <tr><td>السبت</td><td>12 م</td><td>6 م</td></tr>
+        <tr><td>الأحد</td><td>12 م</td><td>6 م</td></tr>
+        <tr><td>الاثنين</td><td>12 م</td><td>6 م</td></tr>
+        <tr><td>الثلاثاء</td><td>12 م</td><td>6 م</td></tr>
+        <tr><td>الأربعاء</td><td>12 م</td><td>6 م</td></tr>
+        <tr><td>الخميس</td><td colspan="2">مقفول</td></tr>
+        <tr><td>الجمعة</td><td colspan="2">مقفول</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p style="margin-top:12px">العنوان: شارع 9، المعادي، القاهرة. <a href="https://www.google.com/maps/search/?api=1&amp;query=Maadi,Cairo" rel="noopener">افتح الموقع على الخريطة</a></p>
   <div class="map">
     <iframe title="خريطة موقع العيادة في المعادي" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=31.2469%2C29.9522%2C31.2669%2C29.9682&amp;layer=mapnik&amp;marker=29.9602%2C31.2569"></iframe>
@@ -263,6 +280,54 @@
   </div>
 </footer>
 <div class="sticky"><a href="#booking">احجز ميعادك</a></div>
+<script>
+/* Per-branch opening hours: one table per branch, refreshed from the booking API.
+   The static rows above stay as the fallback when the API is unreachable. */
+(function () {
+  var API = 'https://clinic-booking-api.bunyandigital.workers.dev';
+  var NAMES = {6: 'السبت', 0: 'الأحد', 1: 'الاثنين', 2: 'الثلاثاء', 3: 'الأربعاء', 4: 'الخميس', 5: 'الجمعة'};
+  var ORDER = [6, 0, 1, 2, 3, 4, 5];
+  function label12(mins) {
+    var h = Math.floor(mins / 60), mm = mins % 60;
+    var suffix = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + (mm ? ':' + (mm < 10 ? '0' + mm : mm) : '') + ' ' + suffix;
+  }
+  function parseH(v) {
+    if (!v) return null;
+    if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { return null; } }
+    if (!v || !isFinite(Number(v.open)) || !isFinite(Number(v.close))) return null;
+    return { open: Number(v.open), close: Number(v.close), days: v.days || null };
+  }
+  function paint(table, h) {
+    var body = table.querySelector('tbody');
+    if (!body) return;
+    var today = new Date().getDay();
+    body.innerHTML = ORDER.map(function (d) {
+      var closed = h.days ? !h.days[String(d)] : false;
+      return '<tr' + (d === today ? ' class="today"' : '') + '><td>' + NAMES[d] + '</td>'
+        + (closed ? '<td colspan="2">مقفول</td>' : '<td>' + label12(h.open) + '</td><td>' + label12(h.close) + '</td>')
+        + '</tr>';
+    }).join('');
+  }
+  function run(branches) {
+    var tables = document.querySelectorAll('table.hours[data-branch]');
+    Array.prototype.forEach.call(tables, function (t) {
+      var id = t.getAttribute('data-branch');
+      var hit = (branches || []).filter(function (b) { return b && b.id === id; })[0];
+      var h = hit ? parseH(hit.hours) : null;
+      if (h) paint(t, h);
+    });
+  }
+  if (window.fetch) {
+    fetch(API + '/api/branches', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.branches) run(j.branches); })
+      .catch(function () {});
+  }
+})();
+</script>
 <script src="assets/nav.js?v=2" defer></script>
 </body>
 </html>
