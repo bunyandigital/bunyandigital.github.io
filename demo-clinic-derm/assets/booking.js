@@ -1,18 +1,28 @@
-/* Clinic demo booking — one simple form, talks to the Cloudflare Worker API */
+/* Clinic demo booking — five steps: branch → service → day → time → details.
+   Structure lives in the HTML; this only handles state, locking and the API. */
 (function () {
-  var grid = document.getElementById('svcGrid');
-  if (!grid) return;
+  var formBox = document.getElementById('bookForm');
+  if (!formBox) return;
 
   var API = (document.currentScript && document.currentScript.getAttribute('data-api')) || '';
-  var cfg = null, services = [], state = { svc: null, date: null, time: null };
+  var cfg = null, services = [], branches = [];
+  var state = { branch: null, svc: null, date: null, time: null };
 
+  var branchRow = document.getElementById('branchRow');
+  var grid = document.getElementById('svcGrid');
   var svcPick = document.getElementById('svcPick');
   var dateRow = document.getElementById('dateRow');
   var timeRow = document.getElementById('timeRow');
+  var dateEmpty = document.getElementById('dateEmpty');
   var timeEmpty = document.getElementById('timeEmpty');
   var err = document.getElementById('formErr');
-  var formBox = document.getElementById('bookForm');
   var doneBox = document.getElementById('doneBox');
+  var stepsBar = document.getElementById('stepsBar');
+
+  var steps = {};
+  Array.prototype.forEach.call(formBox.querySelectorAll('.step'), function (el) {
+    steps[Number(el.getAttribute('data-step'))] = el;
+  });
 
   function get(path) {
     return fetch(API + path, { headers: { accept: 'application/json' } }).then(function (r) {
@@ -40,37 +50,91 @@
   var mdShort = new Intl.DateTimeFormat('ar-EG', { month: 'short' });
   var mdLong = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' });
 
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function branchObj(id) {
+    for (var i = 0; i < branches.length; i++) if (branches[i].id === id) return branches[i];
+    return null;
+  }
   function currentSvc() {
     for (var i = 0; i < services.length; i++) if (services[i].id === state.svc) return services[i];
     return null;
   }
-  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
+  /* ---------- steps ---------- */
+  function reached() {
+    // highest step the visitor is allowed to touch
+    if (!state.branch) return 1;
+    if (!state.svc) return 2;
+    if (!state.date) return 3;
+    if (state.time == null) return 4;
+    return 5;
+  }
+  function paintSteps() {
+    var open = reached();
+    for (var n = 1; n <= 5; n++) {
+      var el = steps[n];
+      if (!el) continue;
+      var locked = n > open;
+      el.classList.toggle('locked', locked);
+      if (locked) { el.setAttribute('aria-disabled', 'true'); el.inert = true; }
+      else { el.removeAttribute('aria-disabled'); el.inert = false; }
+    }
+    if (stepsBar) {
+      Array.prototype.forEach.call(stepsBar.children, function (seg, i) {
+        seg.classList.toggle('on', i < open);
+      });
+    }
+  }
+
+  /* ---------- branches ---------- */
+  function paintBranches() {
+    if (!branchRow) return;
+    Array.prototype.forEach.call(branchRow.children, function (b) {
+      var on = b.getAttribute('data-branch') === state.branch;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function hoursLabel(b) {
+    var h = b && b.hours;
+    if (typeof h === 'string') { try { h = JSON.parse(h); } catch (e) { h = null; } }
+    if (!h || !Number.isFinite(Number(h.open)) || !Number.isFinite(Number(h.close))) return '';
+    return label12(Number(h.open)) + ' — ' + label12(Number(h.close));
+  }
+  function renderBranches(list) {
+    if (!branchRow || !list || !list.length) return;
+    branchRow.innerHTML = '';
+    list.forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'branch';
+      btn.setAttribute('data-branch', b.id);
+      btn.innerHTML = '<b>' + (b.name || b.id) + '</b>' +
+        (b.address ? '<span>' + b.address + '</span>' : '') +
+        (hoursLabel(b) ? '<em>' + hoursLabel(b) + '</em>' : '');
+      branchRow.appendChild(btn);
+    });
+    paintBranches();
+  }
+
+  /* ---------- services ---------- */
   function renderServices() {
-    grid.innerHTML = '';
     svcPick.innerHTML = '';
+    if (grid) grid.innerHTML = '';
     services.forEach(function (s) {
       var card = document.createElement('div');
       card.className = 'svc';
+      card.setAttribute('data-svc', s.id);
       card.innerHTML = '<div class="top"><b>' + s.name + '</b><span class="price">' + money(s.price) + ' ج.م</span></div>' +
         '<span>' + s.dur + ' دقيقة</span>' +
         '<button type="button">احجز</button>';
-      card.querySelector('button').addEventListener('click', function () {
-        state.svc = s.id; state.time = null;
-        renderPicks(); renderTimes();
-        document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      grid.appendChild(card);
+      if (grid) grid.appendChild(card);
 
       var pick = document.createElement('button');
       pick.type = 'button';
       pick.className = 'pick';
       pick.setAttribute('data-id', s.id);
       pick.innerHTML = '<b>' + s.name + '</b><span>' + money(s.price) + ' ج.م · ' + s.dur + ' دقيقة</span>';
-      pick.addEventListener('click', function () {
-        state.svc = s.id; state.time = null;
-        renderPicks(); renderTimes();
-      });
       svcPick.appendChild(pick);
     });
   }
@@ -79,8 +143,12 @@
     Array.prototype.forEach.call(svcPick.children, function (el) {
       el.className = 'pick' + (el.getAttribute('data-id') === state.svc ? ' on' : '');
     });
+    if (grid) Array.prototype.forEach.call(grid.children, function (el) {
+      el.classList.toggle('on', el.getAttribute('data-svc') === state.svc);
+    });
   }
 
+  /* ---------- days ---------- */
   function dayList() {
     var out = [], base = new Date();
     base.setHours(0, 0, 0, 0);
@@ -92,15 +160,25 @@
     }
     return out;
   }
-  function isClosed(d) {
-    if (!cfg || !cfg.hours) return false;
-    return !cfg.hours[String(d.getDay())];
+  function branchClosedDay(d) {
+    var b = branchObj(state.branch);
+    var h = b && b.hours;
+    if (typeof h === 'string') { try { h = JSON.parse(h); } catch (e) { h = null; } }
+    var days = (h && h.days) || (cfg && cfg.hours);
+    if (!days) return false;
+    return !days[String(d.getDay())];
   }
 
   function renderDates() {
     dateRow.innerHTML = '';
+    if (!state.branch || !state.svc) {
+      dateEmpty.hidden = false;
+      dateEmpty.textContent = 'اختار الفرع والخدمة الأول.';
+      return;
+    }
+    dateEmpty.hidden = true;
     dayList().forEach(function (d) {
-      var k = keyOf(d), closed = isClosed(d);
+      var k = keyOf(d), closed = branchClosedDay(d);
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'date' + (state.date === k ? ' on' : '') + (closed ? ' off' : '');
@@ -114,27 +192,31 @@
     });
   }
 
+  /* ---------- times ---------- */
   function renderTimes() {
-    var svc = currentSvc();
     timeRow.innerHTML = '';
-    if (!svc) {
-      timeEmpty.textContent = 'اختار الخدمة الأول.';
+    var svc = currentSvc();
+    if (!state.branch || !svc || !state.date) {
       timeEmpty.hidden = false;
+      timeEmpty.textContent = !state.branch ? 'اختار الفرع الأول.' : (!svc ? 'اختار الخدمة الأول.' : 'اختار اليوم، وهتلاقي المواعيد الفاضية هنا.');
       return;
     }
-    if (!state.date) {
-      timeEmpty.textContent = 'اختار اليوم، وهتلاقي المواعيد الفاضية هنا.';
-      timeEmpty.hidden = false;
-      return;
-    }
-    timeEmpty.textContent = 'بنحمّل المواعيد…';
     timeEmpty.hidden = false;
-    get('/api/availability?date=' + encodeURIComponent(state.date) + '&service=' + encodeURIComponent(svc.id))
+    timeEmpty.textContent = 'بنجيب المواعيد الفاضية…';
+    get('/api/availability?branch=' + encodeURIComponent(state.branch) +
+        '&service=' + encodeURIComponent(state.svc) +
+        '&date=' + encodeURIComponent(state.date))
       .then(function (res) {
+        timeRow.innerHTML = '';
+        if (res.closed) {
+          timeEmpty.hidden = false;
+          timeEmpty.textContent = 'الفرع مقفول اليوم ده. اختار يوم تاني.';
+          return;
+        }
         var slots = res.slots || [];
         if (!slots.length) {
-          timeEmpty.textContent = res.closed ? 'العيادة مقفولة في اليوم ده.' : 'مفيش مواعيد فاضية في اليوم ده، جرّب يوم تاني.';
           timeEmpty.hidden = false;
+          timeEmpty.textContent = 'مفيش مواعيد فاضية في اليوم ده. جرّب يوم تاني.';
           return;
         }
         timeEmpty.hidden = true;
@@ -144,115 +226,127 @@
           b.className = 'time' + (state.time === t ? ' on' : '');
           b.textContent = label12(t);
           b.addEventListener('click', function () {
-            state.time = t; renderTimes();
+            state.time = t;
+            renderTimes();
+            paintSteps();
           });
           timeRow.appendChild(b);
         });
+        paintSteps();
       })
       .catch(function () {
-        timeEmpty.textContent = 'مش قادرين نجيب المواعيد دلوقتي. جرّب تاني.';
         timeEmpty.hidden = false;
+        timeEmpty.textContent = 'مش قادرين نجيب المواعيد دلوقتي. جرّب تحديث الصفحة.';
       });
   }
 
-  function fillSummary(el) {
-    var svc = currentSvc();
-    var d = new Date(state.date + 'T00:00:00');
-    el.innerHTML =
-      '<div><span>الخدمة</span><b>' + svc.name + '</b></div>' +
-      '<div><span>الميعاد</span><b>' + wdLong.format(d) + ' ' + mdLong.format(d) + ' · ' + label12(state.time) + '</b></div>' +
-      '<div><span>السعر</span><b>' + money(svc.price) + ' ج.م</b></div>';
-  }
+  /* ---------- selection handlers (delegated, so the static HTML works before the API answers) ---------- */
+  if (branchRow) branchRow.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-branch]');
+    if (!b) return;
+    var id = b.getAttribute('data-branch');
+    if (state.branch !== id) { state.branch = id; state.date = null; state.time = null; }
+    paintBranches();
+    renderDates(); renderTimes(); paintSteps();
+  });
+  svcPick.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    if (state.svc !== id) { state.svc = id; state.date = null; state.time = null; }
+    renderPicks(); renderDates(); renderTimes(); paintSteps();
+  });
+  if (grid) grid.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var card = b.closest('[data-svc]');
+    if (!card) return;
+    var id = card.getAttribute('data-svc');
+    if (state.svc !== id) { state.svc = id; state.date = null; state.time = null; }
+    renderPicks(); renderDates(); renderTimes(); paintSteps();
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
-  function fail(msg) {
-    err.textContent = msg;
-    err.className = 'err show';
-    if (err.scrollIntoView) err.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  function clearErr() { err.className = 'err'; err.textContent = ''; }
+  /* ---------- errors ---------- */
+  function clearErr() { err.textContent = ''; err.classList.remove('show'); }
+  function fail(m) { err.textContent = m; err.classList.add('show'); }
 
+  /* ---------- book ---------- */
   document.getElementById('doBook').addEventListener('click', function () {
     clearErr();
     var name = document.getElementById('fName').value.trim();
     var phone = document.getElementById('fPhone').value.trim();
-    // honeypot: bots fill hidden fields, humans never see this one
-    var hp = document.getElementById('fWeb');
-    if (hp && hp.value.trim()) { fail('حصلت مشكلة. جرّب تاني.'); return; }
-    if (!state.svc) { fail('اختار الخدمة الأول.'); return; }
+    var web = document.getElementById('fWeb');
+    if (web && web.value) return; // honeypot
+    if (!state.branch) { fail('اختار الفرع.'); return; }
+    if (!state.svc) { fail('اختار الخدمة.'); return; }
     if (!state.date) { fail('اختار اليوم.'); return; }
-    if (!state.time) { fail('اختار الساعة.'); return; }
+    if (state.time == null) { fail('اختار الساعة.'); return; }
     if (!name) { fail('اكتب اسمك.'); return; }
     if (phone.replace(/\D/g, '').length < 8) { fail('اكتب رقم موبايل صح.'); return; }
+
     var btn = this;
     btn.disabled = true; btn.textContent = 'بنحجز…';
-    post('/api/book', { service: state.svc, date: state.date, time: state.time, name: name, phone: phone, note: '' })
-      .then(function (res) {
-        btn.disabled = false; btn.textContent = 'احجز الميعاد';
-        if (res.status !== 200 || !res.body.booking) {
-          var e = (res.body && res.body.error) || 'unknown';
-          if (e === 'taken') { fail('الميعاد ده اتحجز قبلك. اختار ميعاد تاني.'); state.time = null; renderTimes(); }
-          else if (e === 'closed') { fail('العيادة مقفولة في اليوم ده. اختار يوم تاني.'); }
-          else if (e === 'contact') { fail('راجع الاسم والرقم.'); }
-          else { fail('مش قادرين نحجز دلوقتي. جرّب تاني.'); }
-          return;
-        }
+    post('/api/book', {
+      branch: state.branch, service: state.svc, date: state.date, time: state.time,
+      name: name, phone: phone
+    }).then(function (res) {
+      if (res.status === 200 && res.body && res.body.ok) {
         var b = res.body.booking;
         document.getElementById('doneCode').textContent = b.code;
         var d = new Date(b.date + 'T00:00:00');
         document.getElementById('doneSum').innerHTML =
+          '<div><span>الفرع</span><b>' + b.branch + '</b></div>' +
           '<div><span>الخدمة</span><b>' + b.service + '</b></div>' +
           '<div><span>الميعاد</span><b>' + wdLong.format(d) + ' ' + mdLong.format(d) + ' · ' + label12(b.time) + '</b></div>' +
           '<div><span>السعر</span><b>' + money(b.price) + ' ج.م</b></div>';
         formBox.hidden = true;
         doneBox.hidden = false;
         doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // extra.js picks this up to build the calendar file
         try { document.dispatchEvent(new CustomEvent('booking:done', { detail: b })); } catch (e) {}
-      })
-      .catch(function () {
         btn.disabled = false; btn.textContent = 'احجز الميعاد';
-        fail('مش قادرين نحجز دلوقتي. جرّب تاني.');
-      });
+        return;
+      }
+      btn.disabled = false; btn.textContent = 'احجز الميعاد';
+      var err2 = res.body && res.body.error;
+      if (err2 === 'taken') { fail('الميعاد ده اتقفل للتو. اختار ساعة تانية.'); renderTimes(); return; }
+      if (err2 === 'closed') { fail('الفرع مقفول اليوم ده.'); return; }
+      if (err2 === 'branch') { fail('الفرع ده مش متاح دلوقتي.'); return; }
+      fail('مش قادرين نحجز دلوقتي. جرّب تاني.');
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'احجز الميعاد';
+      fail('مش قادرين نحجز دلوقتي. جرّب تاني.');
+    });
   });
 
   document.getElementById('again').addEventListener('click', function () {
-    state.svc = null; state.date = null; state.time = null;
+    state = { branch: null, svc: null, date: null, time: null };
     document.getElementById('fName').value = '';
     document.getElementById('fPhone').value = '';
     clearErr();
-    renderPicks(); renderDates(); renderTimes();
+    paintBranches(); renderPicks(); renderDates(); renderTimes(); paintSteps();
     doneBox.hidden = true;
     formBox.hidden = false;
     document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // the service list and prices are already in the HTML, so they show on first paint;
-  // these handlers make the static buttons work before /api/config comes back.
-  function pickService(id) {
-    state.svc = id; state.time = null;
-    renderPicks(); renderTimes();
-  }
-  svcPick.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-id]');
-    if (b) pickService(b.getAttribute('data-id'));
-  });
-  grid.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    var card = b.closest('[data-svc]');
-    if (!card) return;
-    pickService(card.getAttribute('data-svc'));
-    document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  paintSteps();
+  paintBranches();
 
   get('/api/config').then(function (c) {
-    cfg = c; services = c.services || [];
+    cfg = c;
+    services = c.services || [];
+    branches = c.branches || [];
+    if (branches.length) renderBranches(branches);
     renderServices();
     renderDates();
     renderTimes();
+    paintSteps();
   }).catch(function () {
-    // keep the static service list and prices visible instead of blanking the section
-    timeEmpty.textContent = 'مش قادرين نحمّل المواعيد دلوقتي. جرّب تحديث الصفحة.';
+    // keep the static branch + service lists visible; only the day/time steps need the API
+    dateEmpty.hidden = false;
+    dateEmpty.textContent = 'مش قادرين نحمّل المواعيد دلوقتي. جرّب تحديث الصفحة.';
     timeEmpty.hidden = false;
+    timeEmpty.textContent = 'مش قادرين نحمّل المواعيد دلوقتي. جرّب تحديث الصفحة.';
   });
 })();
