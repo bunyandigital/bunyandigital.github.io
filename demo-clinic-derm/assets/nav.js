@@ -8,6 +8,7 @@
   function setOpen(open) {
     if (open) { bar.classList.add('nav-open'); } else { bar.classList.remove('nav-open'); }
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { document.body.classList.add('nav-locked'); } else { document.body.classList.remove('nav-locked'); }
   }
   function close() { setOpen(false); }
 
@@ -23,5 +24,8 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') close();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 720) close();
   });
 })();
