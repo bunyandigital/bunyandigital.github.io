@@ -76,16 +76,17 @@
         <tbody id="rows"></tbody>
       </table>
       <p class="muted" id="emptyRow" hidden>مفيش حجوزات لسه.</p>
+      <p class="muted">الحجوزات الملغية مش بتظهر هنا.</p>
     </div>
     </div>
 
     <div id="tabOffers" hidden>
       <div class="card" id="ghNote" hidden>
-        <h2 style="font-size:16px;margin:0 0 6px">توكن الكتابة (مرة واحدة)</h2>
-        <p class="muted" style="margin:0 0 6px">الصق توكن جيت هاب بصلاحية كتابة على ريبو الموقع. بيتخزن في المتصفح ده بس، ومش بيتبعت لأي حد ومش موجود في كود الصفحة.</p>
-        <label for="ghToken">التوكن</label>
-        <input id="ghToken" type="password" placeholder="github_pat_...">
-        <button id="ghSave" type="button">حفظ التوكن</button>
+        <h2 style="font-size:16px;margin:0 0 6px">اربط حساب النشر</h2>
+        <p class="muted" style="margin:0 0 6px">خطوة مرة واحدة بس، بتخليك تضيف وتعدل العروض من هنا. بتتحفظ على المتصفح ده لوحده.</p>
+        <label for="ghToken">كود الربط</label>
+        <input id="ghToken" type="password" placeholder="الصق كود الربط">
+        <button id="ghSave" type="button">ربط</button>
       </div>
 
       <div class="card">
@@ -179,9 +180,9 @@
       loginErr.classList.remove('show');
       loginCard.hidden = true;
       panel.hidden = false;
-      var list = res.body.bookings || [];
-      var active = list.filter(function (b) { return b.status === 'booked'; }).length;
-      document.getElementById('count').textContent = list.length + ' حجز · ' + active + ' نشط';
+      var all = res.body.bookings || [];
+      var list = all.filter(function (b) { return b.status === 'booked'; });
+      document.getElementById('count').textContent = list.length + ' حجز نشط';
       rows.innerHTML = '';
       document.getElementById('emptyRow').hidden = list.length > 0;
       list.forEach(function (b) {
