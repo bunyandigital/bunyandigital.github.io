@@ -51,6 +51,14 @@
   var mdLong = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' });
 
   function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  // one number, four ways to type it: +201060594850 / 00201060594850 / 201060594850 / 01060594850
+  function normPhone(v) {
+    var d = String(v || '').replace(/[^\d]/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.length > 10 && d.indexOf('20') === 0) d = '0' + d.slice(2);
+    return d;
+  }
+  function phoneOk(d) { return /^01\d{9}$/.test(d); }
   function branchObj(id) {
     for (var i = 0; i < branches.length; i++) if (branches[i].id === id) return branches[i];
     return null;
@@ -283,13 +291,14 @@
     if (!state.date) { fail('اختار اليوم.'); return; }
     if (state.time == null) { fail('اختار الساعة.'); return; }
     if (!name) { fail('اكتب اسمك.'); return; }
-    if (phone.replace(/\D/g, '').length < 8) { fail('اكتب رقم موبايل صح.'); return; }
+    var phoneN = normPhone(phone);
+    if (!phoneOk(phoneN)) { fail('رقم الموبايل لازم ١١ رقم ويبدأ بـ 01. مثال: 01012345678 أو +201012345678.'); return; }
 
     var btn = this;
     btn.disabled = true; btn.textContent = 'بنحجز…';
     post('/api/book', {
       branch: state.branch, service: state.svc, date: state.date, time: state.time,
-      name: name, phone: phone
+      name: name, phone: phoneN
     }).then(function (res) {
       if (res.status === 200 && res.body && res.body.ok) {
         var b = res.body.booking;
