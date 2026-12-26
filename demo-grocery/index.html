@@ -885,7 +885,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .wa-float svg { width: 21px; height: 21px; }
 
-body { padding-bottom: 76px; }
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 @media (max-width: 899px) {
   .badge-save { top: 10px; right: 10px; }
