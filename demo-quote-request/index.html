@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب عرض سعر (نموذج تجريبي) — بنيان | Bunyan</title>
+<meta name="description" content="نموذج تجريبي من بنيان لصفحة طلب عرض سعر: الشكل، حالة الأخطاء، وحالة الإرسال.">
+<link rel="stylesheet" href="style.css">
+<style>
+.demo-bar {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    background: #FDF3E4;
+    border: 1px dashed #E8A33D;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #5A3E12;
+    text-align: center;
+}
+
+.tab-in {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tabs label {
+    padding: 8px 14px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 59, 52, 0.22);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14201D;
+    cursor: pointer;
+}
+
+#v1:checked ~ .tabs label[for="v1"],
+#v2:checked ~ .tabs label[for="v2"],
+#v3:checked ~ .tabs label[for="v3"] {
+    background: #0F3B34;
+    border-color: #0F3B34;
+    color: #F6F3EE;
+}
+
+.panel {
+    display: none;
+}
+
+#v1:checked ~ .panels .p1,
+#v2:checked ~ .panels .p2,
+#v3:checked ~ .panels .p3 {
+    display: block;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <p class="demo-bar">نموذج تجريبي — بنيان · دي نسخة ثابتة بتوضح الشكل وحالات الخطأ. الإرسال وفاليديشن السيرفر شغالين في نسخة PHP.</p>
+    <header class="hero">
+        <p class="brand">بنيان <span>| Bunyan</span></p>
+        <p class="kicker">QUOTE REQUEST</p>
+        <h1>قولنا على مشروعك</h1>
+        <p class="lead">املا البيانات دي وهنرد عليك بعرض سعر واضح في أقرب وقت. كل الحقول مطلوبة.</p>
+    </header>
+    <main class="card">
+        <input class="tab-in" type="radio" name="view" id="v1" checked>
+        <input class="tab-in" type="radio" name="view" id="v2">
+        <input class="tab-in" type="radio" name="view" id="v3">
+        <div class="tabs">
+            <label for="v1">الفورم</label>
+            <label for="v2">حالة أخطاء</label>
+            <label for="v3">تم الإرسال</label>
+        </div>
+        <div class="panels">
+            <div class="panel p1">
+                <form action="#" method="post">
+                    <div class="grid grid-2">
+                        <div class="field">
+                            <label for="name">الاسم <span>Full name</span></label>
+                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="محمد سعيد">
+                        </div>
+                        <div class="field">
+                            <label for="phone">الموبايل <span>Phone</span></label>
+                            <input type="tel" id="phone" name="phone" value="" maxlength="20" placeholder="01012345678">
+                            <p class="hint">مثال: 01012345678</p>
+                        </div>
+                        <div class="field">
+                            <label for="email">الإيميل <span>Email</span></label>
+                            <input type="email" id="email" name="email" value="" maxlength="120" placeholder="name@example.com">
+                        </div>
+                        <div class="field">
+                            <label for="project_type">نوع المشروع <span>Project type</span></label>
+                            <select id="project_type" name="project_type">
+                                <option value="">اختار من القايمة</option>
+                                <option value="info">موقع تعريفي</option>
+                                <option value="store">متجر إلكتروني</option>
+                                <option value="booking">موقع حجز مواعيد</option>
+                                <option value="landing">صفحة هبوط</option>
+                                <option value="other">حاجة تانية</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="budget">نطاق الميزانية <span>Budget range</span></label>
+                            <select id="budget" name="budget">
+                                <option value="">اختار من القايمة</option>
+                                <option value="low">ميزانية محدودة</option>
+                                <option value="mid">ميزانية متوسطة</option>
+                                <option value="flex">ميزانية مرنة</option>
+                                <option value="unsure">لسه مش متأكد</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="duration">المدة <span>Timeline</span></label>
+                            <select id="duration" name="duration">
+                                <option value="">اختار من القايمة</option>
+                                <option value="week">خلال أسبوع</option>
+                                <option value="two_weeks">من أسبوع لأسبوعين</option>
+                                <option value="month">خلال شهر</option>
+                                <option value="open">مش مستعجل</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label for="message">رسالتك <span>Message</span></label>
+                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها."></textarea>
+                            <p class="hint">اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها.</p>
+                        </div>
+                        <div class="field full">
+                            <button class="btn" type="button">ابعت الطلب</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="panel p2">
+                <form action="#" method="post">
+                    <div class="grid grid-2">
+                        <div class="field bad">
+                            <label for="name2">الاسم <span>Full name</span></label>
+                            <input type="text" id="name2" name="name" value="م" maxlength="60">
+                            <p class="err">اكتب اسمك، من حرفين لـ 60 حرف.</p>
+                        </div>
+                        <div class="field bad">
+                            <label for="phone2">الموبايل <span>Phone</span></label>
+                            <input type="tel" id="phone2" name="phone" value="0123" maxlength="20">
+                            <p class="err">اكتب رقم موبايل صحيح، مثال: 01012345678.</p>
+                        </div>
+                        <div class="field bad">
+                            <label for="email2">الإيميل <span>Email</span></label>
+                            <input type="email" id="email2" name="email" value="mohamed@" maxlength="120">
+                            <p class="err">اكتب إيميل صحيح.</p>
+                        </div>
+                        <div class="field bad">
+                            <label for="project_type2">نوع المشروع <span>Project type</span></label>
+                            <select id="project_type2" name="project_type">
+                                <option value="">اختار من القايمة</option>
+                                <option value="info">موقع تعريفي</option>
+                                <option value="store">متجر إلكتروني</option>
+                                <option value="booking">موقع حجز مواعيد</option>
+                                <option value="landing">صفحة هبوط</option>
+                                <option value="other">حاجة تانية</option>
+                            </select>
+                            <p class="err">اختار نوع المشروع.</p>
+                        </div>
+                        <div class="field">
+                            <label for="budget2">نطاق الميزانية <span>Budget range</span></label>
+                            <select id="budget2" name="budget">
+                                <option value="">اختار من القايمة</option>
+                                <option value="low">ميزانية محدودة</option>
+                                <option value="mid" selected>ميزانية متوسطة</option>
+                                <option value="flex">ميزانية مرنة</option>
+                                <option value="unsure">لسه مش متأكد</option>
+                            </select>
+                        </div>
+                        <div class="field bad">
+                            <label for="duration2">المدة <span>Timeline</span></label>
+                            <select id="duration2" name="duration">
+                                <option value="">اختار من القايمة</option>
+                                <option value="week">خلال أسبوع</option>
+                                <option value="two_weeks">من أسبوع لأسبوعين</option>
+                                <option value="month">خلال شهر</option>
+                                <option value="open">مش مستعجل</option>
+                            </select>
+                            <p class="err">اختار المدة.</p>
+                        </div>
+                        <div class="field full bad">
+                            <label for="message2">رسالتك <span>Message</span></label>
+                            <textarea id="message2" name="message" maxlength="1500" rows="5">عايز</textarea>
+                            <p class="err">اكتب تفاصيل المشروع، من 10 لـ 1500 حرف.</p>
+                        </div>
+                        <div class="field full">
+                            <button class="btn" type="button">ابعت الطلب</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="panel p3">
+                <div class="done">
+                    <h2>تم إرسال طلبك</h2>
+                    <p>وصلنا طلبك، وهنرد عليك على الإيميل أو الموبايل اللي كتبته في أقرب وقت.</p>
+                    <a class="btn" href="#">ابعت طلب تاني</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="foot">
+        <strong>بنيان | Bunyan</strong> — مواقع سريعة للمحلات والعيادات والبراندات
+    </footer>
+</div>
+</body>
+</html>
