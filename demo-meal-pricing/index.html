@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة تسعير الوجبات — تصميم مقترح من بنيان</title>
+<meta name="description" content="نموذج تجريبي لحاسبة تسعير وجبات المطاعم مع نظام اشتراك — تصميم مقترح من بنيان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+:root{
+  --cream:#faf7f1;--cream2:#f2ece2;--card:#fff;--ink:#4d3533;--ink2:rgba(77,53,51,.66);--ink3:rgba(77,53,51,.45);
+  --g:#587a60;--gdeep:#3f5b46;--gsoft:#e9f0e6;--mint:#cfe2cf;--ochre:#d8b76a;
+  --line:rgba(77,53,51,.10);--r:16px;
+  --sh:0 1px 2px rgba(77,53,51,.05),0 10px 24px rgba(77,53,51,.055);
+  --tabbar-h:72px;
+}
+html,body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);line-height:1.5;background:var(--cream)}
+body{padding-bottom:calc(var(--tabbar-h) + 18px)}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input{width:100%}
+.shell{max-width:430px;margin:0 auto;padding:0 14px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(250,247,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(77,53,51,.07)}
+.topbar .in{max-width:430px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px 11px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#6b8f70,#4a6b52);display:grid;place-items:center;flex:0 0 38px;box-shadow:0 6px 14px -8px rgba(63,91,70,.9)}
+.logo svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tb-t{font-size:16px;font-weight:800;line-height:1.2}
+.tb-s{font-size:11.5px;color:var(--ink3);font-weight:600}
+.stamp{margin-inline-start:auto;font-size:10px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;background:#fff}
+
+/* ---------- views ---------- */
+.view{display:none;padding:12px 0 6px}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid rgba(77,53,51,.07);border-radius:var(--r);box-shadow:var(--sh);padding:13px 14px;margin-bottom:11px}
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.card-h h2{font-size:14px;font-weight:800}
+.chip{font-size:11px;font-weight:700;color:var(--g);background:var(--gsoft);padding:3px 9px;border-radius:999px}
+.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{width:100%;border:1px solid var(--line);background:#fffdfa;border-radius:11px;padding:9px 11px;font-size:14px;font-weight:700;outline:none}
+.field:focus{border-color:rgba(88,122,96,.55);box-shadow:0 0 0 3px rgba(88,122,96,.12)}
+.field.num{text-align:center;font-variant-numeric:tabular-nums;padding:9px 4px}
+
+/* ---------- ingredients ---------- */
+.ing-head,.ing-row{display:grid;grid-template-columns:1fr 54px 62px 58px 24px;gap:6px;align-items:center}
+.ing-head{font-size:10px;font-weight:700;color:var(--ink3);padding:0 2px 5px}
+.ing-head span:nth-child(2),.ing-head span:nth-child(3),.ing-head span:nth-child(4){text-align:center}
+.ing-row{padding:5px 0;border-bottom:1px dashed rgba(77,53,51,.09)}
+.ing-row:last-of-type{border-bottom:0}
+.ing-row .field{padding:7px 6px;font-size:12.5px}
+.ing-row .nm{padding:7px 9px;font-size:12.5px}
+.line-tot{font-size:12px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}
+.del{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:var(--ink3);font-size:15px;line-height:1;background:var(--cream2)}
+.del:hover{color:#b4534f;background:#f7e9e7}
+.add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:9px;padding:8px;border-radius:11px;border:1px dashed rgba(77,53,51,.24);color:var(--g);font-weight:700;font-size:12.5px}
+
+/* ---------- cost rows ---------- */
+.crow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(77,53,51,.09)}
+.crow:last-child{border-bottom:0}
+.crow .t{font-size:12.5px;font-weight:700;flex:1}
+.crow .t small{display:block;font-size:10px;color:var(--ink3);font-weight:600}
+.crow .inp{width:82px;flex:0 0 82px}
+.crow .inp .field{padding:7px 6px;font-size:12.5px;text-align:center}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fffdfa;flex:0 0 auto}
+.stepper button{width:26px;height:28px;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--ink2)}
+.stepper span{min-width:38px;text-align:center;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- result ---------- */
+.result{background:linear-gradient(165deg,#fff,#f4f9f2);border:1px solid rgba(88,122,96,.24);border-radius:var(--r);box-shadow:0 14px 30px -18px rgba(63,91,70,.55);padding:13px 14px;margin-bottom:11px}
+.result .rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.result h2{font-size:14px;font-weight:800}
+.result .pill{font-size:10.5px;font-weight:800;color:var(--gdeep);background:rgba(192,225,220,.6);padding:3px 9px;border-radius:999px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:600;color:var(--ink2);padding:2px 0}
+.kv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.kv.tot{border-top:1px solid rgba(77,53,51,.1);margin-top:4px;padding-top:6px;color:var(--ink);font-weight:800;font-size:13px}
+.kv.tot b{font-size:14.5px}
+.pricerow{display:flex;align-items:flex-end;gap:10px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(77,53,51,.14)}
+.pricerow .pl{flex:1}
+.pricerow .pl span{font-size:11px;font-weight:700;color:var(--ink2)}
+.pricebox{display:flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(88,122,96,.45);border-radius:12px;padding:3px 10px;margin-top:3px}
+.pricebox input{border:0;background:none;outline:none;font-size:27px;font-weight:800;color:var(--gdeep);width:100%;font-variant-numeric:tabular-nums;letter-spacing:-.5px;padding:0}
+.pricebox .cur{font-size:12px;font-weight:700;color:var(--ink2);flex:0 0 auto}
+.prof{text-align:center;flex:0 0 88px;padding-bottom:3px}
+.prof .t{font-size:10.5px;font-weight:700;color:var(--ink2);display:block}
+.prof .v{font-size:15px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+.prof .p{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:800;color:#fff;background:var(--g);padding:2px 8px;border-radius:999px}
+.split{display:flex;height:7px;border-radius:99px;overflow:hidden;margin-top:9px;background:rgba(77,53,51,.08)}
+.split i:first-child{background:linear-gradient(90deg,#e2d6c4,#d3c3ab)}
+.split i:last-child{background:linear-gradient(90deg,#8fb091,#587a60)}
+.legend{display:flex;justify-content:space-between;font-size:10px;color:var(--ink3);margin-top:4px;font-weight:700}
+.reset{font-size:10.5px;font-weight:700;color:var(--g);text-decoration:underline;background:none}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:13px;border-radius:14px;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(160deg,#5f8266,#48684f);box-shadow:0 12px 22px -14px rgba(72,104,79,.95)}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+
+/* ---------- meals ---------- */
+.summary{display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#eef4ea,#e4ecdf);border:1px solid rgba(88,122,96,.18);border-radius:14px;padding:10px 13px;margin-bottom:11px}
+.summary .big{font-size:22px;font-weight:800;color:var(--gdeep);line-height:1;font-variant-numeric:tabular-nums}
+.summary .txt{font-size:11.5px;color:var(--ink2);font-weight:600;line-height:1.35}
+.summary .grow{margin-inline-start:auto;font-size:10.5px;font-weight:700;color:var(--g);background:#fff;padding:4px 9px;border-radius:999px;border:1px solid rgba(88,122,96,.2)}
+.meal{background:#fff;border:1px solid rgba(77,53,51,.07);border-radius:var(--r);box-shadow:var(--sh);padding:12px 13px 10px;margin-bottom:10px}
+.meal .mh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.meal h3{font-size:14.5px;font-weight:800}
+.meal .sub{font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px}
+.mpct{font-size:11px;font-weight:800;color:#fff;background:var(--g);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.mstats{display:flex;gap:6px;margin-top:9px}
+.st{flex:1;background:var(--cream2);border-radius:10px;padding:6px 8px}
+.st span{display:block;font-size:9.5px;color:var(--ink3);font-weight:700}
+.st b{display:block;font-size:13px;font-weight:800;margin-top:0;font-variant-numeric:tabular-nums}
+.st.hi{background:var(--gsoft)}
+.st.hi b{color:var(--gdeep)}
+.mact{display:flex;gap:6px;margin-top:8px}
+.mact button{flex:1;font-size:11.5px;font-weight:800;padding:7px;border-radius:9px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.mact button.gh{color:#a9564f;border-color:rgba(180,83,79,.28)}
+.empty{text-align:center;padding:34px 16px;color:var(--ink3);font-size:12.5px;font-weight:600}
+
+/* ---------- plans ---------- */
+.cur{background:linear-gradient(160deg,#fff,#f5f9f3);border:1px solid rgba(88,122,96,.24);border-radius:var(--r);box-shadow:var(--sh);padding:13px 14px;margin-bottom:11px}
+.cur .top{display:flex;align-items:center;justify-content:space-between}
+.cur h2{font-size:14.5px;font-weight:800}
+.tag{font-size:10.5px;font-weight:800;color:var(--gdeep);background:rgba(192,225,220,.6);padding:3px 9px;border-radius:999px}
+.cur .used{display:flex;align-items:baseline;gap:6px;margin-top:7px}
+.cur .used b{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--gdeep);line-height:1}
+.cur .used span{font-size:11.5px;color:var(--ink2);font-weight:700}
+.pbar{height:6px;border-radius:99px;background:rgba(77,53,51,.09);margin:8px 0 6px;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fb091,#587a60)}
+.cur p.note{font-size:11px;color:var(--ink2);font-weight:600;line-height:1.45}
+.plan{position:relative;background:#fff;border:1px solid rgba(77,53,51,.08);border-radius:var(--r);box-shadow:0 1px 2px rgba(77,53,51,.04);padding:11px 13px;margin-bottom:10px}
+.plan.hot{border:1.6px solid var(--g);box-shadow:0 12px 26px -18px rgba(72,104,79,.9)}
+.plan .r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plan h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.plan .p{display:flex;align-items:baseline;gap:4px}
+.plan .p b{font-size:17px;font-weight:800;color:var(--gdeep);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.plan .p span{font-size:10.5px;color:var(--ink3);font-weight:700}
+.plan ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.plan li{font-size:11.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:6px}
+.plan li svg{width:12px;height:12px;stroke:var(--g);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 12px}
+.badge{position:absolute;top:-8px;inset-inline-start:13px;font-size:10px;font-weight:800;color:#fff;background:var(--g);padding:2px 8px;border-radius:999px}
+.save{font-size:9.5px;font-weight:800;color:#8a6a1f;background:rgba(216,183,106,.3);padding:2px 7px;border-radius:999px}
+.pbtn{width:100%;margin-top:9px;padding:8px;border-radius:10px;border:1px solid rgba(88,122,96,.35);background:#fff;color:var(--gdeep);font-size:12.5px;font-weight:800}
+.pbtn.solid{background:linear-gradient(160deg,#5f8266,#48684f);color:#fff;border:0}
+.pbtn.on{background:var(--cream2);border-color:transparent;color:var(--ink3)}
+.foot{text-align:center;font-size:10.5px;color:var(--ink3);font-weight:600;padding:2px 0 6px}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,253,248,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(77,53,51,.09);padding:6px 0 max(6px,env(safe-area-inset-bottom))}
+.tabbar .in{max-width:430px;margin:0 auto;display:flex}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--ink3);font-size:10.5px;font-weight:700}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--gdeep)}
+.tab.on svg{stroke:var(--gdeep)}
+.tab.on .dot{width:4px;height:4px;border-radius:99px;background:var(--g)}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;inset-inline:0;bottom:calc(var(--tabbar-h) + 12px);z-index:60;display:flex;justify-content:center;pointer-events:none}
+#toast div{background:#3f5b46;color:#fff;font-size:12px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(63,91,70,.9);opacity:0;transform:translateY(8px);transition:.25s}
+#toast div.show{opacity:1;transform:none}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  body{padding-bottom:30px}
+  .topbar .in{max-width:1080px;padding:14px 24px}
+  .shell{max-width:1080px;padding:0 24px}
+  .tabbar{position:sticky;bottom:auto;top:0;border-top:0;border-bottom:1px solid rgba(77,53,51,.09);background:transparent;backdrop-filter:none;padding:0}
+  .tabbar .in{max-width:1080px;justify-content:flex-start;gap:6px;padding:0 24px 10px}
+  .tab{flex:0 0 auto;flex-direction:row;gap:7px;padding:8px 14px;border-radius:11px;font-size:12.5px}
+  .tab.on{background:var(--gsoft)}
+  .tab.on .dot{display:none}
+  #view-calc.active{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+  #view-calc .col-a{grid-column:1}
+  #view-calc .col-b{grid-column:2;position:sticky;top:14px}
+  .card,.result,.meal,.plan,.cur{margin-bottom:0}
+  #view-meals.active{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #view-meals .summary{grid-column:1/-1}
+  #view-plan.active{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start}
+  #view-plan .cur,#view-plan .foot{grid-column:1/-1}
+  .topbar{position:sticky}
+  .stamp{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="in">
+    <div class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3.2"/><path d="M8 8h8M8 12.5h3M8 17h8"/></svg></div>
+    <div>
+      <div class="tb-t">حاسبة تسعير الوجبات</div>
+      <div class="tb-s">مطعم واحد · الأسعار بالجنيه المصري</div>
+    </div>
+    <span class="stamp">تصميم مقترح — بنيان</span>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="in">
+    <button class="tab on" data-view="calc">
+      <svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3.2"/><path d="M8 8h8M8 12.5h3M8 17h8"/></svg>
+      <span>الحاسبة</span><i class="dot"></i>
+    </button>
+    <button class="tab" data-view="meals">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>الوجبات</span><i class="dot"></i>
+    </button>
+    <button class="tab" data-view="plan">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3.4 6.6-8 8-4.6-1.4-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>الاشتراك</span><i class="dot"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="shell">
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="view-calc" class="view active">
+    <div class="col-a">
+      <div class="card">
+        <div class="card-h"><h2>الوجبة</h2><span class="chip" id="ingCount">4 مكونات</span></div>
+        <label class="lbl" for="mealName">اسم الوجبة</label>
+        <input class="field" id="mealName" value="شاورما فراخ" autocomplete="off">
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>المكونات</h2><span class="chip" id="ingSum">35.90 ج.م</span></div>
+        <div class="ing-head"><span>المكوّن</span><span>الكمية</span><span>سعر الوحدة</span><span>التكلفة</span><span></span></div>
+        <div id="ingList"></div>
+        <button class="add" id="addIng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> إضافة مكوّن</button>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>التكاليف الإضافية</h2><span class="chip" id="wasteVal">2.87 ج.م هالك</span></div>
+        <div class="crow">
+          <div class="t">نسبة الهالك<small>بتتخصم على إجمالي المكونات</small></div>
+          <div class="stepper">
+            <button type="button" data-waste="-1">−</button><span id="wasteTxt">8%</span><button type="button" data-waste="1">+</button>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="t">التغليف<small>علبة/كيس لكل وجبة</small></div>
+          <div class="inp"><input class="field num" id="pack" type="number" inputmode="decimal" step="0.5" min="0" value="4.5"></div>
+        </div>
+        <div class="crow">
+          <div class="t">التوصيل<small>عمولة تطبيق التوصيل</small></div>
+          <div class="inp"><input class="field num" id="deliv" type="number" inputmode="decimal" step="1" min="0" value="12"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-b">
+      <div class="card">
+        <div class="card-h"><h2>هامش الربح المستهدف</h2><span class="chip" id="marginChip">40%</span></div>
+        <div class="stepper" style="width:100%;justify-content:space-between">
+          <button type="button" data-margin="-5">−</button><span id="marginTxt">40%</span><button type="button" data-margin="5">+</button>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="rh"><h2>النتيجة</h2><span class="pill" id="targetPill">هامش مستهدف 40%</span></div>
+        <div class="kv"><span>تكلفة المكونات</span><b id="oIng">35.90</b></div>
+        <div class="kv"><span>قيمة الهالك</span><b id="oWaste">2.87</b></div>
+        <div class="kv"><span>تكلفة الوجبة (بعد الهالك)</span><b id="oMeal">38.77</b></div>
+        <div class="kv"><span>التغليف + التوصيل</span><b id="oExtra">16.50</b></div>
+        <div class="kv tot"><span>إجمالي التكلفة</span><b id="oTotal">55.27</b></div>
+
+        <div class="pricerow">
+          <div class="pl">
+            <span>سعر البيع (ج.م)</span>
+            <div class="pricebox"><input id="price" type="number" inputmode="decimal" step="1" min="0"><span class="cur">ج.م</span></div>
+            <button class="reset" id="resetPrice" type="button">رجّع السعر المقترح</button>
+          </div>
+          <div class="prof"><span class="t">الربح</span><span class="v" id="oProfit">36.85</span><span class="p" id="oProfitPct">40%</span></div>
+        </div>
+
+        <div class="split"><i id="splitCost" style="width:60%"></i><i id="splitProfit" style="width:40%"></i></div>
+        <div class="legend"><span id="legCost">تكلفة 60%</span><span id="legProfit">ربح 40%</span></div>
+      </div>
+
+      <button class="btn" id="saveBtn">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg> احفظ الوجبة
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SAVED MEALS ================= -->
+  <section id="view-meals" class="view">
+    <div class="summary">
+      <div class="big" id="avgProfit">54%</div>
+      <div class="txt">متوسط نسبة الربح<br>على الوجبات المحفوظة</div>
+      <div class="grow" id="mealsCount">4 وجبات</div>
+    </div>
+    <div id="mealsList"></div>
+  </section>
+
+  <!-- ================= SUBSCRIPTION ================= -->
+  <section id="view-plan" class="view">
+    <div class="cur">
+      <div class="top"><h2 id="curName">الباقة المجانية</h2><span class="tag">الحالية</span></div>
+      <div class="used"><b id="curUsed">0</b><span id="curLimitTxt">من 10 وجبات محفوظة</span></div>
+      <div class="pbar"><i id="curBar" style="width:0%"></i></div>
+      <p class="note" id="curNote">الباقة المجانية بتسمح بـ10 وجبات محفوظة. لو وصلت للحد، ترقّى عشان تضيف وجبات جديدة.</p>
+    </div>
+
+    <div class="plan" id="plan-free">
+      <div class="r1"><h3>مجانية</h3><div class="p"><b>0</b><span>ج.م / شهر</span></div></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حتى 10 وجبات محفوظة</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حاسبة التكلفة ونسبة الهالك</li>
+      </ul>
+      <button class="pbtn on" data-plan="free">الباقة الحالية</button>
+    </div>
+
+    <div class="plan hot" id="plan-month">
+      <span class="badge">الأكثر اختيارًا</span>
+      <div class="r1"><h3>شهرية</h3><div class="p"><b>149</b><span>ج.م / شهر</span></div></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> وجبات غير محدودة</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> التغليف والتوصيل والهامش المستهدف</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> تقرير أرباح شهري + دعم واتساب</li>
+      </ul>
+      <button class="pbtn solid" data-plan="month">اشترك شهريًا</button>
+    </div>
+
+    <div class="plan" id="plan-year">
+      <div class="r1"><h3>سنوية <span class="save">وفّر 28%</span></h3><div class="p"><b>1,290</b><span>ج.م / سنة</span></div></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> كل مميزات الشهرية + شهرين مجانًا</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حتى 3 فروع على نفس الحساب</li>
+      </ul>
+      <button class="pbtn" data-plan="year">اشترك سنويًا — 107 ج.م شهريًا</button>
+    </div>
+
+    <div class="foot">تقدر تلغي الاشتراك في أي وقت · الأسعار للعرض التجريبي وبيتم تأكيدها مع العميل</div>
+  </section>
+</div>
+
+<div id="toast"><div></div></div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_MEALS='bunyan_meals_v1', LS_PLAN='bunyan_plan_v1', LS_CUR='bunyan_current_v1';
+  var PLANS={
+    free:{name:'الباقة المجانية',limit:10,note:'الباقة المجانية بتسمح بـ10 وجبات محفوظة. لو وصلت للحد، ترقّى عشان تضيف وجبات جديدة.'},
+    month:{name:'الباقة الشهرية',limit:Infinity,note:'وجبات غير محدودة · تقرير أرباح شهري · دعم واتساب.'},
+    year:{name:'الباقة السنوية',limit:Infinity,note:'وجبات غير محدودة · حتى 3 فروع · شهرين مجانًا.'}
+  };
+  var fmt=function(n){return (Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var fmt0=function(n){return Math.round(n).toLocaleString('en-US');};
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+
+  /* ---------- state ---------- */
+  var state={
+    name:'شاورما فراخ',
+    items:[
+      {n:'صدور فراخ',q:0.25,p:95},
+      {n:'خبز صاج',q:2,p:4.5},
+      {n:'ثومية',q:0.04,p:60},
+      {n:'مخلل وطرشي',q:0.03,p:25}
+    ],
+    waste:8, pack:4.5, deliv:12, margin:40, price:null
+  };
+
+  function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var meals=load(LS_MEALS,null);
+  var plan=load(LS_PLAN,'free');
+  if(!meals){
+    meals=[
+      {id:1,name:'كبدة إسكندراني',items:[{n:'كبدة',q:0.2,p:110},{n:'خبز بلدي',q:2,p:3},{n:'بصل وفلفل',q:0.1,p:20},{n:'زيت وبهارات',q:1,p:4}],waste:8,pack:3.5,deliv:10,margin:40,price:null,ts:Date.now()-86400000*2},
+      {id:2,name:'شاورما فراخ',items:[{n:'صدور فراخ',q:0.25,p:95},{n:'خبز صاج',q:2,p:4.5},{n:'ثومية',q:0.04,p:60},{n:'مخلل وطرشي',q:0.03,p:25}],waste:8,pack:4.5,deliv:12,margin:40,price:null,ts:Date.now()-86400000},
+      {id:3,name:'برجر لحم مزدوج',items:[{n:'لحم مفروم',q:0.22,p:180},{n:'خبز برجر',q:2,p:6},{n:'جبنة شيدر',q:2,p:5},{n:'صوص ومخلل',q:1,p:5}],waste:10,pack:5,deliv:12,margin:38,price:null,ts:Date.now()-3600000*5}
+    ];
+    save(LS_MEALS,meals);
+  }
+
+  function calc(s){
+    var ing=s.items.reduce(function(a,i){return a+(+i.q||0)*(+i.p||0);},0);
+    var waste=ing*(+s.waste||0)/100;
+    var meal=ing+waste;
+    var total=meal+(+s.pack||0)+(+s.deliv||0);
+    var suggested=+(total/(1-Math.min((+s.margin||0),95)/100)).toFixed(2);
+    var price=(s.price===null||s.price===''||isNaN(+s.price))?suggested:+s.price;
+    var profit=price-total;
+    var pct=price>0?(profit/price*100):0;
+    return {ing:ing,waste:waste,meal:meal,total:total,suggested:suggested,price:price,profit:profit,pct:pct};
+  }
+
+  /* ---------- render calculator ---------- */
+  function renderItems(){
+    var list=$('#ingList'); list.innerHTML='';
+    state.items.forEach(function(it,idx){
+      var row=document.createElement('div'); row.className='ing-row';
+      row.innerHTML=
+        '<input class="field nm" data-k="n" data-i="'+idx+'" value="'+String(it.n).replace(/"/g,'&quot;')+'" aria-label="اسم المكوّن">'+
+        '<input class="field num" data-k="q" data-i="'+idx+'" type="number" inputmode="decimal" step="0.01" min="0" value="'+(it.q)+'" aria-label="الكمية">'+
+        '<input class="field num" data-k="p" data-i="'+idx+'" type="number" inputmode="decimal" step="0.5" min="0" value="'+(it.p)+'" aria-label="سعر الوحدة">'+
+        '<div class="line-tot">'+fmt((+it.q||0)*(+it.p||0))+'</div>'+
+        '<button class="del" type="button" data-del="'+idx+'" aria-label="حذف المكوّن">×</button>';
+      list.appendChild(row);
+    });
+    $('#ingCount').textContent=state.items.length+' مكونات';
+  }
+
+  function renderCalc(){
+    var c=calc(state);
+    $('#ingSum').textContent=fmt(c.ing)+' ج.م';
+    $('#wasteVal').textContent=fmt(c.waste)+' ج.م هالك';
+    $('#oIng').textContent=fmt(c.ing);
+    $('#oWaste').textContent=fmt(c.waste);
+    $('#oMeal').textContent=fmt(c.meal);
+    $('#oExtra').textContent=fmt((+state.pack||0)+(+state.deliv||0));
+    $('#oTotal').textContent=fmt(c.total);
+    $('#price').value=(Math.round(c.price*100)/100);
+    $('#oProfit').textContent=fmt(c.profit);
+    var pct=Math.round(c.pct);
+    $('#oProfitPct').textContent=(pct>0?'':'')+pct+'%';
+    var costShare=Math.max(0,Math.min(100,100-pct));
+    $('#splitCost').style.width=costShare+'%';
+    $('#splitProfit').style.width=Math.max(0,Math.min(100,pct))+'%';
+    $('#legCost').textContent='تكلفة '+Math.round(costShare)+'%';
+    $('#legProfit').textContent='ربح '+Math.round(pct)+'%';
+    $('#targetPill').textContent='هامش مستهدف '+(+state.margin||0)+'%';
+    $('#marginChip').textContent=(+state.margin||0)+'%';
+    $('#marginTxt').textContent=(+state.margin||0)+'%';
+    $('#wasteTxt').textContent=(+state.waste||0)+'%';
+    $$('.line-tot').forEach(function(el,i){var it=state.items[i];if(it)el.textContent=fmt((+it.q||0)*(+it.p||0));});
+  }
+
+  /* ---------- events ---------- */
+  $('#ingList').addEventListener('input',function(e){
+    var t=e.target, i=+t.dataset.i, k=t.dataset.k;
+    if(isNaN(i)||!k) return;
+    state.items[i][k]=(k==='n')?t.value:(t.value===''?0:+t.value);
+    var it=state.items[i];
+    var tot=t.parentNode.querySelector('.line-tot');
+    if(tot) tot.textContent=fmt((+it.q||0)*(+it.p||0));
+    renderCalc();
+  });
+  $('#ingList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-del]'); if(!b) return;
+    state.items.splice(+b.dataset.del,1);
+    renderItems(); renderCalc();
+  });
+  $('#addIng').addEventListener('click',function(){
+    state.items.push({n:'',q:1,p:0});
+    renderItems(); renderCalc();
+    var inputs=$$('#ingList .nm'); if(inputs.length) inputs[inputs.length-1].focus();
+  });
+  $('#mealName').addEventListener('input',function(){state.name=this.value;});
+  ['pack','deliv'].forEach(function(id){
+    $('#'+id).addEventListener('input',function(){
+      state[id]=this.value===''?0:+this.value;
+      renderCalc();
+    });
+  });
+  $$('[data-waste]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.waste=Math.max(0,Math.min(50,(+state.waste||0)+(+b.dataset.waste)));
+      renderCalc();
+    });
+  });
+  $$('[data-margin]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.margin=Math.max(0,Math.min(90,(+state.margin||0)+(+b.dataset.margin)));
+      state.price=null;
+      renderCalc();
+    });
+  });
+  $('#price').addEventListener('input',function(){
+    state.price=this.value===''?null:+this.value;
+    var c=calc(state);
+    $('#oProfit').textContent=fmt(c.profit);
+    var pct=Math.round(c.pct);
+    $('#oProfitPct').textContent=pct+'%';
+    var costShare=Math.max(0,Math.min(100,100-pct));
+    $('#splitCost').style.width=costShare+'%';
+    $('#splitProfit').style.width=Math.max(0,Math.min(100,pct))+'%';
+    $('#legCost').textContent='تكلفة '+Math.round(costShare)+'%';
+    $('#legProfit').textContent='ربح '+Math.round(pct)+'%';
+  });
+  $('#resetPrice').addEventListener('click',function(){
+    state.price=null; renderCalc(); toast('تم إرجاع السعر المقترح');
+  });
+
+  /* ---------- save ---------- */
+  $('#saveBtn').addEventListener('click',function(){
+    var name=(state.name||'').trim();
+    if(!name){toast('اكتب اسم الوجبة الأول');return;}
+    if(!state.items.length){toast('ضيف مكوّن واحد على الأقل');return;}
+    var p=PLANS[plan]||PLANS.free;
+    var editing=window.__editingId||null;
+    if(editing===null && meals.length>=(p.limit===Infinity?1e9:p.limit)){
+      toast('وصلت لحد '+p.limit+' وجبات في '+p.name+' — ترقّى عشان تضيف');
+      setView('plan');
+      return;
+    }
+    var c=calc(state);
+    var rec={
+      id:editing||Date.now(),
+      name:name,
+      items:state.items.map(function(i){return {n:i.n,q:+i.q||0,p:+i.p||0};}),
+      waste:+state.waste||0, pack:+state.pack||0, deliv:+state.deliv||0, margin:+state.margin||0,
+      price:Math.round(c.price*100)/100, ts:Date.now()
+    };
+    if(editing){
+      meals=meals.map(function(m){return m.id===editing?rec:m;});
+      window.__editingId=null;
+    }else{
+      meals=[rec].concat(meals);
+    }
+    save(LS_MEALS,meals);
+    renderMeals(); renderPlan();
+    toast(editing?'تم تحديث الوجبة':'تم حفظ «'+name+'»');
+  });
+
+  /* ---------- meals view ---------- */
+  function mealCalc(m){var c=calc(m);return c;}
+  function renderMeals(){
+    var list=$('#mealsList'); list.innerHTML='';
+    $('#mealsCount').textContent=meals.length+' وجبات';
+    if(!meals.length){
+      list.innerHTML='<div class="empty">مفيش وجبات محفوظة لسه.<br>احسب وجبة واحفظها من الحاسبة.</div>';
+      $('#avgProfit').textContent='0%';
+      return;
+    }
+    var sum=0;
+    meals.forEach(function(m){
+      var c=mealCalc(m); sum+=c.pct;
+      var el=document.createElement('article'); el.className='meal';
+      el.innerHTML=
+        '<div class="mh"><div><h3>'+m.name.replace(/</g,'&lt;')+'</h3>'+
+        '<div class="sub">'+m.items.length+' مكونات · هالك '+m.waste+'% · تغليف '+fmt(+m.pack||0)+'</div></div>'+
+        '<span class="mpct">'+Math.round(c.pct)+'%</span></div>'+
+        '<div class="mstats">'+
+          '<div class="st"><span>التكلفة</span><b>'+fmt(c.total)+'</b></div>'+
+          '<div class="st"><span>السعر</span><b>'+fmt(c.price)+'</b></div>'+
+          '<div class="st hi"><span>الربح</span><b>'+fmt(c.profit)+'</b></div>'+
+        '</div>'+
+        '<div class="mact"><button data-load="'+m.id+'">تعديل في الحاسبة</button><button class="gh" data-rm="'+m.id+'">حذف</button></div>';
+      list.appendChild(el);
+    });
+    $('#avgProfit').textContent=Math.round(sum/meals.length)+'%';
+  }
+  $('#mealsList').addEventListener('click',function(e){
+    var l=e.target.closest('[data-load]'), r=e.target.closest('[data-rm]');
+    if(l){
+      var m=meals.filter(function(x){return String(x.id)===l.dataset.load;})[0];
+      if(!m) return;
+      state={name:m.name,items:m.items.map(function(i){return {n:i.n,q:i.q,p:i.p};}),waste:m.waste,pack:m.pack,deliv:m.deliv,margin:m.margin,price:m.price};
+      window.__editingId=m.id;
+      $('#mealName').value=state.name;
+      renderItems(); renderCalc(); setView('calc');
+      toast('تم تحميل «'+m.name+'» للتعديل');
+    }
+    if(r){
+      meals=meals.filter(function(x){return String(x.id)!==r.dataset.rm;});
+      save(LS_MEALS,meals); renderMeals(); renderPlan(); toast('تم حذف الوجبة');
+    }
+  });
+
+  /* ---------- plan view ---------- */
+  function renderPlan(){
+    var p=PLANS[plan]||PLANS.free;
+    $('#curName').textContent=p.name;
+    $('#curUsed').textContent=meals.length;
+    $('#curLimitTxt').textContent=p.limit===Infinity?'وجبة محفوظة · بلا حدود':'من '+p.limit+' وجبات محفوظة';
+    $('#curBar').style.width=Math.min(100,meals.length/(p.limit===Infinity?Math.max(meals.length,1):p.limit)*100)+'%';
+    $('#curNote').textContent=p.note;
+    $$('[data-plan]').forEach(function(b){
+      var id=b.dataset.plan;
+      b.classList.toggle('on',id===plan);
+      b.classList.toggle('solid',id!==plan&&id!=='free');
+      b.textContent=id===plan?'الباقة الحالية':(id==='month'?'اشترك شهريًا':(id==='year'?'اشترك سنويًا — 107 ج.م شهريًا':'اختيار الباقة المجانية'));
+    });
+  }
+  $$('[data-plan]').forEach(function(b){
+    b.addEventListener('click',function(){
+      plan=b.dataset.plan; save(LS_PLAN,plan); renderPlan();
+      toast('تم تفعيل '+PLANS[plan].name+' (تجريبي بدون دفع)');
+    });
+  });
+
+  /* ---------- nav ---------- */
+  function setView(v){
+    $$('.view').forEach(function(s){s.classList.toggle('active',s.id==='view-'+v);});
+    $$('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.view===v);});
+    window.scrollTo(0,0);
+  }
+  $$('.tab').forEach(function(t){t.addEventListener('click',function(){setView(t.dataset.view);});});
+
+  /* ---------- toast ---------- */
+  var tTimer;
+  function toast(msg){
+    var el=$('#toast div'); el.textContent=msg; el.classList.add('show');
+    clearTimeout(tTimer); tTimer=setTimeout(function(){el.classList.remove('show');},2600);
+  }
+
+  /* ---------- init ---------- */
+  renderItems(); renderCalc(); renderMeals(); renderPlan();
+  var h=(location.hash||'').replace('#','');
+  if(h==='meals'||h==='plan'||h==='calc') setView(h);
+
+  /* tiny API for testing */
+  window.__app={state:state,calc:calc,meals:function(){return meals;},plan:function(){return plan;},setView:setView};
+})();
+</script>
+</body>
+</html>
