@@ -188,6 +188,24 @@ body {
     color: #6B7A75;
 }
 
+.hp {
+    position: absolute;
+    inset-inline-start: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.notice {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: #FDF3E4;
+    border: 1px solid #E8A33D;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #5A3E12;
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
