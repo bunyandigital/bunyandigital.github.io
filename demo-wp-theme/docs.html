@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل قالب Bunyan Clinic — من الصفر للاحتراف</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  @media screen { body { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; background: #f6faf9; } .page { background:#fff; } h1 { page-break-before: auto; } .cover { padding-top: 40px; } }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Naskh Arabic", "Tajawal", serif;
+    font-size: 12.4pt;
+    line-height: 1.85;
+    color: #1b2b2d;
+    background: #ffffff;
+  }
+  .page { padding: 0; }
+  h1, h2, h3, h4 { font-family: "Noto Kufi Arabic", "Tajawal", sans-serif; line-height: 1.5; color: #0b2b2e; }
+  h1 { font-size: 22pt; margin: 0 0 10pt; page-break-before: always; padding-bottom: 6pt; border-bottom: 3px solid #0d6e69; }
+  h1.first { page-break-before: avoid; }
+  h2 { font-size: 15pt; margin: 22pt 0 8pt; color: #0d6e69; }
+  h3 { font-size: 12.8pt; margin: 14pt 0 6pt; }
+  p { margin: 0 0 8pt; text-align: justify; }
+  ul, ol { margin: 0 0 10pt; padding-inline-start: 20pt; }
+  li { margin-bottom: 5pt; }
+  code {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 10pt;
+    background: #eef5f4; padding: 1pt 4pt; border-radius: 4px;
+    direction: ltr; unicode-bidi: embed;
+  }
+  pre {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 9.4pt; line-height: 1.6;
+    background: #0f2f33; color: #e6f2f1;
+    padding: 10pt 12pt; border-radius: 8px;
+    direction: ltr; text-align: left;
+    overflow-wrap: break-word; white-space: pre-wrap;
+    margin: 0 0 10pt;
+    page-break-inside: avoid;
+  }
+  pre .c { color: #8fd3cc; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12pt; font-size: 11pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #cfe0de; padding: 6pt 8pt; text-align: start; vertical-align: top; }
+  th { background: #eef5f4; font-family: "Noto Kufi Arabic", sans-serif; font-size: 10.5pt; }
+  .note {
+    background: #fbf5e3; border: 1px solid #e8d9a8; border-radius: 8px;
+    padding: 10pt 12pt; margin: 0 0 12pt; page-break-inside: avoid;
+  }
+  .note strong { color: #8a6d12; }
+  .warn { background: #fdeceb; border-color: #f2c9c4; }
+  .warn strong { color: #9b2c22; }
+  .ok { background: #e8f6ee; border-color: #bfe4cd; }
+  .ok strong { color: #1d6b42; }
+  .cover { text-align: center; padding-top: 60mm; page-break-after: always; }
+  .cover .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 64pt; height: 64pt; border-radius: 16pt; background: #0d6e69; color: #fff;
+    font-size: 26pt; font-family: "Noto Kufi Arabic", sans-serif; margin-bottom: 16pt;
+  }
+  .cover h1 { border: 0; page-break-before: avoid; font-size: 30pt; margin-bottom: 6pt; }
+  .cover .sub { font-size: 15pt; color: #0d6e69; margin-bottom: 28pt; }
+  .cover .meta { font-size: 11.5pt; color: #5d7a78; line-height: 2; }
+  .toc { page-break-after: always; }
+  .toc ol { font-size: 12.5pt; line-height: 2.1; }
+  .tree {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt; line-height: 1.7;
+    background: #f6faf9; border: 1px solid #dbe8e6; border-radius: 8px;
+    padding: 12pt; direction: ltr; text-align: left; white-space: pre;
+    page-break-inside: avoid;
+  }
+  .filemap { border: 1px solid #dbe8e6; border-radius: 8px; overflow: hidden; margin: 0 0 12pt; page-break-inside: avoid; }
+  .filemap .row { display: flex; gap: 10pt; padding: 5pt 10pt; border-bottom: 1px solid #eef5f4; font-size: 11pt; }
+  .filemap .row:last-child { border-bottom: 0; }
+  .filemap .row.head { background: #eef5f4; font-family: "Noto Kufi Arabic", sans-serif; font-size: 10pt; }
+  .filemap .f { flex: 0 0 46%; font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt; direction: ltr; text-align: left; color: #0b2b2e; }
+  .filemap .d { flex: 1; color: #33514f; }
+  .filemap .sub .f { padding-inline-start: 12pt; }
+  .kicker { font-size: 10.5pt; color: #7b9492; margin-bottom: 4pt; }
+  .two { display: flex; gap: 12pt; }
+  .two > div { flex: 1; }
+  .step { margin-bottom: 10pt; page-break-inside: avoid; }
+  .step b { color: #0d6e69; }
+  hr { border: 0; border-top: 1px solid #dbe8e6; margin: 16pt 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ الغلاف ============ -->
+<section class="cover">
+  <div class="mark">ب</div>
+  <h1>قالب Bunyan Clinic</h1>
+  <p class="sub">دليل بناء قالب ووردبريس من الصفر — شرح وتطبيق</p>
+  <p class="meta">
+    إصدار 1.0.0<br>
+    لـ محمد سعيد<br>
+    من بنيان | Bunyan<br>
+    ديسمبر 2026
+  </p>
+</section>
+
+<!-- ============ الفهرس ============ -->
+<section class="toc">
+  <h1 class="first">الفهرس</h1>
+  <ol>
+    <li>قبل ما تبدأ: إيه ده وهتتعلم منه إيه</li>
+    <li>ووردبريس في صفحة واحدة: المفاهيم اللي محتاجها</li>
+    <li>خريطة ملفات القالب: كل ملف وبيعمل إيه</li>
+    <li>هرمية القوالب: ووردبريس بيختار الملف إزاي</li>
+    <li>التثبيت خطوة بخطوة</li>
+    <li>التعديل من غير كود: الألوان والبيانات والقوائم والخدمات</li>
+    <li>التعديل بالكود: نصوص وأقسام وألوان</li>
+    <li>فورم الحجز بيشتغل إزاي (وهو آمن ليه)</li>
+    <li>ابنِه بنفسك في 10 خطوات</li>
+    <li>أخطاء شائعة وحلولها</li>
+    <li>تمارين تطبيقية</li>
+    <li>مصادر للتعلم</li>
+  </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<h1 class="first">1. قبل ما تبدأ</h1>
+
+<p>الملف اللي معاك اسمه <code>bunyan-clinic.zip</code>. ده <b>قالب ووردبريس كامل</b> مبني من الصفر — مش قالب جاهز اتعدل، ومش بيج بلدر (Elementor أو غيره). كل سطر PHP فيه مكتوب عشان تتعلم منه.</p>
+
+<h2>إيه اللي جواه؟</h2>
+<ul>
+  <li>صفحة رئيسية كاملة: واجهة، خدمات، عن العيادة، خطوات الحجز، فورم حجز، أسئلة شائعة، مقالات.</li>
+  <li>نوع محتوى مخصص اسمه <b>الخدمات</b>، وفيه حقول مخصصة (أيقونة، سعر، مدة) من غير أي إضافة خارجية زي ACF.</li>
+  <li>فورم حجز بيبعت إيميل للمدير، بحماية من الطلبات المزيفة.</li>
+  <li>ألوان العيادة وبيانات التواصل وصورة الواجهة كلها تتغير من شاشة واحدة: المظهر ← تخصيص.</li>
+  <li>دعم كامل للعربية واتجاه RTL، ومتجاوب مع الموبايل.</li>
+</ul>
+
+<h2>هتتعلم منه إيه بالظبط؟</h2>
+<table>
+  <tr><th>المفهوم</th><th>فين هتشوفه في القالب</th></tr>
+  <tr><td>هرمية القوالب (Template Hierarchy)</td><td>ملفات <code>front-page.php</code> و <code>single.php</code> و <code>archive.php</code></td></tr>
+  <tr><td>اللوب (The Loop)</td><td><code>index.php</code> و <code>front-page.php</code></td></tr>
+  <tr><td>الهوكس (Actions / Filters)</td><td>كل ملفات مجلد <code>inc/</code></td></tr>
+  <tr><td>أنواع محتوى مخصصة (CPT)</td><td><code>inc/post-types.php</code></td></tr>
+  <tr><td>الحقول المخصصة و postmeta</td><td><code>inc/meta-boxes.php</code></td></tr>
+  <tr><td>المخصص (Customizer)</td><td><code>inc/customizer.php</code></td></tr>
+  <tr><td>تحميل الملفات بشكل صحيح</td><td><code>inc/enqueue.php</code></td></tr>
+  <tr><td>الأمان: nonce وتنضيف المدخلات</td><td><code>inc/booking-form.php</code> و <code>inc/meta-boxes.php</code></td></tr>
+</table>
+
+<div class="note">
+  <strong>ملاحظة مهمة:</strong> القالب ده اتبني كنموذج تعليمي ويمكن استخدامه شغل حقيقي، لكن قبل ما تسلمه لعميل لازم تضيف: صفحة سياسة خصوصية، وإعداد SMTP عشان إيميلات الحجز توصل بثقة.
+</div>
+
+<!-- ============ 2 ============ -->
+<h1>2. ووردبريس في صفحة واحدة</h1>
+
+<p>قبل أي كود، افهم 6 أفكار بس. لو فهمتهم، أي قالب ووردبريس هيبقى مقروء بالنسبة لك.</p>
+
+<h2>1) القالب = ملفات PHP في مجلد</h2>
+<p>ووردبريس مش بيبني الصفحة من الصفر كل مرة. هو بيدور على <b>ملف PHP مناسب</b> في مجلد القالب، وبيشغله. الملف ده بيطلع HTML. خلاص. مفيش «محرك قوالب» معقد زي لارافيل؛ دي دوال PHP عادية بتطبع HTML.</p>
+
+<h2>2) اللوب (The Loop)</h2>
+<p>اللوب هو الطريقة اللي ووردبريس بيعرض بيها مجموعة مقالات أو صفحات. شكله ثابت تقريبًا:</p>
+<pre>if ( have_posts() ) :
+    while ( have_posts() ) :
+        the_post();          <span class="c">// جهّز بيانات المقال الحالي</span>
+        the_title();          <span class="c">// اطبع العنوان</span>
+        the_content();        <span class="c">// اطبع المحتوى</span>
+    endwhile;
+endif;</pre>
+<p>كل دالة زي <code>the_title()</code> بتشتغل على «المقال الحالي» اللي اللوب وقف عنده.</p>
+
+<h2>3) الهوكس (Hooks): Actions و Filters</h2>
+<p>الهوك هو «خطاف» بتعلّق عليه دالتك، وووردبريس بيناديها في وقت معين. نوعين:</p>
+<ul>
+  <li><b>Action</b>: «لما يحصل كذا، نفّذ الدالة دي». مثال: <code>add_action( 'after_setup_theme', 'bunyan_clinic_setup' );</code></li>
+  <li><b>Filter</b>: «قبل ما تطبع/تستخدم القيمة دي، عدّلها بالدالة دي».</li>
+</ul>
+<p>في القالب، كل <code>add_action</code> في آخر أي ملف هو خطاف. لو شلت السطر ده، الدالة مش هتشتغل خالص.</p>
+
+<h2>4) أنواع المحتوى (Post Types)</h2>
+<p>ووردبريس جواه نوعين جاهزين: <code>post</code> (مقال) و <code>page</code> (صفحة). أي حاجة تانية — خدمات، منتجات، مشاريع — بتعملها بنفسك بـ <code>register_post_type()</code>. القالب ده بيعمل نوع اسمه <code>service</code>.</p>
+
+<h2>5) الميتا (postmeta): بيانات زيادة عن المقال</h2>
+<p>كل مقال/صفحة/خدمة ليها جدول بيانات إضافية اسمه postmeta (مفتاح وقيمة). القالب بيخزن فيه السعر والأيقونة والمدة. الدوال: <code>get_post_meta()</code> للقراءة و <code>update_post_meta()</code> للحفظ.</p>
+
+<h2>6) ثيم مود (theme_mods): إعدادات القالب</h2>
+<p>الألوان والأرقام اللي المستخدم بيغيرها من «المخصص» بتتخزن في مكان تاني اسمه theme_mods، وبتتقرأ بـ <code>get_theme_mod( 'bunyan_phone', '01000000000' )</code>. المعامل التاني هو القيمة الافتراضية.</p>
+
+<div class="note ok">
+  <strong>الفرق في سطر:</strong> postmeta = بيانات عن <b>عنصر</b> (خدمة معينة). theme_mod = إعداد <b>عام للموقع</b> (رقم التليفون).
+</div>
+
+<h2>ووردبريس.org ولا .com؟</h2>
+<p>اللي بنشتغل عليه هو <b>WordPress.org</b>: البرنامج المجاني اللي بتنزله على استضافة وتركب عليه أي قالب وإضافة. أما WordPress.com فهي خدمة استضافة جاهزة بخطط مدفوعة ومحدودية في القوالب. القالب ده بيشتغل على .org فقط.</p>
+
+<!-- ============ 3 ============ -->
+<h1>3. خريطة ملفات القالب</h1>
+
+<p>ده شكل المجلد بعد فك الضغط. اقرأ الجدول ده كويس، لأن أي تعديل هتعمله هتبدأ منه هنا.</p>
+
+<div class="filemap">
+  <div class="row head"><span class="f">الملف</span><span class="d">وظيفته</span></div>
+  <div class="row"><span class="f">bunyan-clinic/</span><span class="d">مجلد القالب — لازم يبقى جوه wp-content/themes</span></div>
+  <div class="row sub"><span class="f">style.css</span><span class="d">بطاقة تعريف القالب + التنسيق الأساسي</span></div>
+  <div class="row sub"><span class="f">functions.php</span><span class="d">نقطة البداية: بيحمّل كل ملفات inc ويعرّف الثوابت</span></div>
+  <div class="row sub"><span class="f">inc/setup.php</span><span class="d">إعدادات القالب والقوائم وأحجام الصور</span></div>
+  <div class="row sub"><span class="f">inc/enqueue.php</span><span class="d">تحميل ملفات CSS و JS بالطريقة الصحيحة</span></div>
+  <div class="row sub"><span class="f">inc/post-types.php</span><span class="d">نوع المحتوى «الخدمات» + إضافة 6 خدمات عند التفعيل</span></div>
+  <div class="row sub"><span class="f">inc/meta-boxes.php</span><span class="d">حقول الخدمة: الأيقونة، السعر، المدة + حفظها</span></div>
+  <div class="row sub"><span class="f">inc/customizer.php</span><span class="d">الألوان وبيانات العيادة وصورة الواجهة</span></div>
+  <div class="row sub"><span class="f">inc/template-tags.php</span><span class="d">دوال عرض مساعدة + أيقونات SVG</span></div>
+  <div class="row sub"><span class="f">inc/booking-form.php</span><span class="d">فورم الحجز + استقبال الطلب + إرسال الإيميل</span></div>
+  <div class="row sub"><span class="f">inc/widgets.php</span><span class="d">مناطق الودجات في الفوتر والمدونة</span></div>
+  <div class="row sub"><span class="f">header.php</span><span class="d">رأس كل صفحة: وسم head والترويسة والقائمة</span></div>
+  <div class="row sub"><span class="f">footer.php</span><span class="d">الفوتر وزر الواتساب و wp_footer()</span></div>
+  <div class="row sub"><span class="f">front-page.php</span><span class="d">الصفحة الرئيسية بكل أقسامها</span></div>
+  <div class="row sub"><span class="f">index.php</span><span class="d">قائمة المقالات (الملف الافتراضي)</span></div>
+  <div class="row sub"><span class="f">page.php</span><span class="d">الصفحة الثابتة</span></div>
+  <div class="row sub"><span class="f">single.php</span><span class="d">صفحة المقال الواحد</span></div>
+  <div class="row sub"><span class="f">archive.php</span><span class="d">الأرشيف والتصنيفات وأرشيف الخدمات</span></div>
+  <div class="row sub"><span class="f">search.php</span><span class="d">نتايج البحث</span></div>
+  <div class="row sub"><span class="f">404.php</span><span class="d">صفحة «مش موجودة»</span></div>
+  <div class="row sub"><span class="f">sidebar.php</span><span class="d">الشريط الجانبي للمدونة</span></div>
+  <div class="row sub"><span class="f">searchform.php</span><span class="d">فورم البحث</span></div>
+  <div class="row sub"><span class="f">comments.php</span><span class="d">التعليقات</span></div>
+  <div class="row sub"><span class="f">template-parts/</span><span class="d">أجزاء متكررة بتتحمّل بـ get_template_part</span></div>
+  <div class="row sub"><span class="f">template-parts/content.php</span><span class="d">شكل المقال في القوائم</span></div>
+  <div class="row sub"><span class="f">template-parts/content-none.php</span><span class="d">شكل «مفيش نتايج»</span></div>
+  <div class="row sub"><span class="f">template-parts/service-card.php</span><span class="d">كارت الخدمة الواحدة</span></div>
+  <div class="row sub"><span class="f">page-templates/</span><span class="d">قوالب صفحات جاهزة تختارها من شاشة الصفحة</span></div>
+  <div class="row sub"><span class="f">page-templates/page-full-width.php</span><span class="d">صفحة بعرض كامل</span></div>
+  <div class="row sub"><span class="f">page-templates/page-contact.php</span><span class="d">صفحة تواصل فيها فورم الحجز</span></div>
+  <div class="row sub"><span class="f">assets/css/main.css</span><span class="d">كل تنسيقات القالب</span></div>
+  <div class="row sub"><span class="f">assets/js/main.js</span><span class="d">قائمة الموبايل وظل الترويسة</span></div>
+  <div class="row sub"><span class="f">screenshot.png</span><span class="d">صورة القالب في لوحة التحكم (1200×900)</span></div>
+  <div class="row sub"><span class="f">readme.txt</span><span class="d">وصف مختصر وطريقة التثبيت</span></div>
+</div>
+
+<h2>جدول الملفات: بيعمل إيه وامتى بيتنفذ</h2>
+<table>
+  <tr><th>الملف</th><th>وظيفته</th><th>امتى بيتنفذ</th></tr>
+  <tr><td><code>functions.php</code></td><td>بيحمّل باقي الملفات وبيعرف الثوابت</td><td>مع كل طلب، قبل أي حاجة</td></tr>
+  <tr><td><code>inc/setup.php</code></td><td>تفعيل خصائص القالب (صور، لوجو، قوائم، ترجمة)</td><td>هوك <code>after_setup_theme</code></td></tr>
+  <tr><td><code>inc/enqueue.php</code></td><td>تسجيل ملفات CSS و JS</td><td>هوك <code>wp_enqueue_scripts</code></td></tr>
+  <tr><td><code>inc/post-types.php</code></td><td>تسجيل نوع «الخدمات» + إضافة 6 خدمات عند التفعيل</td><td><code>init</code> و <code>after_switch_theme</code></td></tr>
+  <tr><td><code>inc/meta-boxes.php</code></td><td>صندوق الحقول في شاشة تعديل الخدمة + حفظها</td><td><code>add_meta_boxes</code> و <code>save_post_service</code></td></tr>
+  <tr><td><code>inc/customizer.php</code></td><td>الألوان والبيانات والواجهة + طباعة الألوان في الرأس</td><td><code>customize_register</code> و <code>wp_head</code></td></tr>
+  <tr><td><code>inc/template-tags.php</code></td><td>دوال مساعدة: الأيقونات، رقم الواتساب، السعر، اللوجو</td><td>مع كل عرض</td></tr>
+  <tr><td><code>inc/booking-form.php</code></td><td>رسم الفورم واستقبال الطلب وإرسال الإيميل</td><td>عند إرسال الفورم</td></tr>
+  <tr><td><code>inc/widgets.php</code></td><td>تسجيل مناطق الودجات</td><td>هوك <code>widgets_init</code></td></tr>
+  <tr><td><code>header.php</code></td><td>وسم <code>&lt;head&gt;</code> والترويسة والقائمة</td><td>أول كل صفحة</td></tr>
+  <tr><td><code>footer.php</code></td><td>الفوتر وزر الواتساب و <code>wp_footer()</code></td><td>آخر كل صفحة</td></tr>
+</table>
+
+<div class="note">
+  <strong>ليه مجلد inc؟</strong> عشان <code>functions.php</code> يفضل ملف صغير سهل القراءة. لو حطيت كل الكود فيه هيبقى 1000 سطر ومش هتعرف تفتحه. القاعدة: كل ملف = مسؤولية واحدة.
+</div>
+
+<!-- ============ 4 ============ -->
+<h1>4. هرمية القوالب: ووردبريس بيختار الملف إزاي</h1>
+
+<p>لما حد يفتح رابط على موقعك، ووردبريس بيسأل نفسه سؤال واحد: <b>«إيه نوع الصفحة دي؟»</b> وبعدين يدور على ملف PHP مناسب بالترتيب. أول ملف يلاقيه، بيستخدمه وبيوقف البحث.</p>
+
+<h2>مثال حقيقي: /services/</h2>
+<pre>الزائر فتح /services/
+        │
+        ▼
+ووردبريس: ده أرشيف لنوع محتوى اسمه service
+        │
+        ├─ archive-service.php ?   ← مش موجود في القالب
+        ├─ archive.php ?           ← موجود ✓ استخدمه
+        ▼
+archive.php بيحمّل header.php → بيلف على اللوب → بيحمّل footer.php</pre>
+
+<p>لو أضفت ملف <code>archive-service.php</code> في مجلد القالب، هيبقى هو الأول في الترتيب وهيتستخدم بدل <code>archive.php</code>. ده معناه إنك تقدر تخصص أي صفحة من غير ما تلمس الباقي.</p>
+
+<h2>الترتيب المختصر لأهم الحالات</h2>
+<table>
+  <tr><th>نوع الصفحة</th><th>الترتيب (من الأول للآخر)</th></tr>
+  <tr><td>الصفحة الرئيسية</td><td><code>front-page.php</code> ← <code>page.php</code> ← <code>index.php</code></td></tr>
+  <tr><td>مقال واحد</td><td><code>single-post.php</code> ← <code>single.php</code> ← <code>index.php</code></td></tr>
+  <tr><td>خدمة واحدة</td><td><code>single-service.php</code> ← <code>single.php</code> ← <code>index.php</code></td></tr>
+  <tr><td>صفحة ثابتة</td><td><code>page-{slug}.php</code> ← <code>page-{id}.php</code> ← <code>page.php</code></td></tr>
+  <tr><td>أرشيف خدمة</td><td><code>archive-service.php</code> ← <code>archive.php</code> ← <code>index.php</code></td></tr>
+  <tr><td>نتايج بحث</td><td><code>search.php</code> ← <code>index.php</code></td></tr>
+  <tr><td>مش موجودة</td><td><code>404.php</code></td></tr>
+</table>
+
+<div class="note ok">
+  <strong>قاعدة تحفظها:</strong> اسم الملف هو العنوان. <code>single-service.php</code> = صفحة <b>خدمة واحدة</b>. <code>archive-service.php</code> = <b>قائمة</b> الخدمات.
+</div>
+
+<h2>إزاي بتعرف إن القالب اختار الملف الصح؟</h2>
+<p>ووردبريس بيحط كلاسات على وسم <code>&lt;body&gt;</code> بتقولك نوع الصفحة. افتح أي صفحة و«عرض المصدر» وابحث عن <code>&lt;body</code>. لو لقيت <code>single single-service</code> يبقى الملف المستخدم <code>single.php</code>. ولو لقيت <code>post-type-archive post-type-archive-service</code> يبقى <code>archive.php</code>.</p>
+
+<!-- ============ 5 ============ -->
+<h1>5. التثبيت خطوة بخطوة</h1>
+
+<h3>اللي هتحتاجه</h3>
+<ul>
+  <li>ووردبريس مثبت على استضافة (أو على جهازك بـ LocalWP أو XAMPP).</li>
+  <li>ملف <code>bunyan-clinic.zip</code> (متضغط من غير ما تفك ضغطه).</li>
+  <li>صلاحية «مدير» في لوحة التحكم.</li>
+</ul>
+
+<div class="step"><b>1) ارفع القالب:</b> من لوحة التحكم اختار <b>المظهر ← القوالب ← أضف جديد ← رفع قالب</b>، واختار ملف الـ zip، وبعدين <b>تثبيت الآن</b>.</div>
+<div class="step"><b>2) فعّل القالب:</b> اضغط <b>تفعيل</b>. لحظة التفعيل القالب بيضيف 6 خدمات افتراضية تلقائيًا، عشان تفتح الرئيسية وتلاقيها مليانة.</div>
+<div class="step"><b>3) اعمل قائمة:</b> من <b>المظهر ← القوائم</b>، اعمل قائمة اسمها «الرئيسية»، وضيف فيها روابط (الخدمات، عن العيادة، حجز موعد، المدونة)، وبعدين من تحت اختار مكان العرض: <b>القائمة الرئيسية</b> ← حفظ.</div>
+<div class="step"><b>4) ظبط البيانات:</b> من <b>المظهر ← تخصيص ← بيانات العيادة</b>: اكتب التليفون، رقم الواتساب (بكود الدولة وبدون + أو مسافات، مثال 201000000000)، العنوان، ومواعيد العمل.</div>
+<div class="step"><b>5) غيّر الألوان:</b> نفس الشاشة ← <b>ألوان العيادة</b>. اللون الأساسي بيغيّر الأزرار والأيقونات والأرقام كلها مرة واحدة.</div>
+<div class="step"><b>6) صورة الواجهة:</b> <b>المظهر ← تخصيص ← الواجهة الرئيسية</b> ← ارفع صورة للعيادة. والعنوان والنص بيتغيروا من نفس المكان.</div>
+<div class="step"><b>7) الروابط الدائمة:</b> من <b>الإعدادات ← الروابط الدائمة</b> اختار «اسم المقالة». من غير الخطوة دي صفحات الخدمات هتطلع 404.</div>
+<div class="step"><b>8) الإيميل:</b> جرّب الفورم مرة واحدة. لو الإيميل مجاش، ركّب إضافة SMTP (زي WP Mail SMTP) — شرحها في القسم 8.</div>
+
+<div class="note warn">
+  <strong>لو القالب مش بيظهر في «أضف جديد»:</strong> تأكد إنك رفعت ملف zip نفسه، مش مجلد مضغوط جواه مجلد تاني. الملف الصح جواه <code>style.css</code> في أول مستوى.
+</div>
+
+<!-- ============ 6 ============ -->
+<h1>6. التعديل من غير كود</h1>
+
+<h2>6.1 تغيير النصوص والأرقام</h2>
+<p>أغلب النصوص بتتغير من مكانين:</p>
+<ul>
+  <li><b>المخصص</b> (المظهر ← تخصيص): عنوان الواجهة، نصها، صورة، التليفون، الواتساب، العنوان، المواعيد، الألوان.</li>
+  <li><b>الخدمات</b> (لوحة التحكم ← الخدمات): اسم الخدمة، وصفها، السعر، الأيقونة، المدة.</li>
+</ul>
+<p>أما النصوص الثابتة زي «بنشرح قبل ما نعالج» و«تلات خطوات وتبقى محجوز» فهي في <code>front-page.php</code> — هتعدلها من الكود في القسم اللي جاي.</p>
+
+<h2>6.2 إضافة خدمة جديدة</h2>
+<ol>
+  <li>من لوحة التحكم اختار <b>الخدمات ← أضف خدمة</b>.</li>
+  <li>اكتب العنوان في خانة الاسم، والوصف في المحرر، وملخص قصير في خانة «الملخص» (ده اللي بيظهر في الكارت).</li>
+  <li>من الصندوق الجانبي <b>تفاصيل الخدمة</b>: اختار الأيقونة، واكتب السعر والمدة.</li>
+  <li>من <b>سمات الصفحة ← الترتيب</b> تحدد مكانها في الشبكة (0 يبقى الأول).</li>
+  <li>اضغط نشر. هتظهر في الرئيسية تلقائيًا في أول 6 خدمات.</li>
+</ol>
+
+<h2>6.3 إضافة صفحة</h2>
+<ol>
+  <li><b>الصفحات ← أضف جديد</b>، اكتب العنوان والمحتوى، وانشر.</li>
+  <li>عايزها في القائمة؟ ارجع لـ <b>المظهر ← القوائم</b> وضيفها.</li>
+  <li>عايز صفحة تواصل فيها فورم الحجز؟ من الصندوق الجانبي <b>قالب الصفحة</b> اختار «صفحة تواصل وحجز».</li>
+</ol>
+
+<h2>6.4 الودجات</h2>
+<p>من <b>المظهر ← الودجات</b> هتلاقي 3 مناطق: عمودين في الفوتر + شريط جانبي للمدونة. اسحب أي ودجت (روابط، تصنيفات، نص) على المنطقة اللي عايزها.</p>
+
+<h2>6.5 اللوجو</h2>
+<p>المظهر ← تخصيص ← <b>هوية الموقع</b> ← اختار صورة اللوجو. لو مرفعتش لوجو، القالب بيستخدم أيقونة الضرس مع اسم الموقع تلقائيًا.</p>
+
+<!-- ============ 7 ============ -->
+<h1>7. التعديل بالكود</h1>
+
+<h2>7.1 تغيير نص ثابت في الرئيسية</h2>
+<p>افتح <code>front-page.php</code> وابحث عن النص. مثال:</p>
+<pre>&lt;h2&gt;&lt;?php esc_html_e( 'علاج أسنانك كله في مكان واحد', 'bunyan-clinic' ); ?&gt;&lt;/h2&gt;</pre>
+<p>غيّر النص اللي بين علامتين التنصيص، خلاص. <code>esc_html_e</code> معناها: اطبع النص بأمان. لو غيّرت النص العربي متسيبش علامات التنصيص فاضية.</p>
+
+<h2>7.2 تغيير الألوان بشكل دائم (الافتراضي)</h2>
+<p>الألوان الافتراضية في 3 أماكن، وكلها لازم تتغير مع بعض:</p>
+<ol>
+  <li><code>inc/customizer.php</code> — قيم <code>'default' =&gt; '#0d6e69'</code>.</li>
+  <li><code>assets/css/main.css</code> — استبدل <code>#0d6e69</code> باللون الجديد في كل الملف (Find &amp; Replace).</li>
+  <li><code>inc/customizer.php</code> في دالة <code>bunyan_clinic_custom_colors()</code> — نفس اللون في شرط المقارنة.</li>
+</ol>
+<div class="note">
+  <strong>ليه الألوان مش متغيرات CSS؟</strong> عشان المستخدم يقدر يغيرها من المخصص من غير ما يفتح الكود، وبنطبعها في <code>&lt;head&gt;</code>. لو حابب، تقدر تحولها لمتغيرات <code>:root</code> وتشيل الطباعة الديناميكية — لكن ساعتها اللون مش هيتغير من المخصص.
+</div>
+
+<h2>7.3 إضافة قسم جديد للرئيسية</h2>
+<ol>
+  <li>افتح <code>front-page.php</code>.</li>
+  <li>انسخ أي قسم موجود (مثلًا قسم «خطوات الحجز») والصقه في المكان اللي تحبه.</li>
+  <li>غيّر الـ <code>id</code> بتاعه عشان ميتعارضش، وغيّر النصوص.</li>
+  <li>لو محتاج تنسيق جديد، ضيف كلاسات في آخر <code>assets/css/main.css</code> تحت القسم 17.</li>
+</ol>
+
+<h2>7.4 إضافة أيقونة جديدة</h2>
+<p>افتح <code>inc/template-tags.php</code> وهتلاقي مصفوفة <code>$icons</code>. ضيف عنصر جديد:</p>
+<pre>'star' =&gt; '&lt;path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.9 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/&gt;',</pre>
+<p>وبعدين استخدمها في أي مكان: <code>bunyan_clinic_icon( 'star', 24 );</code>. ولو عايزها تظهر في اختيارات الخدمة، ضيفها كمان في <code>bunyan_clinic_icon_choices()</code> في <code>inc/meta-boxes.php</code>.</p>
+
+<h2>7.5 نصوص إنجليزية أو لغة تانية</h2>
+<p>كل النصوص ملفوفة بـ <code>__( '...', 'bunyan-clinic' )</code>. ده معناه إنها جاهزة للترجمة. حط ملف <code>.po</code> في مجلد <code>languages</code> وسمّيه <code>ar_EN.mo</code> — أو استخدم إضافة Loco Translate اللي بتعمل ده من لوحة التحكم.</p>
+
+<!-- ============ 8 ============ -->
+<h1>8. فورم الحجز بيشتغل إزاي</h1>
+
+<p>ده أهم جزء أمني في القالب، وبيتلخص في 5 خطوات:</p>
+
+<pre>1. الزائر بيملا الفورم ويضغط "أرسل"
+        │  (الفورم بيتبعت لـ admin-post.php ومعاه action=bunyan_booking)
+        ▼
+2. ووردبريس بينادي bunyan_clinic_handle_booking()
+        │
+        ▼
+3. التحقق من الـ nonce  ← لو غلط، رجوع برسالة خطأ
+        │
+        ▼
+4. تنضيف كل حقل: sanitize_text_field / sanitize_textarea_field
+        │
+        ▼
+5. wp_mail() للإيميل بتاع المدير + رجوع للصفحة برسالة نجاح</pre>
+
+<h2>ليه مش بنبعت الإيميل من الجافاسكريبت مباشرة؟</h2>
+<p>لأن أي حد يقدر يعدل الجافاسكريبت من المتصفح ويبعت أي حاجة. أي قيمة جاية من المستخدم لازم تتفحص على السيرفر. القالب بيعمل ده كله في دالة واحدة.</p>
+
+<h2>الـ nonce إيه؟</h2>
+<p>رقم سري مؤقت بيحطه ووردبريس في الفورم، وبيتأكد منه على السيرفر. وظيفته منع الطلبات اللي جاية من مواقع تانية (CSRF). في الكود:</p>
+<pre>wp_nonce_field( 'bunyan_booking', 'bunyan_booking_nonce' );   <span class="c">// في الفورم</span>
+wp_verify_nonce( $_POST['bunyan_booking_nonce'], 'bunyan_booking' ); <span class="c">// عند الاستقبال</span></pre>
+
+<h2>الإيميل مجاش؟ ركّب SMTP</h2>
+<p>دالة <code>wp_mail()</code> بتستخدم إيميل السيرفر، والاستضافات المشتركة بتمنعه غالبًا أو بيقع في السبام. الحل:</p>
+<ol>
+  <li>نزّل إضافة <b>WP Mail SMTP</b> من الإضافات.</li>
+  <li>اختار مزود (Gmail أو Brevo أو غيرهم) واملأ بياناته.</li>
+  <li>ابعت إيميل تجريبي من إعدادات الإضافة.</li>
+</ol>
+<p>ملاحظة عملية: خلّي «إيميل المدير» في <b>الإعدادات ← عام</b> هو الإيميل اللي عايز الحجوزات توصله.</p>
+
+<div class="note ok">
+  <strong>عايز الحجز يوصل واتساب كمان؟</strong> أسهل طريقة: في <code>inc/booking-form.php</code> بعد <code>wp_mail</code>، اعمل <code>wp_remote_get()</code> على WhatsApp Cloud API برسالة فيها البيانات. محتاج حساب WhatsApp Business و token.
+</div>
+
+<!-- ============ 9 ============ -->
+<h1>9. ابنِه بنفسك في 10 خطوات</h1>
+
+<p>لو عايز تعيد بناء القالب من الصفر بيدك (وده أفضل تمرين)، امشي بالترتيب ده بالظبط. كل خطوة بتنتج حاجة تشوفها بعينك.</p>
+
+<div class="step"><b>الخطوة 1 — اعمل المجلد والبطاقة:</b> في <code>wp-content/themes/</code> اعمل مجلد <code>my-clinic</code>، وجواه ملف <code>style.css</code> فيه تعليق أعلى الملف فيه <code>Theme Name</code> و <code>Version</code>. من غير التعليق ده القالب مش هيظهر في لوحة التحكم أصلًا.</div>
+
+<div class="step"><b>الخطوة 2 — أول ملف PHP:</b> اعمل <code>index.php</code> فيه <code>&lt;?php get_header(); ?&gt;</code> ومحتوى بسيط و<code>&lt;?php get_footer(); ?&gt;</code>، وملفات <code>header.php</code> فيها <code>wp_head()</code> و<code>footer.php</code> فيها <code>wp_footer()</code>. فعّل القالب وشوف الصفحة.</div>
+
+<div class="step"><b>الخطوة 3 — اللوب:</b> في <code>index.php</code> اكتب <code>while ( have_posts() ) : the_post(); the_title(); the_excerpt(); endwhile;</code>. لو ظهرت المقالات، يبقى فهمت أهم فكرة في ووردبريس.</div>
+
+<div class="step"><b>الخطوة 4 — التنسيق:</b> اعمل <code>assets/css/main.css</code>، وسجّله في <code>functions.php</code> بـ <code>wp_enqueue_style</code>. لو لسه بتستخدم <code>&lt;link&gt;</code> في الهيدر، غيّره — دي طريقة قديمة وبتعمل مشاكل مع الإضافات.</div>
+
+<div class="step"><b>الخطوة 5 — الإعدادات:</b> اعمل <code>inc/setup.php</code> فيه <code>after_setup_theme</code> بيسجل <code>title-tag</code> و<code>post-thumbnails</code> و<code>register_nav_menus</code>. ضيف <code>wp_nav_menu()</code> في الهيدر.</div>
+
+<div class="step"><b>الخطوة 6 — نوع المحتوى:</b> اعمل <code>inc/post-types.php</code> فيه <code>register_post_type( 'service', ... )</code>. بعد الحفظ، ادخل <b>الإعدادات ← الروابط الدائمة</b> واضغط حفظ عشان الروابط تتحدث.</div>
+
+<div class="step"><b>الخطوة 7 — الحقول المخصصة:</b> اعمل <code>inc/meta-boxes.php</code>: <code>add_meta_box</code> للعرض، و<code>save_post_service</code> للحفظ مع <code>wp_nonce_field</code> و<code>current_user_can</code>.</div>
+
+<div class="step"><b>الخطوة 8 — الصفحة الرئيسية:</b> اعمل <code>front-page.php</code> فيه الواجهة وشبكة الخدمات بـ <code>new WP_Query( array( 'post_type' =&gt; 'service' ) )</code>. ده اللي بيخليك تتحكم في ترتيب الأقسام.</div>
+
+<div class="step"><b>الخطوة 9 — المخصص:</b> اعمل <code>inc/customizer.php</code> فيه <code>add_section</code> و<code>add_setting</code> و<code>add_control</code> للتليفون واللون الأساسي، واطبع اللون في <code>wp_head</code>.</div>
+
+<div class="step"><b>الخطوة 10 — الفورم:</b> اعمل <code>inc/booking-form.php</code>: فورم بيبعت لـ <code>admin-post.php</code> + <code>add_action( 'admin_post_nopriv_...' )</code> + تحقق nonce + <code>wp_mail</code>. اختبره بإيميل حقيقي.</div>
+
+<div class="note">
+  <strong>نصيحة ترتيب:</strong> بعد كل خطوة اعمل Refresh وشوف النتيجة. لو كمّلت 5 خطوات ورا بعض من غير ما تشوف حاجة، هتضيع وقتك في تصحيح أخطاء متراكمة.
+</div>
+
+<!-- ============ 10 ============ -->
+<h1>10. أخطاء شائعة وحلولها</h1>
+
+<table>
+  <tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr>
+  <tr>
+    <td>شاشة بيضاء بعد تفعيل القالب</td>
+    <td>خطأ PHP في ملف — غالبًا فاصلة منقوطة ناقصة أو قوس مش مقفول</td>
+    <td>فعّل <code>WP_DEBUG</code> في <code>wp-config.php</code> واقرأ الرسالة في <code>wp-content/debug.log</code></td>
+  </tr>
+  <tr>
+    <td>صفحات الخدمات بترجع 404</td>
+    <td>الروابط الدائمة لسه على الوضع الافتراضي</td>
+    <td>الإعدادات ← الروابط الدائمة ← «اسم المقالة» ← حفظ</td>
+  </tr>
+  <tr>
+    <td>الخدمات مش ظاهرة في الرئيسية</td>
+    <td>مفيش خدمات منشورة، أو القسم بياخد 6 بس</td>
+    <td>الخدمات ← تأكد إنها «منشورة»، وعدّل <code>posts_per_page</code> في <code>front-page.php</code></td>
+  </tr>
+  <tr>
+    <td>القائمة مش ظاهرة</td>
+    <td>مفيش قائمة متسجلة على «القائمة الرئيسية»</td>
+    <td>المظهر ← القوائم ← اختار مكان العرض. لو مش عملت حاجة، القالب بيعرض قائمة افتراضية</td>
+  </tr>
+  <tr>
+    <td>تغيير اللون من المخصص مش شغال</td>
+    <td>اللون متكرر في مكانين وواحد منهم بيغلب</td>
+    <td>افتح <code>inc/customizer.php</code> وتأكد إن دالة الألوان متصلة بـ <code>wp_head</code></td>
+  </tr>
+  <tr>
+    <td>إيميل الحجز مش بيوصل</td>
+    <td>السيرفر مش بيبعت بريد، أو الرسالة في السبام</td>
+    <td>ركّب WP Mail SMTP واختبر. وشوف مجلد السبام</td>
+  </tr>
+  <tr>
+    <td>الخط العربي طالع غريب أو مش بيتحمل</td>
+    <td>خط جوجل محتاج إنترنت، أو فيه تعارض مع خط الإضافة</td>
+    <td>نزّل ملف الخط على السيرفر وسجّله بـ <code>@font-face</code> بدل رابط جوجل</td>
+  </tr>
+  <tr>
+    <td>صور الخدمات بتبان مقطوعة</td>
+    <td>حجم الصورة مش مناسب لكارت الشبكة</td>
+    <td>ارفع الصورة بمقاس 720×480 على الأقل — القالب بيقصها تلقائيًا على <code>bunyan-card</code></td>
+  </tr>
+  <tr>
+    <td>«أضف قالب» بيرفض ملف الـ zip</td>
+    <td>الملف جواه مجلد زيادة، أو فيه ملفات نظام مخفية</td>
+    <td>اتأكد إن <code>style.css</code> في أول مستوى جوه الـ zip، وامسح <code>__MACOSX</code> لو موجود</td>
+  </tr>
+</table>
+
+<h2>إزاي تقرأ خطأ PHP؟</h2>
+<p>مثال رسالة حقيقية:</p>
+<pre>PHP Fatal error: Uncaught Error: Call to undefined function bunyan_clinic_phone()
+in /wp-content/themes/bunyan-clinic/front-page.php on line 42</pre>
+<p>اقرأها من الآخر للأول: <b>الملف</b> والسطر، وبعدين <b>نوع الخطأ</b> (دالة مش موجودة)، وبعدين <b>اسم الدالة</b>. غالبًا السبب إنك نسيت <code>require_once</code> للملف اللي فيه الدالة، أو الاسم مكتوب غلط.</p>
+
+<!-- ============ 11 ============ -->
+<h1>11. تمارين تطبيقية</h1>
+
+<p>التمارين دي مرتبة من الأسهل للأصعب. كل واحد بيبني على اللي قبله.</p>
+
+<h2>تمرين 1: غيّر الهوية (10 دقايق)</h2>
+<p>غيّر اسم العيادة، اللوجو، والألوان لدرجات مختلفة (مثلًا أزرق داكن وأخضر). شوف كل الأماكن اللي اللون ظهر فيها — لو نسيت مكان، يبقى لسه محتاج يتظبط.</p>
+
+<h2>تمرين 2: خدمة جديدة بحقل جديد (20 دقيقة)</h2>
+<p>ضيف خدمة سابعة، وبعدين ضيف حقل جديد اسمه «مدة الجلسة» في <code>inc/meta-boxes.php</code> واعرضه في الكارت. ده هيعلمك دورة حياة الحقل: تسجيل ← عرض ← حفظ ← قراءة.</p>
+
+<h2>تمرين 3: قسم «فريق الأطباء» (45 دقيقة)</h2>
+<p>اعمل نوع محتوى جديد اسمه <code>doctor</code> بحقول: التخصص، سنوات الخبرة، والصورة البارزة. واعرض 4 أطباء في الرئيسية في شبكة. هتستخدم نفس اللي اتعلمته في الخدمات — وده هو الهدف: تعرف تعمم.</p>
+
+<h2>تمرين 4: صفحة خدمة مخصصة (30 دقيقة)</h2>
+<p>اعمل ملف <code>single-service.php</code> فيه: عنوان الخدمة، السعر، الوصف، فورم حجز أسفل الصفحة، وخدمات أخرى مقترحة. ده أول مرة تكتب قالب لصفحة واحدة بنفسك.</p>
+
+<h2>تمرين 5: تحسين الفورم (60 دقيقة)</h2>
+<p>خزّن كل طلب حجز في قاعدة البيانات كنوع محتوى اسمه <code>booking</code> بحالة «جديد»، واعرضهم في لوحة التحكم، وخلي المدير يغيّر الحالة لـ«تم التأكيد». ده بيديك نظام حجز كامل من غير أي إضافة مدفوعة.</p>
+
+<!-- ============ 12 ============ -->
+<h1>12. مصادر للتعلم</h1>
+
+<table>
+  <tr><th>المصدر</th><th>ليه تفتحه</th></tr>
+  <tr><td>developer.wordpress.org/themes</td><td>مرجع القوالب الرسمي: كل دالة وكل هوك بشرح</td></tr>
+  <tr><td>developer.wordpress.org/themes/basics/template-hierarchy</td><td>الهرمية كاملة برسمة واحدة</td></tr>
+  <tr><td>developer.wordpress.org/coding-standards</td><td>معايير الكود — عشان كودك يبقى مقروء لأي حد</td></tr>
+  <tr><td>make.wordpress.org/themes</td><td>مراجعة القوالب: إيه اللي بيتقبل وإيه اللي بيترفض</td></tr>
+  <tr><td>learn.wordpress.org</td><td>دروس مجانية من فريق ووردبريس</td></tr>
+</table>
+
+<h2>قبل ما تسلم أي قالب لعميل</h2>
+<ul>
+  <li>جرّب على ووردبريس نظيف (من غير إضافات) — لو ظهر خطأ، هو من قالبك.</li>
+  <li>اختبر على موبايل حقيقي، مش بس تصغير المتصفح.</li>
+  <li>شغّل فورم الحجز بإيميل حقيقي وشوف الرسالة وصلت.</li>
+  <li>اتأكد إن الروابط الدائمة شغالة وإن صفحات الخدمات بتفتح.</li>
+  <li>اعمل نسخة احتياطية قبل أي تحديث.</li>
+</ul>
+
+<hr>
+<p style="text-align:center; color:#5d7a78; font-size:11pt;">
+قالب Bunyan Clinic — إصدار 1.0.0<br>
+بُني بواسطة بنيان | Bunyan — bunyandigital.github.io
+</p>
+
+</body>
+</html>
