@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Request Demo | Bunyan</title>
+<meta name="description" content="Bunyan quote request form demo, with sample validation and submission states.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+    <p class="demo-bar">Demo build by Bunyan · Static preview of the form, validation errors, and successful submission.</p>
+    <header class="hero">
+        <p class="brand">Bunyan</p>
+        <p class="kicker">QUOTE REQUEST</p>
+        <h1>Tell us about your project</h1>
+        <p class="lead">Share a few details and we’ll get back to you with a clear quote. All fields are required.</p>
+    </header>
+    <main class="card">
+        <input class="tab-in" type="radio" name="view" id="v1" checked>
+        <input class="tab-in" type="radio" name="view" id="v2">
+        <input class="tab-in" type="radio" name="view" id="v3">
+        <div class="tabs" aria-label="Preview states">
+            <label for="v1">Form</label>
+            <label for="v2">Validation errors</label>
+            <label for="v3">Submitted</label>
+        </div>
+        <div class="panels">
+            <div class="panel p1">
+                <form action="#" method="post">
+                    <div class="grid grid-2">
+                        <div class="field">
+                            <label for="name">Full name</label>
+                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="Alex Morgan">
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="+1 555 123 4567">
+                            <p class="hint">Include your country code.</p>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com">
+                        </div>
+                        <div class="field">
+                            <label for="project_type">Project type</label>
+                            <select id="project_type" name="project_type">
+                                <option value="">Choose an option</option>
+                                <option value="info">Business website</option>
+                                <option value="store">Online store</option>
+                                <option value="booking">Appointment booking website</option>
+                                <option value="landing">Landing page</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="budget">Budget range</label>
+                            <select id="budget" name="budget">
+                                <option value="">Choose an option</option>
+                                <option value="low">Small</option>
+                                <option value="mid">Medium</option>
+                                <option value="flex">Flexible</option>
+                                <option value="unsure">Not sure yet</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="duration">Timeline</label>
+                            <select id="duration" name="duration">
+                                <option value="">Choose an option</option>
+                                <option value="week">Within a week</option>
+                                <option value="two_weeks">One to two weeks</option>
+                                <option value="month">Within a month</option>
+                                <option value="open">No rush</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label for="message">Project details</label>
+                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="Briefly describe what the project should do, who it is for, and anything else you need."></textarea>
+                            <p class="hint">Tell us what the project should do, who it is for, and anything else you need.</p>
+                        </div>
+                        <div class="field full">
+                            <button class="btn" type="button">Send request</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="panel p2">
+                <form action="#" method="post">
+                    <div class="grid grid-2">
+                        <div class="field bad">
+                            <label for="name2">Full name</label>
+                            <input type="text" id="name2" name="name" value="A" maxlength="60" aria-describedby="name-error">
+                            <p class="err" id="name-error">Enter your name using 2 to 60 characters.</p>
+                        </div>
+                        <div class="field bad">
+                            <label for="phone2">Phone</label>
+                            <input type="tel" id="phone2" name="phone" dir="ltr" value="123" maxlength="20" aria-describedby="phone-error">
+                            <p class="err" id="phone-error">Enter a valid phone number, for example +1 555 123 4567.</p>
+                        </div>
+                        <div class="field bad">
+                            <label for="email2">Email</label>
+                            <input type="email" id="email2" name="email" dir="ltr" value="alex@" maxlength="120" aria-describedby="email-error">
+                            <p class="err" id="email-error">Enter a valid email address.</p>
+                        </div>
+                        <div class="field bad">
+                            <label for="project_type2">Project type</label>
+                            <select id="project_type2" name="project_type" aria-describedby="project-type-error">
+                                <option value="">Choose an option</option>
+                                <option value="info">Business website</option>
+                                <option value="store">Online store</option>
+                                <option value="booking">Appointment booking website</option>
+                                <option value="landing">Landing page</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <p class="err" id="project-type-error">Choose a project type.</p>
+                        </div>
+                        <div class="field">
+                            <label for="budget2">Budget range</label>
+                            <select id="budget2" name="budget">
+                                <option value="">Choose an option</option>
+                                <option value="low">Small</option>
+                                <option value="mid" selected>Medium</option>
+                                <option value="flex">Flexible</option>
+                                <option value="unsure">Not sure yet</option>
+                            </select>
+                        </div>
+                        <div class="field bad">
+                            <label for="duration2">Timeline</label>
+                            <select id="duration2" name="duration" aria-describedby="timeline-error">
+                                <option value="">Choose an option</option>
+                                <option value="week">Within a week</option>
+                                <option value="two_weeks">One to two weeks</option>
+                                <option value="month">Within a month</option>
+                                <option value="open">No rush</option>
+                            </select>
+                            <p class="err" id="timeline-error">Choose a timeline.</p>
+                        </div>
+                        <div class="field full bad">
+                            <label for="message2">Project details</label>
+                            <textarea id="message2" name="message" maxlength="1500" rows="5" aria-describedby="details-error">Need</textarea>
+                            <p class="err" id="details-error">Enter project details using 10 to 1,500 characters.</p>
+                        </div>
+                        <div class="field full">
+                            <button class="btn" type="button">Send request</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="panel p3">
+                <div class="done" role="status" aria-live="polite">
+                    <h2>Your request has been sent</h2>
+                    <p>We’ve received your request and will get back to you soon by email or phone.</p>
+                    <a class="btn" href="#v1">Send another request</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="foot">
+        <strong>Bunyan</strong> · Websites for shops, clinics, and brands
+    </footer>
+</div>
+</body>
+</html>
