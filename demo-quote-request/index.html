@@ -62,6 +62,7 @@
     display: block;
 }
 </style>
+<link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
 <div class="wrap">
@@ -83,24 +84,24 @@
         </div>
         <div class="panels">
             <div class="panel p1">
-                <form action="#" method="post">
+                <form action="#" method="post" autocomplete="off">
                     <div class="grid grid-2">
                         <div class="field">
                             <label for="name">الاسم <span>Full name</span></label>
-                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="محمد سعيد">
+                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="محمد سعيد" autocomplete="off">
                         </div>
                         <div class="field">
                             <label for="phone">الموبايل <span>Phone</span></label>
-                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="01012345678">
+                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="01012345678" autocomplete="off">
                             <p class="hint">مثال: 01012345678</p>
                         </div>
                         <div class="field">
                             <label for="email">الإيميل <span>Email</span></label>
-                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com">
+                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com" autocomplete="off">
                         </div>
                         <div class="field">
                             <label for="project_type">نوع المشروع <span>Project type</span></label>
-                            <select id="project_type" name="project_type">
+                            <select id="project_type" name="project_type" autocomplete="off">
                                 <option value="">اختار من القايمة</option>
                                 <option value="info">موقع تعريفي</option>
                                 <option value="store">متجر إلكتروني</option>
@@ -111,7 +112,7 @@
                         </div>
                         <div class="field">
                             <label for="budget">نطاق الميزانية <span>Budget range</span></label>
-                            <select id="budget" name="budget">
+                            <select id="budget" name="budget" autocomplete="off">
                                 <option value="">اختار من القايمة</option>
                                 <option value="low">ميزانية محدودة</option>
                                 <option value="mid">ميزانية متوسطة</option>
@@ -121,7 +122,7 @@
                         </div>
                         <div class="field">
                             <label for="duration">المدة <span>Timeline</span></label>
-                            <select id="duration" name="duration">
+                            <select id="duration" name="duration" autocomplete="off">
                                 <option value="">اختار من القايمة</option>
                                 <option value="week">خلال أسبوع</option>
                                 <option value="two_weeks">من أسبوع لأسبوعين</option>
@@ -131,7 +132,7 @@
                         </div>
                         <div class="field full">
                             <label for="message">رسالتك <span>Message</span></label>
-                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها."></textarea>
+                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها." autocomplete="off"></textarea>
                             <p class="hint">اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها.</p>
                         </div>
                         <div class="field full">
@@ -141,26 +142,26 @@
                 </form>
             </div>
             <div class="panel p2">
-                <form action="#" method="post">
+                <form action="#" method="post" autocomplete="off">
                     <div class="grid grid-2">
                         <div class="field bad">
                             <label for="name2">الاسم <span>Full name</span></label>
-                            <input type="text" id="name2" name="name" value="م" maxlength="60">
+                            <input type="text" id="name2" name="name" value="م" maxlength="60" autocomplete="off">
                             <p class="err">اكتب اسمك، من حرفين لـ 60 حرف.</p>
                         </div>
                         <div class="field bad">
                             <label for="phone2">الموبايل <span>Phone</span></label>
-                            <input type="tel" id="phone2" name="phone" dir="ltr" value="0123" maxlength="20">
+                            <input type="tel" id="phone2" name="phone" dir="ltr" value="0123" maxlength="20" autocomplete="off">
                             <p class="err">اكتب رقم موبايل صحيح، مثال: 01012345678.</p>
                         </div>
                         <div class="field bad">
                             <label for="email2">الإيميل <span>Email</span></label>
-                            <input type="email" id="email2" name="email" dir="ltr" value="mohamed@" maxlength="120">
+                            <input type="email" id="email2" name="email" dir="ltr" value="mohamed@" maxlength="120" autocomplete="off">
                             <p class="err">اكتب إيميل صحيح.</p>
                         </div>
                         <div class="field bad">
                             <label for="project_type2">نوع المشروع <span>Project type</span></label>
-                            <select id="project_type2" name="project_type">
+                            <select id="project_type2" name="project_type" autocomplete="off">
                                 <option value="">اختار من القايمة</option>
                                 <option value="info">موقع تعريفي</option>
                                 <option value="store">متجر إلكتروني</option>
@@ -172,7 +173,7 @@
                         </div>
                         <div class="field">
                             <label for="budget2">نطاق الميزانية <span>Budget range</span></label>
-                            <select id="budget2" name="budget">
+                            <select id="budget2" name="budget" autocomplete="off">
                                 <option value="">اختار من القايمة</option>
                                 <option value="low">ميزانية محدودة</option>
                                 <option value="mid" selected>ميزانية متوسطة</option>
@@ -182,7 +183,7 @@
                         </div>
                         <div class="field bad">
                             <label for="duration2">المدة <span>Timeline</span></label>
-                            <select id="duration2" name="duration">
+                            <select id="duration2" name="duration" autocomplete="off">
                                 <option value="">اختار من القايمة</option>
                                 <option value="week">خلال أسبوع</option>
                                 <option value="two_weeks">من أسبوع لأسبوعين</option>
@@ -193,7 +194,7 @@
                         </div>
                         <div class="field full bad">
                             <label for="message2">رسالتك <span>Message</span></label>
-                            <textarea id="message2" name="message" maxlength="1500" rows="5">عايز</textarea>
+                            <textarea id="message2" name="message" maxlength="1500" rows="5" autocomplete="off">عايز</textarea>
                             <p class="err">اكتب تفاصيل المشروع، من 10 لـ 1500 حرف.</p>
                         </div>
                         <div class="field full">

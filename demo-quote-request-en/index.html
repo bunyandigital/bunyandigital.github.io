@@ -6,6 +6,7 @@
 <title>Quote Request Demo | Bunyan</title>
 <meta name="description" content="Bunyan quote request form demo, with sample validation and submission states.">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
 <div class="wrap">
@@ -27,24 +28,24 @@
         </div>
         <div class="panels">
             <div class="panel p1">
-                <form action="#" method="post">
+                <form action="#" method="post" autocomplete="off">
                     <div class="grid grid-2">
                         <div class="field">
                             <label for="name">Full name</label>
-                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="Alex Morgan">
+                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="Alex Morgan" autocomplete="off">
                         </div>
                         <div class="field">
                             <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="+1 555 123 4567">
+                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="+1 555 123 4567" autocomplete="off">
                             <p class="hint">Include your country code.</p>
                         </div>
                         <div class="field">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com">
+                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com" autocomplete="off">
                         </div>
                         <div class="field">
                             <label for="project_type">Project type</label>
-                            <select id="project_type" name="project_type">
+                            <select id="project_type" name="project_type" autocomplete="off">
                                 <option value="">Choose an option</option>
                                 <option value="info">Business website</option>
                                 <option value="store">Online store</option>
@@ -55,7 +56,7 @@
                         </div>
                         <div class="field">
                             <label for="budget">Budget range</label>
-                            <select id="budget" name="budget">
+                            <select id="budget" name="budget" autocomplete="off">
                                 <option value="">Choose an option</option>
                                 <option value="low">Small</option>
                                 <option value="mid">Medium</option>
@@ -65,7 +66,7 @@
                         </div>
                         <div class="field">
                             <label for="duration">Timeline</label>
-                            <select id="duration" name="duration">
+                            <select id="duration" name="duration" autocomplete="off">
                                 <option value="">Choose an option</option>
                                 <option value="week">Within a week</option>
                                 <option value="two_weeks">One to two weeks</option>
@@ -75,7 +76,7 @@
                         </div>
                         <div class="field full">
                             <label for="message">Project details</label>
-                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="Briefly describe what the project should do, who it is for, and anything else you need."></textarea>
+                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="Briefly describe what the project should do, who it is for, and anything else you need." autocomplete="off"></textarea>
                             <p class="hint">Tell us what the project should do, who it is for, and anything else you need.</p>
                         </div>
                         <div class="field full">
@@ -85,26 +86,26 @@
                 </form>
             </div>
             <div class="panel p2">
-                <form action="#" method="post">
+                <form action="#" method="post" autocomplete="off">
                     <div class="grid grid-2">
                         <div class="field bad">
                             <label for="name2">Full name</label>
-                            <input type="text" id="name2" name="name" value="A" maxlength="60" aria-describedby="name-error">
+                            <input type="text" id="name2" name="name" value="A" maxlength="60" aria-describedby="name-error" autocomplete="off">
                             <p class="err" id="name-error">Enter your name using 2 to 60 characters.</p>
                         </div>
                         <div class="field bad">
                             <label for="phone2">Phone</label>
-                            <input type="tel" id="phone2" name="phone" dir="ltr" value="123" maxlength="20" aria-describedby="phone-error">
+                            <input type="tel" id="phone2" name="phone" dir="ltr" value="123" maxlength="20" aria-describedby="phone-error" autocomplete="off">
                             <p class="err" id="phone-error">Enter a valid phone number, for example +1 555 123 4567.</p>
                         </div>
                         <div class="field bad">
                             <label for="email2">Email</label>
-                            <input type="email" id="email2" name="email" dir="ltr" value="alex@" maxlength="120" aria-describedby="email-error">
+                            <input type="email" id="email2" name="email" dir="ltr" value="alex@" maxlength="120" aria-describedby="email-error" autocomplete="off">
                             <p class="err" id="email-error">Enter a valid email address.</p>
                         </div>
                         <div class="field bad">
                             <label for="project_type2">Project type</label>
-                            <select id="project_type2" name="project_type" aria-describedby="project-type-error">
+                            <select id="project_type2" name="project_type" aria-describedby="project-type-error" autocomplete="off">
                                 <option value="">Choose an option</option>
                                 <option value="info">Business website</option>
                                 <option value="store">Online store</option>
@@ -116,7 +117,7 @@
                         </div>
                         <div class="field">
                             <label for="budget2">Budget range</label>
-                            <select id="budget2" name="budget">
+                            <select id="budget2" name="budget" autocomplete="off">
                                 <option value="">Choose an option</option>
                                 <option value="low">Small</option>
                                 <option value="mid" selected>Medium</option>
@@ -126,7 +127,7 @@
                         </div>
                         <div class="field bad">
                             <label for="duration2">Timeline</label>
-                            <select id="duration2" name="duration" aria-describedby="timeline-error">
+                            <select id="duration2" name="duration" aria-describedby="timeline-error" autocomplete="off">
                                 <option value="">Choose an option</option>
                                 <option value="week">Within a week</option>
                                 <option value="two_weeks">One to two weeks</option>
@@ -137,7 +138,7 @@
                         </div>
                         <div class="field full bad">
                             <label for="message2">Project details</label>
-                            <textarea id="message2" name="message" maxlength="1500" rows="5" aria-describedby="details-error">Need</textarea>
+                            <textarea id="message2" name="message" maxlength="1500" rows="5" aria-describedby="details-error" autocomplete="off">Need</textarea>
                             <p class="err" id="details-error">Enter project details using 10 to 1,500 characters.</p>
                         </div>
                         <div class="field full">

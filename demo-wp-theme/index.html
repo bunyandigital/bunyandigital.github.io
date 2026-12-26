@@ -9,8 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="clinic-theme.css">
+<link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
+<div class="demo-badge">نموذج تجريبي — <a href="https://bunyandigital.github.io/" target="_blank" rel="noopener">بنيان</a></div>
 <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 
 <header class="site-header" id="site-header">
@@ -203,18 +205,18 @@
         </dl>
       </div>
 
-      <form class="booking-form" action="#" method="post" novalidate>
+      <form class="booking-form" action="#" method="post" novalidate autocomplete="off">
         <div class="field">
           <label for="name">الاسم</label>
-          <input type="text" id="name" name="name" placeholder="اسمك الكامل" required>
+          <input type="text" id="name" name="name" placeholder="اسمك الكامل" required autocomplete="off">
         </div>
         <div class="field">
           <label for="phone">رقم الموبايل</label>
-          <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required>
+          <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required autocomplete="off">
         </div>
         <div class="field">
           <label for="service">الخدمة</label>
-          <select id="service" name="service">
+          <select id="service" name="service" autocomplete="off">
             <option>كشف واستشارة</option>
             <option>حشو وعلاج جذور</option>
             <option>تقويم أسنان</option>
@@ -226,11 +228,11 @@
         </div>
         <div class="field">
           <label for="date">اليوم المفضل</label>
-          <input type="date" id="date" name="date">
+          <input type="date" id="date" name="date" autocomplete="off">
         </div>
         <div class="field field-full">
           <label for="notes">ملاحظات (اختياري)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="مثلًا: عندي ألم في الضرس الشمال"></textarea>
+          <textarea id="notes" name="notes" rows="3" placeholder="مثلًا: عندي ألم في الضرس الشمال" autocomplete="off"></textarea>
         </div>
         <button class="btn btn-primary btn-full" type="submit">أرسل طلب الحجز</button>
         <p class="form-note">بالضغط على الزر أنت موافق إننا نتواصل معاك لتأكيد الموعد.</p>
@@ -357,7 +359,7 @@
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.6 10.8 10.8 0 0 0 4.3 3.8 5 5 0 0 0 2.3.5 2.6 2.6 0 0 0 1.7-.7 2.2 2.2 0 0 0 .4-1.3c0-.2 0-.3-.1-.4z"/></svg>
 </a>
 
-<div class="demo-badge">نموذج تجريبي — <a href="https://bunyandigital.github.io/" target="_blank" rel="noopener">بنيان</a></div>
+
 
 <script src="clinic-theme.js"></script>
 </body>

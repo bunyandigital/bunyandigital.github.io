@@ -41,6 +41,8 @@
     page-break-inside: avoid;
   }
   pre .c { color: #8fd3cc; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 12pt; }
+  .table-wrap table { margin: 0; }
   table { width: 100%; border-collapse: collapse; margin: 0 0 12pt; font-size: 11pt; page-break-inside: avoid; }
   th, td { border: 1px solid #cfe0de; padding: 6pt 8pt; text-align: start; vertical-align: top; }
   th { background: #eef5f4; font-family: "Noto Kufi Arabic", sans-serif; font-size: 10.5pt; }
@@ -84,6 +86,7 @@
   .step b { color: #0d6e69; }
   hr { border: 0; border-top: 1px solid #dbe8e6; margin: 16pt 0; }
 </style>
+<link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
 
@@ -134,7 +137,7 @@
 </ul>
 
 <h2>هتتعلم منه إيه بالظبط؟</h2>
-<table>
+<div class="table-wrap"><table>
   <tr><th>المفهوم</th><th>فين هتشوفه في القالب</th></tr>
   <tr><td>هرمية القوالب (Template Hierarchy)</td><td>ملفات <code>front-page.php</code> و <code>single.php</code> و <code>archive.php</code></td></tr>
   <tr><td>اللوب (The Loop)</td><td><code>index.php</code> و <code>front-page.php</code></td></tr>
@@ -144,7 +147,7 @@
   <tr><td>المخصص (Customizer)</td><td><code>inc/customizer.php</code></td></tr>
   <tr><td>تحميل الملفات بشكل صحيح</td><td><code>inc/enqueue.php</code></td></tr>
   <tr><td>الأمان: nonce وتنضيف المدخلات</td><td><code>inc/booking-form.php</code> و <code>inc/meta-boxes.php</code></td></tr>
-</table>
+</table></div>
 
 <div class="note">
   <strong>ملاحظة مهمة:</strong> القالب ده اتبني كنموذج تعليمي ويمكن استخدامه شغل حقيقي، لكن قبل ما تسلمه لعميل لازم تضيف: صفحة سياسة خصوصية، وإعداد SMTP عشان إيميلات الحجز توصل بثقة.
@@ -237,7 +240,7 @@ endif;</pre>
 </div>
 
 <h2>جدول الملفات: بيعمل إيه وامتى بيتنفذ</h2>
-<table>
+<div class="table-wrap"><table>
   <tr><th>الملف</th><th>وظيفته</th><th>امتى بيتنفذ</th></tr>
   <tr><td><code>functions.php</code></td><td>بيحمّل باقي الملفات وبيعرف الثوابت</td><td>مع كل طلب، قبل أي حاجة</td></tr>
   <tr><td><code>inc/setup.php</code></td><td>تفعيل خصائص القالب (صور، لوجو، قوائم، ترجمة)</td><td>هوك <code>after_setup_theme</code></td></tr>
@@ -250,7 +253,7 @@ endif;</pre>
   <tr><td><code>inc/widgets.php</code></td><td>تسجيل مناطق الودجات</td><td>هوك <code>widgets_init</code></td></tr>
   <tr><td><code>header.php</code></td><td>وسم <code>&lt;head&gt;</code> والترويسة والقائمة</td><td>أول كل صفحة</td></tr>
   <tr><td><code>footer.php</code></td><td>الفوتر وزر الواتساب و <code>wp_footer()</code></td><td>آخر كل صفحة</td></tr>
-</table>
+</table></div>
 
 <div class="note">
   <strong>ليه مجلد inc؟</strong> عشان <code>functions.php</code> يفضل ملف صغير سهل القراءة. لو حطيت كل الكود فيه هيبقى 1000 سطر ومش هتعرف تفتحه. القاعدة: كل ملف = مسؤولية واحدة.
@@ -275,7 +278,7 @@ archive.php بيحمّل header.php → بيلف على اللوب → بيحم�
 <p>لو أضفت ملف <code>archive-service.php</code> في مجلد القالب، هيبقى هو الأول في الترتيب وهيتستخدم بدل <code>archive.php</code>. ده معناه إنك تقدر تخصص أي صفحة من غير ما تلمس الباقي.</p>
 
 <h2>الترتيب المختصر لأهم الحالات</h2>
-<table>
+<div class="table-wrap"><table>
   <tr><th>نوع الصفحة</th><th>الترتيب (من الأول للآخر)</th></tr>
   <tr><td>الصفحة الرئيسية</td><td><code>front-page.php</code> ← <code>page.php</code> ← <code>index.php</code></td></tr>
   <tr><td>مقال واحد</td><td><code>single-post.php</code> ← <code>single.php</code> ← <code>index.php</code></td></tr>
@@ -284,7 +287,7 @@ archive.php بيحمّل header.php → بيلف على اللوب → بيحم�
   <tr><td>أرشيف خدمة</td><td><code>archive-service.php</code> ← <code>archive.php</code> ← <code>index.php</code></td></tr>
   <tr><td>نتايج بحث</td><td><code>search.php</code> ← <code>index.php</code></td></tr>
   <tr><td>مش موجودة</td><td><code>404.php</code></td></tr>
-</table>
+</table></div>
 
 <div class="note ok">
   <strong>قاعدة تحفظها:</strong> اسم الملف هو العنوان. <code>single-service.php</code> = صفحة <b>خدمة واحدة</b>. <code>archive-service.php</code> = <b>قائمة</b> الخدمات.
@@ -456,7 +459,7 @@ wp_verify_nonce( $_POST['bunyan_booking_nonce'], 'bunyan_booking' ); <span class
 <!-- ============ 10 ============ -->
 <h1>10. أخطاء شائعة وحلولها</h1>
 
-<table>
+<div class="table-wrap"><table>
   <tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr>
   <tr>
     <td>شاشة بيضاء بعد تفعيل القالب</td>
@@ -503,7 +506,7 @@ wp_verify_nonce( $_POST['bunyan_booking_nonce'], 'bunyan_booking' ); <span class
     <td>الملف جواه مجلد زيادة، أو فيه ملفات نظام مخفية</td>
     <td>اتأكد إن <code>style.css</code> في أول مستوى جوه الـ zip، وامسح <code>__MACOSX</code> لو موجود</td>
   </tr>
-</table>
+</table></div>
 
 <h2>إزاي تقرأ خطأ PHP؟</h2>
 <p>مثال رسالة حقيقية:</p>
@@ -534,14 +537,14 @@ in /wp-content/themes/bunyan-clinic/front-page.php on line 42</pre>
 <!-- ============ 12 ============ -->
 <h1>12. مصادر للتعلم</h1>
 
-<table>
+<div class="table-wrap"><table>
   <tr><th>المصدر</th><th>ليه تفتحه</th></tr>
   <tr><td>developer.wordpress.org/themes</td><td>مرجع القوالب الرسمي: كل دالة وكل هوك بشرح</td></tr>
   <tr><td>developer.wordpress.org/themes/basics/template-hierarchy</td><td>الهرمية كاملة برسمة واحدة</td></tr>
   <tr><td>developer.wordpress.org/coding-standards</td><td>معايير الكود — عشان كودك يبقى مقروء لأي حد</td></tr>
   <tr><td>make.wordpress.org/themes</td><td>مراجعة القوالب: إيه اللي بيتقبل وإيه اللي بيترفض</td></tr>
   <tr><td>learn.wordpress.org</td><td>دروس مجانية من فريق ووردبريس</td></tr>
-</table>
+</table></div>
 
 <h2>قبل ما تسلم أي قالب لعميل</h2>
 <ul>

@@ -45,6 +45,7 @@
   .off{color:#a3231b}
   @media(max-width:640px){table,thead,tbody,th,td,tr{display:block} thead{display:none} tr{border:1px solid var(--hair);border-radius:12px;margin-bottom:10px;padding:6px 10px;background:#fff} td{border:0;padding:4px 0} td:before{content:attr(data-l) " ";color:var(--muted);font-size:12.5px}}
 </style>
+<link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
 <div class="demo">نموذج تجريبي من بنيان — صفحة إدارة الحجوزات (بيانات تجريبية)</div>
@@ -54,7 +55,7 @@
 
   <div class="card" id="loginCard">
     <label for="pass">كلمة سر الإدارة</label>
-    <input id="pass" type="password" placeholder="••••••">
+    <input id="pass" type="password" placeholder="••••••" autocomplete="new-password">
     <button id="loginBtn" type="button">دخول</button>
     <div class="err" id="loginErr">كلمة السر غلط.</div>
   </div>
@@ -86,7 +87,7 @@
         <h2 style="font-size:16px;margin:0 0 6px">اربط حساب النشر</h2>
         <p class="muted" style="margin:0 0 6px">خطوة مرة واحدة بس، بتخليك تضيف وتعدل العروض من هنا. بتتحفظ على المتصفح ده لوحده.</p>
         <label for="ghToken">كود الربط</label>
-        <input id="ghToken" type="password" placeholder="الصق كود الربط">
+        <input id="ghToken" type="password" placeholder="الصق كود الربط" autocomplete="new-password">
         <button id="ghSave" type="button">ربط</button>
       </div>
 
