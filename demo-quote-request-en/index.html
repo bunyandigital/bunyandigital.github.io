@@ -4,13 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quote Request Demo | Bunyan</title>
-<meta name="description" content="Bunyan quote request form demo, with sample validation and submission states.">
+<meta name="description" content="Bunyan quote request form demo with live validation and a real submission state.">
 <link rel="stylesheet" href="style.css">
+<style>
+.btn:disabled {
+    background: #E4DCCD;
+    color: #7A8580;
+    pointer-events: none;
+}
+
+.btn:disabled:hover {
+    background: #E4DCCD;
+}
+
+.done .notice {
+    text-align: start;
+}
+</style>
 <link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
 <div class="wrap">
-    <p class="demo-bar">Demo build by Bunyan · Static preview of the form, validation errors, and successful submission.</p>
+    <p class="demo-bar">Demo build by Bunyan · Submitting here is a demo and sends no email. The real PHP version emails the request to Bunyan.</p>
     <header class="hero">
         <p class="brand">Bunyan</p>
         <p class="kicker">QUOTE REQUEST</p>
@@ -18,147 +33,209 @@
         <p class="lead">Share a few details and we’ll get back to you with a clear quote. All fields are required.</p>
     </header>
     <main class="card">
-        <input class="tab-in" type="radio" name="view" id="v1" checked>
-        <input class="tab-in" type="radio" name="view" id="v2">
-        <input class="tab-in" type="radio" name="view" id="v3">
-        <div class="tabs" aria-label="Preview states">
-            <label for="v1">Form</label>
-            <label for="v2">Validation errors</label>
-            <label for="v3">Submitted</label>
-        </div>
-        <div class="panels">
-            <div class="panel p1">
-                <form action="#" method="post" autocomplete="off">
-                    <div class="grid grid-2">
-                        <div class="field">
-                            <label for="name">Full name</label>
-                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="Alex Morgan" autocomplete="off">
-                        </div>
-                        <div class="field">
-                            <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="+1 555 123 4567" autocomplete="off">
-                            <p class="hint">Include your country code.</p>
-                        </div>
-                        <div class="field">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com" autocomplete="off">
-                        </div>
-                        <div class="field">
-                            <label for="project_type">Project type</label>
-                            <select id="project_type" name="project_type" autocomplete="off">
-                                <option value="">Choose an option</option>
-                                <option value="info">Business website</option>
-                                <option value="store">Online store</option>
-                                <option value="booking">Appointment booking website</option>
-                                <option value="landing">Landing page</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="budget">Budget range</label>
-                            <select id="budget" name="budget" autocomplete="off">
-                                <option value="">Choose an option</option>
-                                <option value="low">Small</option>
-                                <option value="mid">Medium</option>
-                                <option value="flex">Flexible</option>
-                                <option value="unsure">Not sure yet</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="duration">Timeline</label>
-                            <select id="duration" name="duration" autocomplete="off">
-                                <option value="">Choose an option</option>
-                                <option value="week">Within a week</option>
-                                <option value="two_weeks">One to two weeks</option>
-                                <option value="month">Within a month</option>
-                                <option value="open">No rush</option>
-                            </select>
-                        </div>
-                        <div class="field full">
-                            <label for="message">Project details</label>
-                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="Briefly describe what the project should do, who it is for, and anything else you need." autocomplete="off"></textarea>
-                            <p class="hint">Tell us what the project should do, who it is for, and anything else you need.</p>
-                        </div>
-                        <div class="field full">
-                            <button class="btn" type="button">Send request</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="panel p2">
-                <form action="#" method="post" autocomplete="off">
-                    <div class="grid grid-2">
-                        <div class="field bad">
-                            <label for="name2">Full name</label>
-                            <input type="text" id="name2" name="name" value="A" maxlength="60" aria-describedby="name-error" autocomplete="off">
-                            <p class="err" id="name-error">Enter your name using 2 to 60 characters.</p>
-                        </div>
-                        <div class="field bad">
-                            <label for="phone2">Phone</label>
-                            <input type="tel" id="phone2" name="phone" dir="ltr" value="123" maxlength="20" aria-describedby="phone-error" autocomplete="off">
-                            <p class="err" id="phone-error">Enter a valid phone number, for example +1 555 123 4567.</p>
-                        </div>
-                        <div class="field bad">
-                            <label for="email2">Email</label>
-                            <input type="email" id="email2" name="email" dir="ltr" value="alex@" maxlength="120" aria-describedby="email-error" autocomplete="off">
-                            <p class="err" id="email-error">Enter a valid email address.</p>
-                        </div>
-                        <div class="field bad">
-                            <label for="project_type2">Project type</label>
-                            <select id="project_type2" name="project_type" aria-describedby="project-type-error" autocomplete="off">
-                                <option value="">Choose an option</option>
-                                <option value="info">Business website</option>
-                                <option value="store">Online store</option>
-                                <option value="booking">Appointment booking website</option>
-                                <option value="landing">Landing page</option>
-                                <option value="other">Other</option>
-                            </select>
-                            <p class="err" id="project-type-error">Choose a project type.</p>
-                        </div>
-                        <div class="field">
-                            <label for="budget2">Budget range</label>
-                            <select id="budget2" name="budget" autocomplete="off">
-                                <option value="">Choose an option</option>
-                                <option value="low">Small</option>
-                                <option value="mid" selected>Medium</option>
-                                <option value="flex">Flexible</option>
-                                <option value="unsure">Not sure yet</option>
-                            </select>
-                        </div>
-                        <div class="field bad">
-                            <label for="duration2">Timeline</label>
-                            <select id="duration2" name="duration" aria-describedby="timeline-error" autocomplete="off">
-                                <option value="">Choose an option</option>
-                                <option value="week">Within a week</option>
-                                <option value="two_weeks">One to two weeks</option>
-                                <option value="month">Within a month</option>
-                                <option value="open">No rush</option>
-                            </select>
-                            <p class="err" id="timeline-error">Choose a timeline.</p>
-                        </div>
-                        <div class="field full bad">
-                            <label for="message2">Project details</label>
-                            <textarea id="message2" name="message" maxlength="1500" rows="5" aria-describedby="details-error" autocomplete="off">Need</textarea>
-                            <p class="err" id="details-error">Enter project details using 10 to 1,500 characters.</p>
-                        </div>
-                        <div class="field full">
-                            <button class="btn" type="button">Send request</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="panel p3">
-                <div class="done" role="status" aria-live="polite">
-                    <h2>Your request has been sent</h2>
-                    <p>We’ve received your request and will get back to you soon by email or phone.</p>
-                    <a class="btn" href="#v1">Send another request</a>
+        <form id="quote-form" action="#" method="post" autocomplete="off" novalidate>
+            <div class="grid grid-2">
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" maxlength="60" placeholder="Alex Morgan" autocomplete="off" aria-describedby="name-err">
+                    <p class="err" id="name-err" hidden>Enter your name using 2 to 60 characters.</p>
+                </div>
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" dir="ltr" maxlength="20" placeholder="+1 555 123 4567" autocomplete="off" aria-describedby="phone-err phone-hint">
+                    <p class="hint" id="phone-hint">Include your country code.</p>
+                    <p class="err" id="phone-err" hidden>Enter a valid phone number, for example +1 555 123 4567.</p>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" dir="ltr" maxlength="120" placeholder="name@example.com" autocomplete="off" aria-describedby="email-err">
+                    <p class="err" id="email-err" hidden>Enter a valid email address.</p>
+                </div>
+                <div class="field">
+                    <label for="project_type">Project type</label>
+                    <select id="project_type" name="project_type" autocomplete="off" aria-describedby="project-type-err">
+                        <option value="">Choose an option</option>
+                        <option value="info">Business website</option>
+                        <option value="store">Online store</option>
+                        <option value="booking">Appointment booking website</option>
+                        <option value="landing">Landing page</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <p class="err" id="project-type-err" hidden>Choose a project type.</p>
+                </div>
+                <div class="field">
+                    <label for="budget">Budget range</label>
+                    <select id="budget" name="budget" autocomplete="off" aria-describedby="budget-err">
+                        <option value="">Choose an option</option>
+                        <option value="low">Small</option>
+                        <option value="mid">Medium</option>
+                        <option value="flex">Flexible</option>
+                        <option value="unsure">Not sure yet</option>
+                    </select>
+                    <p class="err" id="budget-err" hidden>Choose a budget range.</p>
+                </div>
+                <div class="field">
+                    <label for="duration">Timeline</label>
+                    <select id="duration" name="duration" autocomplete="off" aria-describedby="duration-err">
+                        <option value="">Choose an option</option>
+                        <option value="week">Within a week</option>
+                        <option value="two_weeks">One to two weeks</option>
+                        <option value="month">Within a month</option>
+                        <option value="open">No rush</option>
+                    </select>
+                    <p class="err" id="duration-err" hidden>Choose a timeline.</p>
+                </div>
+                <div class="field full">
+                    <label for="message">Project details</label>
+                    <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="Briefly describe what the project should do, who it is for, and anything else you need." autocomplete="off" aria-describedby="message-err message-hint"></textarea>
+                    <p class="hint" id="message-hint">Tell us what the project should do, who it is for, and anything else you need.</p>
+                    <p class="err" id="message-err" hidden>Enter project details using 10 to 1,500 characters.</p>
+                </div>
+                <div class="field full">
+                    <button class="btn" type="submit" id="send" disabled>Send request</button>
                 </div>
             </div>
+        </form>
+        <div class="done" id="done" role="status" aria-live="polite" hidden>
+            <h2>Your request has been sent</h2>
+            <p>We’ve received your request and will get back to you soon by email or phone.</p>
+            <p class="notice">This is a demo form — no email was sent. The real form emails the request to Bunyan.</p>
+            <button class="btn" type="button" id="again">Send another request</button>
         </div>
     </main>
     <footer class="foot">
         <strong>Bunyan</strong> · Websites for shops, clinics, and brands
     </footer>
 </div>
+<script>
+(function () {
+    var form = document.getElementById('quote-form');
+    var done = document.getElementById('done');
+    var send = document.getElementById('send');
+    var again = document.getElementById('again');
+    var fields = ['name', 'phone', 'email', 'project_type', 'budget', 'duration', 'message'];
+    var touched = {};
+
+    function text(id) {
+        return (document.getElementById(id).value || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function phoneOk(value) {
+        var digits = value.replace(/[\s\-().]/g, '');
+        if (digits === '') {
+            return false;
+        }
+        if (/^(\+?20|0)?1[0125][0-9]{8}$/.test(digits)) {
+            return true;
+        }
+        return /^\+?[0-9]{8,15}$/.test(digits);
+    }
+
+    function emailOk(value) {
+        return value.length <= 120 && /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(value);
+    }
+
+    function valid(id) {
+        var value = text(id);
+        if (id === 'name') {
+            return value.length >= 2 && value.length <= 60;
+        }
+        if (id === 'phone') {
+            return phoneOk(value);
+        }
+        if (id === 'email') {
+            return emailOk(value);
+        }
+        if (id === 'message') {
+            return value.length >= 10 && value.length <= 1500;
+        }
+        return value !== '';
+    }
+
+    function show(id, ok) {
+        var input = document.getElementById(id);
+        var err = document.getElementById(id.replace(/_/g, '-') + '-err');
+        var box = input.closest('.field');
+        if (err) {
+            err.hidden = ok || !touched[id];
+        }
+        box.classList.toggle('bad', !ok && touched[id]);
+        input.setAttribute('aria-invalid', (!ok && touched[id]) ? 'true' : 'false');
+    }
+
+    function check(id) {
+        show(id, valid(id));
+    }
+
+    function allValid() {
+        for (var i = 0; i < fields.length; i++) {
+            if (!valid(fields[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function refreshButton() {
+        send.disabled = !allValid();
+    }
+
+    fields.forEach(function (id) {
+        var input = document.getElementById(id);
+        input.addEventListener('blur', function () {
+            touched[id] = true;
+            check(id);
+        });
+        input.addEventListener('input', function () {
+            if (touched[id]) {
+                check(id);
+            }
+            refreshButton();
+        });
+        input.addEventListener('change', function () {
+            touched[id] = true;
+            check(id);
+            refreshButton();
+        });
+    });
+
+    send.parentNode.addEventListener('click', function () {
+        if (!send.disabled) {
+            return;
+        }
+        fields.forEach(function (id) {
+            touched[id] = true;
+            check(id);
+        });
+    });
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        fields.forEach(function (id) {
+            touched[id] = true;
+            check(id);
+        });
+        refreshButton();
+        if (!allValid()) {
+            return;
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView({ block: 'center' });
+    });
+
+    again.addEventListener('click', function () {
+        form.reset();
+        touched = {};
+        fields.forEach(function (id) {
+            show(id, valid(id));
+        });
+        refreshButton();
+        done.hidden = true;
+        form.hidden = false;
+        document.getElementById('name').focus();
+    });
+})();
+</script>
 </body>
 </html>
