@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طلب عرض سعر (نموذج تجريبي) — بنيان | Bunyan</title>
-<meta name="description" content="نموذج تجريبي من بنيان لصفحة طلب عرض سعر: الشكل، حالة الأخطاء، وحالة الإرسال.">
+<meta name="description" content="نموذج تجريبي من بنيان لصفحة طلب عرض سعر، بتحقق فوري من البيانات وحالة إرسال.">
 <link rel="stylesheet" href="style.css">
 <style>
 .demo-bar {
@@ -19,54 +19,25 @@
     text-align: center;
 }
 
-.tab-in {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
+.btn:disabled {
+    background: #E4DCCD;
+    color: #7A8580;
+    pointer-events: none;
 }
 
-.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
+.btn:disabled:hover {
+    background: #E4DCCD;
 }
 
-.tabs label {
-    padding: 8px 14px;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 59, 52, 0.22);
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #14201D;
-    cursor: pointer;
-}
-
-#v1:checked ~ .tabs label[for="v1"],
-#v2:checked ~ .tabs label[for="v2"],
-#v3:checked ~ .tabs label[for="v3"] {
-    background: #0F3B34;
-    border-color: #0F3B34;
-    color: #F6F3EE;
-}
-
-.panel {
-    display: none;
-}
-
-#v1:checked ~ .panels .p1,
-#v2:checked ~ .panels .p2,
-#v3:checked ~ .panels .p3 {
-    display: block;
+.done .notice {
+    text-align: start;
 }
 </style>
 <link rel="icon" type="image/png" href="../logo.png">
 </head>
 <body>
 <div class="wrap">
-    <p class="demo-bar">نموذج تجريبي — بنيان · دي نسخة ثابتة بتوضح الشكل وحالات الخطأ. الإرسال وفاليديشن السيرفر شغالين في نسخة PHP.</p>
+    <p class="demo-bar">نموذج تجريبي — بنيان · الإرسال هنا تجريبي ومش بيبعت إيميل. النسخة الحقيقية (PHP) هي اللي بتبعت الطلب على إيميل بنيان.</p>
     <header class="hero">
         <p class="brand">بنيان <span>| Bunyan</span></p>
         <p class="kicker">QUOTE REQUEST</p>
@@ -74,147 +45,209 @@
         <p class="lead">املا البيانات دي وهنرد عليك بعرض سعر واضح في أقرب وقت. كل الحقول مطلوبة.</p>
     </header>
     <main class="card">
-        <input class="tab-in" type="radio" name="view" id="v1" checked>
-        <input class="tab-in" type="radio" name="view" id="v2">
-        <input class="tab-in" type="radio" name="view" id="v3">
-        <div class="tabs">
-            <label for="v1">الفورم</label>
-            <label for="v2">حالة أخطاء</label>
-            <label for="v3">تم الإرسال</label>
-        </div>
-        <div class="panels">
-            <div class="panel p1">
-                <form action="#" method="post" autocomplete="off">
-                    <div class="grid grid-2">
-                        <div class="field">
-                            <label for="name">الاسم <span>Full name</span></label>
-                            <input type="text" id="name" name="name" value="" maxlength="60" placeholder="محمد سعيد" autocomplete="off">
-                        </div>
-                        <div class="field">
-                            <label for="phone">الموبايل <span>Phone</span></label>
-                            <input type="tel" id="phone" name="phone" dir="ltr" value="" maxlength="20" placeholder="01012345678" autocomplete="off">
-                            <p class="hint">مثال: 01012345678</p>
-                        </div>
-                        <div class="field">
-                            <label for="email">الإيميل <span>Email</span></label>
-                            <input type="email" id="email" name="email" dir="ltr" value="" maxlength="120" placeholder="name@example.com" autocomplete="off">
-                        </div>
-                        <div class="field">
-                            <label for="project_type">نوع المشروع <span>Project type</span></label>
-                            <select id="project_type" name="project_type" autocomplete="off">
-                                <option value="">اختار من القايمة</option>
-                                <option value="info">موقع تعريفي</option>
-                                <option value="store">متجر إلكتروني</option>
-                                <option value="booking">موقع حجز مواعيد</option>
-                                <option value="landing">صفحة هبوط</option>
-                                <option value="other">حاجة تانية</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="budget">نطاق الميزانية <span>Budget range</span></label>
-                            <select id="budget" name="budget" autocomplete="off">
-                                <option value="">اختار من القايمة</option>
-                                <option value="low">ميزانية محدودة</option>
-                                <option value="mid">ميزانية متوسطة</option>
-                                <option value="flex">ميزانية مرنة</option>
-                                <option value="unsure">لسه مش متأكد</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="duration">المدة <span>Timeline</span></label>
-                            <select id="duration" name="duration" autocomplete="off">
-                                <option value="">اختار من القايمة</option>
-                                <option value="week">خلال أسبوع</option>
-                                <option value="two_weeks">من أسبوع لأسبوعين</option>
-                                <option value="month">خلال شهر</option>
-                                <option value="open">مش مستعجل</option>
-                            </select>
-                        </div>
-                        <div class="field full">
-                            <label for="message">رسالتك <span>Message</span></label>
-                            <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها." autocomplete="off"></textarea>
-                            <p class="hint">اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها.</p>
-                        </div>
-                        <div class="field full">
-                            <button class="btn" type="button">ابعت الطلب</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="panel p2">
-                <form action="#" method="post" autocomplete="off">
-                    <div class="grid grid-2">
-                        <div class="field bad">
-                            <label for="name2">الاسم <span>Full name</span></label>
-                            <input type="text" id="name2" name="name" value="م" maxlength="60" autocomplete="off">
-                            <p class="err">اكتب اسمك، من حرفين لـ 60 حرف.</p>
-                        </div>
-                        <div class="field bad">
-                            <label for="phone2">الموبايل <span>Phone</span></label>
-                            <input type="tel" id="phone2" name="phone" dir="ltr" value="0123" maxlength="20" autocomplete="off">
-                            <p class="err">اكتب رقم موبايل صحيح، مثال: 01012345678.</p>
-                        </div>
-                        <div class="field bad">
-                            <label for="email2">الإيميل <span>Email</span></label>
-                            <input type="email" id="email2" name="email" dir="ltr" value="mohamed@" maxlength="120" autocomplete="off">
-                            <p class="err">اكتب إيميل صحيح.</p>
-                        </div>
-                        <div class="field bad">
-                            <label for="project_type2">نوع المشروع <span>Project type</span></label>
-                            <select id="project_type2" name="project_type" autocomplete="off">
-                                <option value="">اختار من القايمة</option>
-                                <option value="info">موقع تعريفي</option>
-                                <option value="store">متجر إلكتروني</option>
-                                <option value="booking">موقع حجز مواعيد</option>
-                                <option value="landing">صفحة هبوط</option>
-                                <option value="other">حاجة تانية</option>
-                            </select>
-                            <p class="err">اختار نوع المشروع.</p>
-                        </div>
-                        <div class="field">
-                            <label for="budget2">نطاق الميزانية <span>Budget range</span></label>
-                            <select id="budget2" name="budget" autocomplete="off">
-                                <option value="">اختار من القايمة</option>
-                                <option value="low">ميزانية محدودة</option>
-                                <option value="mid" selected>ميزانية متوسطة</option>
-                                <option value="flex">ميزانية مرنة</option>
-                                <option value="unsure">لسه مش متأكد</option>
-                            </select>
-                        </div>
-                        <div class="field bad">
-                            <label for="duration2">المدة <span>Timeline</span></label>
-                            <select id="duration2" name="duration" autocomplete="off">
-                                <option value="">اختار من القايمة</option>
-                                <option value="week">خلال أسبوع</option>
-                                <option value="two_weeks">من أسبوع لأسبوعين</option>
-                                <option value="month">خلال شهر</option>
-                                <option value="open">مش مستعجل</option>
-                            </select>
-                            <p class="err">اختار المدة.</p>
-                        </div>
-                        <div class="field full bad">
-                            <label for="message2">رسالتك <span>Message</span></label>
-                            <textarea id="message2" name="message" maxlength="1500" rows="5" autocomplete="off">عايز</textarea>
-                            <p class="err">اكتب تفاصيل المشروع، من 10 لـ 1500 حرف.</p>
-                        </div>
-                        <div class="field full">
-                            <button class="btn" type="button">ابعت الطلب</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="panel p3">
-                <div class="done">
-                    <h2>تم إرسال طلبك</h2>
-                    <p>وصلنا طلبك، وهنرد عليك على الإيميل أو الموبايل اللي كتبته في أقرب وقت.</p>
-                    <a class="btn" href="#">ابعت طلب تاني</a>
+        <form id="quote-form" action="#" method="post" autocomplete="off" novalidate>
+            <div class="grid grid-2">
+                <div class="field">
+                    <label for="name">الاسم <span>Full name</span></label>
+                    <input type="text" id="name" name="name" maxlength="60" placeholder="محمد سعيد" autocomplete="off" aria-describedby="name-err">
+                    <p class="err" id="name-err" hidden>اكتب اسمك، من حرفين لـ 60 حرف.</p>
+                </div>
+                <div class="field">
+                    <label for="phone">الموبايل <span>Phone</span></label>
+                    <input type="tel" id="phone" name="phone" dir="ltr" maxlength="20" placeholder="01012345678" autocomplete="off" aria-describedby="phone-err phone-hint">
+                    <p class="hint" id="phone-hint">مثال: 01012345678 أو +20 101 234 5678</p>
+                    <p class="err" id="phone-err" hidden>اكتب رقم موبايل صحيح، مثال: 01012345678.</p>
+                </div>
+                <div class="field">
+                    <label for="email">الإيميل <span>Email</span></label>
+                    <input type="email" id="email" name="email" dir="ltr" maxlength="120" placeholder="name@example.com" autocomplete="off" aria-describedby="email-err">
+                    <p class="err" id="email-err" hidden>اكتب إيميل صحيح.</p>
+                </div>
+                <div class="field">
+                    <label for="project_type">نوع المشروع <span>Project type</span></label>
+                    <select id="project_type" name="project_type" autocomplete="off" aria-describedby="project-type-err">
+                        <option value="">اختار من القايمة</option>
+                        <option value="info">موقع تعريفي</option>
+                        <option value="store">متجر إلكتروني</option>
+                        <option value="booking">موقع حجز مواعيد</option>
+                        <option value="landing">صفحة هبوط</option>
+                        <option value="other">حاجة تانية</option>
+                    </select>
+                    <p class="err" id="project-type-err" hidden>اختار نوع المشروع.</p>
+                </div>
+                <div class="field">
+                    <label for="budget">نطاق الميزانية <span>Budget range</span></label>
+                    <select id="budget" name="budget" autocomplete="off" aria-describedby="budget-err">
+                        <option value="">اختار من القايمة</option>
+                        <option value="low">ميزانية محدودة</option>
+                        <option value="mid">ميزانية متوسطة</option>
+                        <option value="flex">ميزانية مرنة</option>
+                        <option value="unsure">لسه مش متأكد</option>
+                    </select>
+                    <p class="err" id="budget-err" hidden>اختار نطاق الميزانية.</p>
+                </div>
+                <div class="field">
+                    <label for="duration">المدة <span>Timeline</span></label>
+                    <select id="duration" name="duration" autocomplete="off" aria-describedby="duration-err">
+                        <option value="">اختار من القايمة</option>
+                        <option value="week">خلال أسبوع</option>
+                        <option value="two_weeks">من أسبوع لأسبوعين</option>
+                        <option value="month">خلال شهر</option>
+                        <option value="open">مش مستعجل</option>
+                    </select>
+                    <p class="err" id="duration-err" hidden>اختار المدة.</p>
+                </div>
+                <div class="field full">
+                    <label for="message">رسالتك <span>Message</span></label>
+                    <textarea id="message" name="message" maxlength="1500" rows="5" placeholder="اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها." autocomplete="off" aria-describedby="message-err message-hint"></textarea>
+                    <p class="hint" id="message-hint">اكتب المشروع باختصار: هو بيعمل إيه، ولك مين، وأي حاجة محتاجها.</p>
+                    <p class="err" id="message-err" hidden>اكتب تفاصيل المشروع، من 10 لـ 1500 حرف.</p>
+                </div>
+                <div class="field full">
+                    <button class="btn" type="submit" id="send" disabled>ابعت الطلب</button>
                 </div>
             </div>
+        </form>
+        <div class="done" id="done" role="status" aria-live="polite" hidden>
+            <h2>تم إرسال طلبك</h2>
+            <p>وصلنا طلبك، وهنرد عليك على الإيميل أو الموبايل اللي كتبته في أقرب وقت.</p>
+            <p class="notice">ده نموذج تجريبي — مفيش إيميل اتبعت فعلاً. الفورم الحقيقي بيبعت الطلب على إيميل بنيان.</p>
+            <button class="btn" type="button" id="again">ابعت طلب تاني</button>
         </div>
     </main>
     <footer class="foot">
         <strong>بنيان | Bunyan</strong> — مواقع سريعة للمحلات والعيادات والبراندات
     </footer>
 </div>
+<script>
+(function () {
+    var form = document.getElementById('quote-form');
+    var done = document.getElementById('done');
+    var send = document.getElementById('send');
+    var again = document.getElementById('again');
+    var fields = ['name', 'phone', 'email', 'project_type', 'budget', 'duration', 'message'];
+    var touched = {};
+
+    function text(id) {
+        return (document.getElementById(id).value || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function phoneOk(value) {
+        var digits = value.replace(/[\s\-().]/g, '');
+        if (digits === '') {
+            return false;
+        }
+        if (/^(\+?20|0)?1[0125][0-9]{8}$/.test(digits)) {
+            return true;
+        }
+        return /^\+?[0-9]{8,15}$/.test(digits);
+    }
+
+    function emailOk(value) {
+        return value.length <= 120 && /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(value);
+    }
+
+    function valid(id) {
+        var value = text(id);
+        if (id === 'name') {
+            return value.length >= 2 && value.length <= 60;
+        }
+        if (id === 'phone') {
+            return phoneOk(value);
+        }
+        if (id === 'email') {
+            return emailOk(value);
+        }
+        if (id === 'message') {
+            return value.length >= 10 && value.length <= 1500;
+        }
+        return value !== '';
+    }
+
+    function show(id, ok) {
+        var input = document.getElementById(id);
+        var err = document.getElementById(id.replace(/_/g, '-') + '-err');
+        var box = input.closest('.field');
+        if (err) {
+            err.hidden = ok || !touched[id];
+        }
+        box.classList.toggle('bad', !ok && touched[id]);
+        input.setAttribute('aria-invalid', (!ok && touched[id]) ? 'true' : 'false');
+    }
+
+    function check(id) {
+        show(id, valid(id));
+    }
+
+    function allValid() {
+        for (var i = 0; i < fields.length; i++) {
+            if (!valid(fields[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function refreshButton() {
+        send.disabled = !allValid();
+    }
+
+    fields.forEach(function (id) {
+        var input = document.getElementById(id);
+        input.addEventListener('blur', function () {
+            touched[id] = true;
+            check(id);
+        });
+        input.addEventListener('input', function () {
+            if (touched[id]) {
+                check(id);
+            }
+            refreshButton();
+        });
+        input.addEventListener('change', function () {
+            touched[id] = true;
+            check(id);
+            refreshButton();
+        });
+    });
+
+    send.parentNode.addEventListener('click', function () {
+        if (!send.disabled) {
+            return;
+        }
+        fields.forEach(function (id) {
+            touched[id] = true;
+            check(id);
+        });
+    });
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        fields.forEach(function (id) {
+            touched[id] = true;
+            check(id);
+        });
+        refreshButton();
+        if (!allValid()) {
+            return;
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView({ block: 'center' });
+    });
+
+    again.addEventListener('click', function () {
+        form.reset();
+        touched = {};
+        fields.forEach(function (id) {
+            show(id, valid(id));
+        });
+        refreshButton();
+        done.hidden = true;
+        form.hidden = false;
+        document.getElementById('name').focus();
+    });
+})();
+</script>
 </body>
 </html>
