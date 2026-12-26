@@ -299,15 +299,15 @@ input{width:100%}
   <section id="view-plan" class="view">
     <div class="cur">
       <div class="top"><h2 id="curName">الباقة المجانية</h2><span class="tag">الحالية</span></div>
-      <div class="used"><b id="curUsed">0</b><span id="curLimitTxt">من 10 وجبات محفوظة</span></div>
+      <div class="used"><b id="curUsed">0</b><span id="curLimitTxt">من 3 وجبات محفوظة</span></div>
       <div class="pbar"><i id="curBar" style="width:0%"></i></div>
-      <p class="note" id="curNote">الباقة المجانية بتسمح بـ10 وجبات محفوظة. لو وصلت للحد، ترقّى عشان تضيف وجبات جديدة.</p>
+      <p class="note" id="curNote">الباقة المجانية بتسمح بـ3 وجبات محفوظة. لو وصلت للحد، ترقّى عشان تضيف وجبات جديدة.</p>
     </div>
 
     <div class="plan" id="plan-free">
       <div class="r1"><h3>مجانية</h3><div class="p"><b>0</b><span>ج.م / شهر</span></div></div>
       <ul>
-        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حتى 10 وجبات محفوظة</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حتى 3 وجبات محفوظة</li>
         <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حاسبة التكلفة ونسبة الهالك</li>
       </ul>
       <button class="pbtn on" data-plan="free">الباقة الحالية</button>
@@ -315,7 +315,7 @@ input{width:100%}
 
     <div class="plan hot" id="plan-month">
       <span class="badge">الأكثر اختيارًا</span>
-      <div class="r1"><h3>شهرية</h3><div class="p"><b>149</b><span>ج.م / شهر</span></div></div>
+      <div class="r1"><h3>شهرية</h3><div class="p"><b>199</b><span>ج.م / شهر</span></div></div>
       <ul>
         <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> وجبات غير محدودة</li>
         <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> التغليف والتوصيل والهامش المستهدف</li>
@@ -325,12 +325,12 @@ input{width:100%}
     </div>
 
     <div class="plan" id="plan-year">
-      <div class="r1"><h3>سنوية <span class="save">وفّر 28%</span></h3><div class="p"><b>1,290</b><span>ج.م / سنة</span></div></div>
+      <div class="r1"><h3>سنوية <span class="save">وفّر 17%</span></h3><div class="p"><b>1,990</b><span>ج.م / سنة</span></div></div>
       <ul>
         <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> كل مميزات الشهرية + شهرين مجانًا</li>
         <li><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg> حتى 3 فروع على نفس الحساب</li>
       </ul>
-      <button class="pbtn" data-plan="year">اشترك سنويًا — 107 ج.م شهريًا</button>
+      <button class="pbtn" data-plan="year">اشترك سنويًا — 165 ج.م شهريًا</button>
     </div>
 
     <div class="foot">تقدر تلغي الاشتراك في أي وقت · الأسعار للعرض التجريبي وبيتم تأكيدها مع العميل</div>
@@ -344,7 +344,7 @@ input{width:100%}
   "use strict";
   var LS_MEALS='bunyan_meals_v1', LS_PLAN='bunyan_plan_v1', LS_CUR='bunyan_current_v1';
   var PLANS={
-    free:{name:'الباقة المجانية',limit:10,note:'الباقة المجانية بتسمح بـ10 وجبات محفوظة. لو وصلت للحد، ترقّى عشان تضيف وجبات جديدة.'},
+    free:{name:'الباقة المجانية',limit:3,note:'الباقة المجانية بتسمح بـ3 وجبات محفوظة. لو وصلت للحد، ترقّى عشان تضيف وجبات جديدة.'},
     month:{name:'الباقة الشهرية',limit:Infinity,note:'وجبات غير محدودة · تقرير أرباح شهري · دعم واتساب.'},
     year:{name:'الباقة السنوية',limit:Infinity,note:'وجبات غير محدودة · حتى 3 فروع · شهرين مجانًا.'}
   };
@@ -372,8 +372,7 @@ input{width:100%}
   if(!meals){
     meals=[
       {id:1,name:'كبدة إسكندراني',items:[{n:'كبدة',q:0.2,p:110},{n:'خبز بلدي',q:2,p:3},{n:'بصل وفلفل',q:0.1,p:20},{n:'زيت وبهارات',q:1,p:4}],waste:8,pack:3.5,deliv:10,margin:40,price:null,ts:Date.now()-86400000*2},
-      {id:2,name:'شاورما فراخ',items:[{n:'صدور فراخ',q:0.25,p:95},{n:'خبز صاج',q:2,p:4.5},{n:'ثومية',q:0.04,p:60},{n:'مخلل وطرشي',q:0.03,p:25}],waste:8,pack:4.5,deliv:12,margin:40,price:null,ts:Date.now()-86400000},
-      {id:3,name:'برجر لحم مزدوج',items:[{n:'لحم مفروم',q:0.22,p:180},{n:'خبز برجر',q:2,p:6},{n:'جبنة شيدر',q:2,p:5},{n:'صوص ومخلل',q:1,p:5}],waste:10,pack:5,deliv:12,margin:38,price:null,ts:Date.now()-3600000*5}
+      {id:2,name:'شاورما فراخ',items:[{n:'صدور فراخ',q:0.25,p:95},{n:'خبز صاج',q:2,p:4.5},{n:'ثومية',q:0.04,p:60},{n:'مخلل وطرشي',q:0.03,p:25}],waste:8,pack:4.5,deliv:12,margin:40,price:null,ts:Date.now()-86400000}
     ];
     save(LS_MEALS,meals);
   }
@@ -575,7 +574,7 @@ input{width:100%}
       var id=b.dataset.plan;
       b.classList.toggle('on',id===plan);
       b.classList.toggle('solid',id!==plan&&id!=='free');
-      b.textContent=id===plan?'الباقة الحالية':(id==='month'?'اشترك شهريًا':(id==='year'?'اشترك سنويًا — 107 ج.م شهريًا':'اختيار الباقة المجانية'));
+      b.textContent=id===plan?'الباقة الحالية':(id==='month'?'اشترك شهريًا':(id==='year'?'اشترك سنويًا — 165 ج.م شهريًا':'اختيار الباقة المجانية'));
     });
   }
   $$('[data-plan]').forEach(function(b){
