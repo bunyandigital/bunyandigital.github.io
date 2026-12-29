@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي — شحّنها (نموذج تجريبي)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23FF6A2C'/><path d='M13 4L6.5 13H11l-1 7 6.5-9H12l1-7z' fill='%231A0D04'/></svg>">
+</head>
+<body>
+
+<div class="demo-bar">
+  نموذج تجريبي من <b>بنيان</b> <span>· الطلبات دي محفوظة على جهازك بس، ومفيش شحن حقيقي</span>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0D04" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8L19 10.5h-6.5l.5-8z"/></svg></span>
+      <span>شحّنها<small>SHAHNHA · DEMO STORE</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">المتجر</a>
+      <a href="index.html#how">طريقة الشحن</a>
+      <a href="orders.html" class="active">طلباتي</a>
+      <a href="admin.html">لوحة الطلبات</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="index.html#shop">اشحن الآن</a>
+    </div>
+  </div>
+</header>
+
+<main class="container orders-wrap">
+  <div class="page-head">
+    <h1>طلباتي</h1>
+    <p>تابع حالة كل طلب، وافتح التفاصيل في أي وقت.</p>
+  </div>
+
+  <div class="toolbar" style="margin-top:18px">
+    <div class="chips" id="filters" style="margin:0"></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
+      <input id="q" placeholder="ابحث برقم الطلب أو اسم اللعبة">
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <div id="empty" class="empty" style="display:none">
+    <div class="eic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M3 9.5h18M8 14h5"/></svg></div>
+    <h3>لسه مفيش طلبات</h3>
+    <p>أول ما تعمل طلب، هتلاقيه هنا بحالته وتفاصيله.</p>
+    <a class="btn" href="index.html#shop">ابدأ الشحن</a>
+  </div>
+</main>
+
+<!-- details modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="modal-cover" id="dCover"></div>
+      <div>
+        <h3 id="dTitle">—</h3>
+        <p id="dSub">—</p>
+      </div>
+      <button class="modal-close" id="dClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-box" id="dBox"></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn block" id="dCancel" type="button">إلغاء الطلب</button>
+        <button class="btn ghost block" id="dAgain" type="button">اطلب تاني</button>
+      </div>
+      <p class="note" style="margin-top:10px;text-align:center">النموذج تجريبي — تغيير الحالة بيتم محليًا على جهازك.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-note" style="border:none;padding:0;margin:0">
+      «شحّنها» نموذج تجريبي من بنيان — للعرض فقط، بدون شحن أو دفع حقيقي. أسماء الألعاب والعلامات التجارية ملك أصحابها.
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  let filter = 'all';
+  let q = '';
+  let openId = null;
+
+  const list = document.getElementById('list');
+  const empty = document.getElementById('empty');
+  const filters = document.getElementById('filters');
+
+  const FILTERS = [
+    { id: 'all', name: 'الكل' },
+    { id: 'pending', name: 'قيد التنفيذ' },
+    { id: 'done', name: 'مكتمل' },
+    { id: 'canceled', name: 'ملغي' }
+  ];
+  FILTERS.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (f.id === 'all' ? ' active' : '');
+    b.textContent = f.name;
+    b.onclick = () => {
+      filter = f.id;
+      document.querySelectorAll('#filters .chip').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    };
+    filters.appendChild(b);
+  });
+
+  function mine() { return getOrders().filter(o => !o.demo); }
+
+  function render() {
+    const all = mine();
+    const rows = all.filter(o => {
+      const g = gameById(o.gameId) || { name: '' };
+      const okFilter = filter === 'all' || o.status === filter;
+      const okQ = !q || o.id.toLowerCase().includes(q) || g.name.includes(q);
+      return okFilter && okQ;
+    });
+
+    if (!all.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty" style="padding:40px 20px"><h3>مفيش طلبات بالفلتر ده</h3><p>جرّب فلتر تاني أو امسح البحث.</p></div>';
+      return;
+    }
+
+    list.innerHTML = rows.map(o => {
+      const g = gameById(o.gameId) || { name: 'منتج', icon: 'cube', g1: '#333', g2: '#555', unit: '' };
+      const s = statusInfo(o.status);
+      return '<div class="order-card" data-id="' + o.id + '">' +
+        '<div class="oc-cover" style="background:linear-gradient(145deg,' + g.g1 + ',' + g.g2 + ')">' + icon(g.icon) + '</div>' +
+        '<div class="oc-main">' +
+          '<h4>' + g.name + ' — ' + o.pkg.amount + '</h4>' +
+          '<div class="meta"><span>#' + o.id + '</span><span>' + fmtDate(o.ts) + '</span><span>الكمية: ' + o.qty + '</span></div>' +
+        '</div>' +
+        '<div class="oc-price">' + money(o.total) + '</div>' +
+        '<span class="status ' + s.cls + '">' + s.label + '</span>' +
+      '</div>';
+    }).join('');
+
+    list.querySelectorAll('.order-card').forEach(c => c.onclick = () => openDetails(c.dataset.id));
+  }
+
+  const overlay = document.getElementById('overlay');
+  function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('dClose').onclick = closeModal;
+  overlay.onclick = e => { if (e.target === overlay) closeModal(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function openDetails(id) {
+    const o = getOrders().find(x => x.id === id);
+    if (!o) return;
+    openId = id;
+    const g = gameById(o.gameId) || { name: 'منتج', icon: 'cube', g1: '#333', g2: '#555', unit: '', unit2: '' };
+    const s = statusInfo(o.status);
+    const m = (PAY_METHODS.find(p => p.id === o.method) || {}).name || o.method;
+
+    document.getElementById('dCover').style.background = 'linear-gradient(145deg,' + g.g1 + ',' + g.g2 + ')';
+    document.getElementById('dCover').innerHTML = icon(g.icon);
+    document.getElementById('dTitle').textContent = g.name;
+    document.getElementById('dSub').innerHTML = '<span class="status ' + s.cls + '">' + s.label + '</span>';
+    document.getElementById('dBox').innerHTML =
+      '<div class="orow"><span>رقم الطلب</span><b class="order-id">#' + o.id + '</b></div>' +
+      '<div class="orow"><span>التاريخ</span><b>' + fmtDate(o.ts) + '</b></div>' +
+      '<div class="orow"><span>الباقة</span><b>' + o.pkg.amount + ' × ' + o.qty + '</b></div>' +
+      '<div class="orow"><span>الآي دي</span><b>' + o.playerId + '</b></div>' +
+      '<div class="orow"><span>طريقة الدفع</span><b>' + m + '</b></div>' +
+      '<div class="orow" style="margin-bottom:0"><span>الإجمالي</span><b>' + money(o.total) + '</b></div>';
+
+    document.getElementById('dCancel').style.display = o.status === 'pending' ? 'inline-flex' : 'none';
+    document.getElementById('dAgain').onclick = () => { window.location.href = 'index.html#shop'; };
+    document.getElementById('dCancel').onclick = () => {
+      updateOrderStatus(o.id, 'canceled');
+      toast('تم إلغاء الطلب');
+      closeModal();
+      render();
+    };
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.getElementById('q').oninput = e => { q = e.target.value.trim(); render(); };
+
+  render();
+})();
+</script>
+</body>
+</html>

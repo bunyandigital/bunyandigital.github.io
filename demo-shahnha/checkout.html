@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتمام الطلب — شحّنها (نموذج تجريبي)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23FF6A2C'/><path d='M13 4L6.5 13H11l-1 7 6.5-9H12l1-7z' fill='%231A0D04'/></svg>">
+</head>
+<body>
+
+<div class="demo-bar">
+  نموذج تجريبي من <b>بنيان</b> <span>· للعرض فقط — مفيش دفع حقيقي، والطلب بيتحفظ على جهازك</span>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0D04" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8L19 10.5h-6.5l.5-8z"/></svg></span>
+      <span>شحّنها<small>SHAHNHA · DEMO STORE</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="btn ghost" href="index.html">رجوع للمتجر</a>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="app">
+
+  <div class="page-head">
+    <h1>إتمام الطلب</h1>
+    <p>خطوة واحدة وتخلص — البيانات بتتسجل على جهازك بس.</p>
+  </div>
+
+  <div class="steps-bar">
+    <div class="sbar done"><i>✓</i> اختيار الباقة</div>
+    <div class="sbar-sep"></div>
+    <div class="sbar current"><i>2</i> بيانات الطلب والدفع</div>
+    <div class="sbar-sep"></div>
+    <div class="sbar"><i>3</i> تأكيد الطلب</div>
+  </div>
+
+  <div class="checkout-grid" id="checkoutView">
+
+    <div>
+      <div class="panel">
+        <h2><span class="n">1</span> بيانات المستلم</h2>
+        <div class="two-col">
+          <div class="form-row">
+            <label for="name">الاسم</label>
+            <input class="input" id="name" placeholder="اسمك الكامل">
+          </div>
+          <div class="form-row">
+            <label for="phone">رقم الموبايل</label>
+            <input class="input" id="phone" inputmode="numeric" placeholder="01xxxxxxxxx">
+            <div class="hint">بنبعت عليه تأكيد الطلب ورقم الشحن</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="email">الإيميل</label>
+          <input class="input" id="email" type="email" placeholder="name@example.com">
+          <div class="hint">هيوصلك عليه إيصال الطلب</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">2</span> بيانات الشحن داخل اللعبة</h2>
+        <div class="form-row">
+          <label id="pidLabel" for="playerId">آي دي اللاعب</label>
+          <input class="input" id="playerId">
+          <div class="hint" id="pidHint"></div>
+        </div>
+        <p class="note">اتأكد من الآي دي قبل الدفع. الشحن بيتبعت للآي دي المكتوب هنا ومش بيترجع بعد التسليم.</p>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">3</span> طريقة الدفع</h2>
+        <div class="pay-grid" id="payGrid"></div>
+        <div class="card-fields" id="cardFields">
+          <div class="two-col">
+            <div>
+              <label class="field-label">رقم البطاقة</label>
+              <input class="input" placeholder="0000 0000 0000 0000" disabled>
+            </div>
+            <div>
+              <label class="field-label">تاريخ الانتهاء / CVV</label>
+              <input class="input" placeholder="MM/YY · CVV" disabled>
+            </div>
+          </div>
+          <p class="note">الدفع بالبطاقة مش مفعّل في النموذج. اختار فودافون كاش أو إنستاباي لو عايز تكمل التجربة.</p>
+        </div>
+        <p class="note" style="margin-top:12px">كل طرق الدفع هنا توضيحية — مفيش أي مبلغ بيتخصم فعليًا.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel summary">
+        <h2 style="font-size:15px">ملخص الطلب</h2>
+        <div class="sum-item">
+          <div class="sum-cover" id="sumCover"></div>
+          <div>
+            <b id="sumGame">—</b>
+            <span id="sumPkg">—</span>
+          </div>
+        </div>
+        <div class="sum-row"><span>الكمية</span><b id="sumQty">1</b></div>
+        <div class="sum-row"><span>سعر الوحدة</span><b id="sumUnit">—</b></div>
+        <div class="sum-row"><span>رسوم الخدمة</span><b>مجانًا</b></div>
+
+        <div class="promo">
+          <input class="input" id="promoInput" placeholder="كود خصم">
+          <button class="btn ghost" id="promoBtn" type="button">تطبيق</button>
+        </div>
+        <div class="sum-row" id="discRow" style="display:none"><span>الخصم</span><b id="sumDisc">—</b></div>
+
+        <div class="sum-row total"><span>الإجمالي</span><b id="sumTotal">—</b></div>
+        <button class="btn block lg" id="placeBtn" style="margin-top:12px">تأكيد الطلب</button>
+        <div class="trust">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg> شحن مضمون أو استرداد كامل</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg> بياناتك مش بتتشارك مع أي طرف</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg> دعم على واتساب طول اليوم</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- empty state -->
+  <div id="emptyView" style="display:none">
+    <div class="empty" style="margin:30px 0 60px">
+      <div class="eic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.3l2.2-8H6.2"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div>
+      <h3>مفيش باقة مختارة</h3>
+      <p>اختار لعبة وباقة الأول، وبعدها نكمل الطلب.</p>
+      <a class="btn" href="index.html#shop">اختار باقة</a>
+    </div>
+  </div>
+
+  <!-- success -->
+  <div id="successView" style="display:none">
+    <div class="success">
+      <div class="tick"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
+      <h1>تم استلام طلبك</h1>
+      <p>ده نموذج تجريبي، فمفيش شحن حقيقي ولا خصم — لكن الطلب اتسجل في «طلباتي» بشكل كامل.</p>
+      <div class="order-box">
+        <div class="orow"><span>رقم الطلب</span><b class="order-id" id="okId">—</b></div>
+        <div class="orow"><span>اللعبة</span><b id="okGame">—</b></div>
+        <div class="orow"><span>الباقة</span><b id="okPkg">—</b></div>
+        <div class="orow"><span>الآي دي</span><b id="okPid">—</b></div>
+        <div class="orow"><span>طريقة الدفع</span><b id="okMethod">—</b></div>
+        <div class="orow" style="margin-bottom:0"><span>الإجمالي</span><b id="okTotal">—</b></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" href="orders.html">متابعة طلباتي</a>
+        <a class="btn ghost" href="index.html">رجوع للمتجر</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-note" style="border:none;padding:0;margin:0">
+      «شحّنها» نموذج تجريبي من بنيان — للعرض فقط، بدون شحن أو دفع حقيقي. أسماء الألعاب والعلامات التجارية ملك أصحابها.
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const draft = getDraft();
+  const checkoutView = document.getElementById('checkoutView');
+  const emptyView = document.getElementById('emptyView');
+  const successView = document.getElementById('successView');
+
+  if (!draft || !gameById(draft.gameId)) {
+    checkoutView.style.display = 'none';
+    emptyView.style.display = 'block';
+    return;
+  }
+
+  const game = gameById(draft.gameId);
+  let method = 'vodafone';
+  let discount = 0;
+
+  /* summary */
+  document.getElementById('sumCover').style.background = 'linear-gradient(145deg,' + game.g1 + ',' + game.g2 + ')';
+  document.getElementById('sumCover').innerHTML = icon(game.icon);
+  document.getElementById('sumGame').textContent = game.name;
+  document.getElementById('sumPkg').textContent = draft.amount + ' · ' + game.unit;
+  document.getElementById('sumQty').textContent = draft.qty;
+  document.getElementById('sumUnit').textContent = money(draft.unitPrice);
+
+  const pidLabel = document.getElementById('pidLabel');
+  const pidHint = document.getElementById('pidHint');
+  const pidInput = document.getElementById('playerId');
+  pidLabel.textContent = game.idLabel;
+  pidHint.textContent = game.idHint;
+  pidInput.value = draft.playerId;
+
+  function subtotal() { return draft.unitPrice * draft.qty; }
+  function total() { return Math.max(0, Math.round(subtotal() * (1 - discount / 100))); }
+  function refreshTotal() {
+    document.getElementById('sumTotal').textContent = money(total());
+    const row = document.getElementById('discRow');
+    if (discount > 0) {
+      row.style.display = 'flex';
+      document.getElementById('sumDisc').textContent = '−' + money(Math.round(subtotal() * discount / 100)) + ' (' + discount + '%)';
+    } else {
+      row.style.display = 'none';
+    }
+  }
+  refreshTotal();
+
+  /* payment methods */
+  document.getElementById('payGrid').innerHTML = PAY_METHODS.map(m =>
+    '<button class="pay' + (m.id === method ? ' selected' : '') + '" data-id="' + m.id + '" type="button">' +
+    '<span class="pi">' + icon(m.icon) + '</span>' +
+    '<span><b>' + m.name + '</b><span>' + m.desc + '</span></span>' +
+    '</button>'
+  ).join('');
+  document.querySelectorAll('#payGrid .pay').forEach(b => b.onclick = () => {
+    method = b.dataset.id;
+    document.querySelectorAll('#payGrid .pay').forEach(x => x.classList.toggle('selected', x === b));
+    document.getElementById('cardFields').classList.toggle('show', method === 'card');
+  });
+
+  /* promo */
+  document.getElementById('promoBtn').onclick = () => {
+    const code = document.getElementById('promoInput').value.trim();
+    if (!code) { toast('اكتب كود الخصم'); return; }
+    const val = PROMO_CODES[code] || PROMO_CODES[code.toUpperCase()];
+    if (!val) { discount = 0; refreshTotal(); toast('الكود مش صحيح'); return; }
+    discount = val;
+    refreshTotal();
+    toast('تم تطبيق خصم ' + val + '%');
+  };
+
+  /* submit */
+  document.getElementById('placeBtn').onclick = () => {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pid = pidInput.value.trim();
+
+    if (name.length < 3) { toast('اكتب اسمك'); return; }
+    if (!/^01[0125][0-9]{8}$/.test(phone)) { toast('رقم الموبايل مش صح (01xxxxxxxxx)'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('الإيميل مش صح'); return; }
+    if (pid.length < 3) { toast('اكتب ' + game.idLabel); return; }
+    if (method === 'card') { toast('الدفع بالبطاقة مش مفعّل في النموذج'); return; }
+
+    const order = {
+      id: orderId(),
+      ts: Date.now(),
+      gameId: game.id,
+      pkg: { amount: draft.amount, price: draft.unitPrice },
+      qty: draft.qty,
+      playerId: pid,
+      customer: { name: name, email: email, phone: phone },
+      method: method,
+      total: total(),
+      status: 'pending'
+    };
+    addOrder(order);
+    clearDraft();
+
+    document.getElementById('okId').textContent = order.id;
+    document.getElementById('okGame').textContent = game.name;
+    document.getElementById('okPkg').textContent = order.pkg.amount + ' × ' + order.qty;
+    document.getElementById('okPid').textContent = pid;
+    document.getElementById('okMethod').textContent = (PAY_METHODS.find(m => m.id === method) || {}).name || method;
+    document.getElementById('okTotal').textContent = money(order.total);
+
+    checkoutView.style.display = 'none';
+    emptyView.style.display = 'none';
+    const ph = document.querySelector('.page-head'); if (ph) ph.style.display = 'none';
+    const sb = document.querySelector('.steps-bar'); if (sb) sb.style.display = 'none';
+    successView.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شحّنها — اشحن ألعابك وتطبيقاتك في دقيقة</title>
+<meta name="description" content="نموذج تجريبي من بنيان لمتجر شحن ألعاب وتطبيقات: باقات، دفع، ولوحة طلبات. لا يوجد شحن أو دفع حقيقي.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23FF6A2C'/><path d='M13 4L6.5 13H11l-1 7 6.5-9H12l1-7z' fill='%231A0D04'/></svg>">
+</head>
+<body>
+
+<div class="demo-bar">
+  نموذج تجريبي من <b>بنيان</b> <span>· للعرض فقط — مفيش شحن حقيقي ولا دفع حقيقي، والطلبات بتتحفظ على جهازك</span>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1A0D04" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8L19 10.5h-6.5l.5-8z"/></svg>
+      </span>
+      <span>شحّنها<small>SHAHNHA · DEMO STORE</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="active">المتجر</a>
+      <a href="index.html#how">طريقة الشحن</a>
+      <a href="orders.html">طلباتي</a>
+      <a href="admin.html">لوحة الطلبات</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="orders.html" title="طلباتي" aria-label="طلباتي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M3 4h2.2l2.3 11h10.3l2.2-8H6.2"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
+      </a>
+      <a class="btn" href="#shop">اشحن الآن</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><i class="dot"></i> شحن فوري · بدون انتظار</span>
+      <h1>اشحن ألعابك<br><span class="grad">في أقل من دقيقة</span></h1>
+      <p class="lead">اختار اللعبة، حدّد الباقة، اكتب الآي دي — والباقي علينا. أسعار واضحة بالجنيه المصري، وباقات لكل المستويات.</p>
+      <div class="hero-cta">
+        <a class="btn lg" href="#shop">ابدأ الشحن الآن</a>
+        <a class="btn ghost lg" href="orders.html">تتبّع طلبك</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>+20</strong><span>لعبة وتطبيق</span></div>
+        <div><strong>60 ثانية</strong><span>متوسط التسليم</span></div>
+        <div><strong>10ص – 12م</strong><span>دعم يومي</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="mini-head">
+        <span>آخر طلب في المتجر</span>
+        <span class="pill-live"><i></i> تم التسليم</span>
+      </div>
+      <div class="mini-cover" style="background:linear-gradient(140deg,#1D3B7A,#0EA5E9)">
+        <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="mc-label">ببجي موبايل · 660 UC</span>
+      </div>
+      <div class="mini-rows">
+        <div class="mini-row"><span>اللعبة</span><b>ببجي موبايل</b></div>
+        <div class="mini-row"><span>الباقة</span><b>660 UC</b></div>
+        <div class="mini-row"><span>الوقت</span><b>18 ثانية</b></div>
+      </div>
+      <div class="mini-total"><span>الإجمالي المدفوع</span><strong>880 ج.م</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop container" id="shop">
+  <div class="shop-bar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث عن لعبة أو تطبيق… (مثال: ببجي، روبلوكس، نتفليكس)" autocomplete="off">
+    </div>
+    <span class="hint">الأسعار بالجنيه المصري</span>
+  </div>
+
+  <div class="chips" id="cats"></div>
+
+  <div class="section-head">
+    <div>
+      <h2 id="sectionTitle">كل الألعاب والتطبيقات</h2>
+      <p id="sectionSub">اختار اللي تحبه وابدأ الشحن</p>
+    </div>
+    <a class="link" href="orders.html">عندك طلب؟ تابع حالته ←</a>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8L19 10.5h-6.5l.5-8z"/></svg></div>
+      <h4>تسليم فوري</h4>
+      <p>الطلب بيتنفذ تلقائيًا بعد التأكيد، من غير انتظار ولا مراجعة يدوية.</p>
+    </div>
+    <div class="feature">
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M2.5 10h19M6 14.5h4"/></svg></div>
+      <h4>دفع محلي</h4>
+      <p>فودافون كاش وإنستاباي وبطاقات، كلها بالجنيه المصري من غير تحويل عملة.</p>
+    </div>
+    <div class="feature">
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l8 3v6.1c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V5.7l8-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div>
+      <h4>ضمان الاسترداد</h4>
+      <p>لو الكود أو الشحن ما وصلش، المبلغ بيرجع كامل على المحفظة.</p>
+    </div>
+    <div class="feature">
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 1116 0v1"/><rect x="2.5" y="13" width="4.5" height="6.5" rx="2"/><rect x="17" y="13" width="4.5" height="6.5" rx="2"/></svg></div>
+      <h4>دعم حقيقي</h4>
+      <p>حد بيرد عليك من 10 الصبح لـ12 بالليل، مش بوت ولا ردود جاهزة.</p>
+    </div>
+  </div>
+
+  <div class="section-head" id="how">
+    <div>
+      <h2>الشحن في 3 خطوات</h2>
+      <p>من غير تسجيل ولا خطوات زيادة</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">الخطوة 1</div><h4>اختار اللعبة والباقة</h4><p>اضغط على اللعبة واختار الفئة اللي تناسبك من الباقات المعروضة.</p></div>
+    <div class="step"><div class="num">الخطوة 2</div><h4>اكتب آي دي اللاعب</h4><p>انسخ الآي دي من داخل اللعبة والصقه، واتأكد منه قبل الدفع.</p></div>
+    <div class="step"><div class="num">الخطوة 3</div><h4>ادفع واستلم فورًا</h4><p>اختار طريقة الدفع، وبعد التأكيد الشحن بيوصل في ثواني.</p></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:12px">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0D04" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8L19 10.5h-6.5l.5-8z"/></svg></span>
+          <span>شحّنها<small>SHAHNHA · DEMO STORE</small></span>
+        </a>
+        <p>متجر شحن ألعاب وتطبيقات — نموذج عرض من بنيان.</p>
+      </div>
+      <div>
+        <h5>المتجر</h5>
+        <a href="#shop">كل الألعاب</a>
+        <a href="#shop">تطبيقات وبث</a>
+        <a href="#shop">متاجر رقمية</a>
+      </div>
+      <div>
+        <h5>الحساب</h5>
+        <a href="orders.html">طلباتي</a>
+        <a href="admin.html">لوحة الطلبات</a>
+      </div>
+      <div>
+        <h5>مساعدة</h5>
+        <a href="#how">طريقة الشحن</a>
+        <a href="#how">الاسترداد</a>
+        <a href="#how">تواصل معنا</a>
+      </div>
+    </div>
+    <div class="footer-note">
+      <b>تنبيه:</b> «شحّنها» نموذج تجريبي (Demo) من تصميم وتطوير بنيان، معمول للعرض فقط. مفيش شحن حقيقي ولا دفع حقيقي، والطلبات بتتحفظ على جهازك. أسماء الألعاب والتطبيقات والعلامات التجارية ملك أصحابها ومذكورة للتعريف فقط، والنموذج مش تابع لأي منها. الأسعار توضيحية.
+    </div>
+  </div>
+</footer>
+
+<!-- modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head">
+      <div class="modal-cover" id="mCover"></div>
+      <div>
+        <h3 id="mTitle">—</h3>
+        <p id="mSub">—</p>
+      </div>
+      <button class="modal-close" id="mClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label">اختار الباقة</label>
+      <div class="pkg-grid" id="mPkgs"></div>
+
+      <div class="two-col">
+        <div>
+          <label class="field-label" id="mIdLabel">آي دي اللاعب</label>
+          <input class="input" id="mPlayerId" placeholder="اكتب الآي دي هنا">
+          <div class="hint note" id="mIdHint" style="margin-top:6px"></div>
+        </div>
+        <div>
+          <label class="field-label">الكمية</label>
+          <div class="qty">
+            <button type="button" id="qMinus" aria-label="تقليل">−</button>
+            <span id="mQty">1</span>
+            <button type="button" id="qPlus" aria-label="زيادة">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-total">
+        <span>الإجمالي</span>
+        <strong id="mTotal">0 ج.م</strong>
+      </div>
+      <button class="btn block lg" id="mContinue">متابعة الطلب</button>
+      <p class="note" style="margin-top:10px;text-align:center">نموذج تجريبي — مفيش شحن حقيقي ولا دفع حقيقي.</p>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  let activeCat = 'all';
+  let query = '';
+  let current = null;   // game in modal
+  let pkgIndex = 0;
+  let qty = 1;
+
+  const grid = document.getElementById('grid');
+  const cats = document.getElementById('cats');
+  const overlay = document.getElementById('overlay');
+
+  /* categories */
+  CATEGORIES.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (c.id === 'all' ? ' active' : '');
+    b.textContent = c.name;
+    b.dataset.cat = c.id;
+    b.onclick = () => {
+      activeCat = c.id;
+      document.querySelectorAll('#cats .chip').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    };
+    cats.appendChild(b);
+  });
+
+  function coverHTML(g) {
+    return '<div class="cover" style="background:linear-gradient(145deg,' + g.g1 + ',' + g.g2 + ')">' +
+      (g.hot ? '<span class="tag hot">الأكثر طلبًا</span>' : '') +
+      icon(g.icon, 'cover-icon') + '</div>';
+  }
+
+  function render() {
+    const list = GAMES.filter(g =>
+      (activeCat === 'all' || g.cat === activeCat) &&
+      (!query || g.name.toLowerCase().includes(query) || g.unit.toLowerCase().includes(query))
+    );
+    grid.innerHTML = list.map(g => {
+      const min = Math.min.apply(null, g.packages.map(p => p.price));
+      return '<button class="card" data-id="' + g.id + '">' + coverHTML(g) +
+        '<div class="card-body"><h3>' + g.name + '</h3>' +
+        '<div class="cur">' + g.unit + '</div>' +
+        '<div class="from"><b>يبدأ من ' + money(min) + '</b><span>' + g.packages.length + ' باقات</span></div>' +
+        '</div></button>';
+    }).join('') || '<div class="empty-grid">مفيش نتيجة للبحث ده. جرّب اسم تاني.</div>';
+
+    const title = activeCat === 'all' ? 'كل الألعاب والتطبيقات' : catName(activeCat);
+    document.getElementById('sectionTitle').textContent = title;
+    document.getElementById('sectionSub').textContent = list.length + ' منتج متاح للشحن';
+
+    grid.querySelectorAll('.card').forEach(c => c.onclick = () => openModal(c.dataset.id));
+  }
+
+  function openModal(id) {
+    current = gameById(id);
+    pkgIndex = 0; qty = 1;
+    const g = current;
+    document.getElementById('mCover').style.background = 'linear-gradient(145deg,' + g.g1 + ',' + g.g2 + ')';
+    document.getElementById('mCover').innerHTML = icon(g.icon);
+    document.getElementById('mTitle').textContent = g.name;
+    document.getElementById('mSub').textContent = g.unit + ' · ' + catName(g.cat);
+    document.getElementById('mIdLabel').textContent = g.idLabel;
+    document.getElementById('mIdHint').textContent = g.idHint;
+    document.getElementById('mPlayerId').value = '';
+    document.getElementById('mQty').textContent = '1';
+    renderPkgs();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function renderPkgs() {
+    document.getElementById('mPkgs').innerHTML = current.packages.map((p, i) =>
+      '<button class="pkg' + (i === pkgIndex ? ' selected' : '') + '" data-i="' + i + '">' +
+      '<b>' + p.amount + '</b>' +
+      '<span>' + money(p.price) + (p.old ? '<span class="old">' + money(p.old) + '</span>' : '') + '</span>' +
+      '</button>'
+    ).join('');
+    document.querySelectorAll('#mPkgs .pkg').forEach(b => b.onclick = () => {
+      pkgIndex = Number(b.dataset.i); renderPkgs(); updateTotal();
+    });
+    updateTotal();
+  }
+  function updateTotal() {
+    const p = current.packages[pkgIndex];
+    document.getElementById('mTotal').textContent = money(p.price * qty);
+  }
+
+  document.getElementById('qMinus').onclick = () => { if (qty > 1) { qty--; document.getElementById('mQty').textContent = qty; updateTotal(); } };
+  document.getElementById('qPlus').onclick = () => { if (qty < 10) { qty++; document.getElementById('mQty').textContent = qty; updateTotal(); } };
+
+  function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('mClose').onclick = closeModal;
+  overlay.onclick = e => { if (e.target === overlay) closeModal(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  document.getElementById('mContinue').onclick = () => {
+    const pid = document.getElementById('mPlayerId').value.trim();
+    if (pid.length < 3) {
+      toast('اكتب ' + current.idLabel + ' الأول');
+      document.getElementById('mPlayerId').focus();
+      return;
+    }
+    const p = current.packages[pkgIndex];
+    setDraft({
+      gameId: current.id, amount: p.amount, unitPrice: p.price, qty: qty,
+      playerId: pid, idLabel: current.idLabel
+    });
+    window.location.href = 'checkout.html';
+  };
+
+  document.getElementById('searchInput').oninput = e => {
+    query = e.target.value.trim().toLowerCase();
+    render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
