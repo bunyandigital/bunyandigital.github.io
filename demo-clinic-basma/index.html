@@ -34,7 +34,8 @@ h2{font-size:clamp(21px,3.2vw,27px)}
 h3{font-size:18px}
 p{margin:0 0 1em}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
-.sec{padding:52px 0}
+.sec{padding:52px 0;scroll-margin-top:84px}
+#top{scroll-margin-top:84px}
 .sec--white{background:var(--white)}
 .sec--sand{background:var(--sand)}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--teal);background:var(--teal-soft);
@@ -187,8 +188,8 @@ nav.main a:hover{background:var(--teal-soft);color:var(--teal-d)}
 .faq details:last-child{border-bottom:0}
 .faq summary{cursor:pointer;padding:16px 18px;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:10px;height:10px;border-inline-end:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg);flex:none;margin-inline-start:4px;transition:transform .15s ease}
-.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg);flex:none;margin-inline-start:4px;transition:transform .15s ease}
+.faq details[open] summary::after{transform:rotate(225deg)}
 .faq .a{padding:0 18px 18px;color:var(--ink-2);font-size:15px;line-height:1.8}
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
@@ -226,7 +227,7 @@ footer.site .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
   nav.main{display:none;position:absolute;top:68px;inset-inline:0;background:var(--white);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 14px 16px;box-shadow:var(--shadow)}
   nav.main.open{display:flex}
   nav.main a{padding:13px 10px}
-  .burger{display:inline-flex}
+  .burger{display:inline-flex;margin-inline-end:-6px}
   .hd .btn--outline{display:none}
   .logo{font-size:17px}
   .logo>span{white-space:nowrap}
@@ -362,7 +363,7 @@ footer.site .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
         <div class="summary" id="summary" aria-live="polite">لسه محتاجين الفرع والخدمة والموعد.</div>
         <div class="navrow">
           <button type="button" class="btn btn--outline" data-prev="4">السابق</button>
-          <button type="submit" class="btn btn--primary" id="submitBtn" disabled>أكّدي الميعاد</button>
+          <button type="submit" class="btn btn--primary" id="submitBtn" disabled>أكّد الميعاد</button>
         </div>
         <p class="pay-note">الدفع في العيادة. لو محتاج تغيّر الميعاد، كلّمنا على واتساب.</p>
       </div>
