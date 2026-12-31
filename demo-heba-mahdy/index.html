@@ -128,6 +128,13 @@ textarea{min-height:74px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{color:var(--bad);font-size:13.5px;margin-top:6px;display:none}
 .err.show{display:block}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--bad);box-shadow:0 0 0 4px rgba(179,38,30,.10);background:#FFF9F8}
+.field.invalid > label{color:var(--bad)}
+.upload.invalid{border-color:var(--bad);background:#FFF6F5}
+.form-error{display:none;background:#FDEDEC;border:1.5px solid #E9BDB7;border-radius:14px;padding:12px 14px;color:#8C2A22;font-size:14.5px;line-height:1.85;margin-top:14px}
+.form-error.show{display:block}
+.form-error b{display:block;margin-bottom:2px;color:#7A2019;font-size:15px}
+.form-error span{display:block}
 .pay-opt{display:grid;gap:10px}
 .pay-opt label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #EADCD3;border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:400;font-size:15px;margin:0}
 .pay-opt input{width:auto;margin-top:4px;accent-color:var(--rose-d)}
@@ -377,6 +384,7 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
             </div>
           </div>
           <div id="payError" class="bad-box hidden"></div>
+          <div class="form-error" id="payFormError"></div>
           <button class="btn btn-primary" id="payBtn" type="button" style="width:100%">تأكيد إن التحويل اتعمل</button>
         </div>
 
@@ -402,6 +410,7 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
           <b>الدفع:</b> إنستا باي قبل الميعاد، أو كاش في الفرع.<br>
           حجز إنستا باي بيفضل «بانتظار تأكيد الدفع» لحد ما الصالون يراجع صورة التحويل.
         </div>
+        <div class="form-error" id="formError"></div>
         <button class="btn btn-primary" id="confirmBtn" type="button">تأكيد الحجز</button>
         <div class="err" id="bookError" style="margin-top:10px"></div>
       </div>
@@ -605,15 +614,53 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
   function show(id,on){ $(id).classList.toggle("show", !!on); }
   function validPhone(v){ return /^01[0125][0-9]{8}$/.test(String(v).replace(/[\s-]/g,"")); }
 
-  function validate(){
-    var ok = true;
-    if($("name").value.trim().length < 2){ show("errName",true); ok=false; } else show("errName",false);
-    if(!validPhone($("phone").value)){ show("errPhone",true); ok=false; } else show("errPhone",false);
-    if(!selected()){ show("errService",true); ok=false; } else show("errService",false);
-    if(!$("date").value){ show("errDate",true); ok=false; } else show("errDate",false);
-    if(!$("time").value){ show("errTime",true); ok=false; } else show("errTime",false);
-    return ok;
+  function fieldOf(el){ return el ? el.closest(".field") : null; }
+  function mark(el, bad){ var w = fieldOf(el); if(w) w.classList.toggle("invalid", !!bad); }
+
+  function bookingErrors(){
+    var out = [];
+    var okName = $("name").value.trim().length >= 2;
+    mark($("name"), !okName);
+    if(!okName) out.push("اكتبي اسمك (حرفين على الأقل) في خانة الاسم.");
+    var okPhone = validPhone($("phone").value);
+    mark($("phone"), !okPhone);
+    if(!okPhone) out.push("اكتبي رقم موبايل صحيح: 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.");
+    var okSvc = !!selected();
+    mark($("service"), !okSvc);
+    if(!okSvc) out.push("اختاري الخدمة أو العرض من القائمة.");
+    var okDate = !!$("date").value;
+    mark($("date"), !okDate);
+    if(!okDate) out.push("اختاري اليوم من خانة اليوم.");
+    var okTime = !!$("time").value;
+    mark($("time"), !okTime);
+    if(!okTime) out.push("اختاري الميعاد (الساعة) من خانة الميعاد.");
+    return out;
   }
+
+  function paintError(boxId, list, title){
+    var box = $(boxId);
+    if(!box) return;
+    if(!list.length){ box.classList.remove("show"); box.innerHTML = ""; return; }
+    box.innerHTML = "<b>"+esc(title)+"</b>" + list.map(function(m){ return "<span>• "+esc(m)+"</span>"; }).join("");
+    box.classList.add("show");
+  }
+
+  function validate(){
+    var list = bookingErrors();
+    paintError("formError", list, "محتاجين منك الحاجات دي قبل ما نحجز:");
+    return list.length === 0;
+  }
+
+  function revalidate(){
+    if(!$("formError").classList.contains("show")) return;
+    paintError("formError", bookingErrors(), "محتاجين منك الحاجات دي قبل ما نحجز:");
+  }
+
+  ["name","phone","service","date","time"].forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", revalidate);
+    el.addEventListener("change", revalidate);
+  });
 
   function api(path, body, headers){
     var opt = {method:"POST", headers:Object.assign({"content-type":"application/json"}, headers||{})};
@@ -624,7 +671,10 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
   /* ---------- step 1 -> create booking ---------- */
   $("confirmBtn").addEventListener("click", function(){
     $("bookError").classList.remove("show");
-    if(!validate()) return;
+    if(!validate()){
+      $("formError").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
     var o = selected();
     var btn = this;
     btn.disabled = true; btn.textContent = "بنحجز…";
@@ -692,6 +742,8 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
         $("uploadTitle").textContent = "الصورة اترفعت ✓";
         $("uploadHint").textContent = "تقدري تغيّريها لو حبيتي";
         $("uploadCta").textContent = "تغيير الصورة";
+        $("uploadBox").classList.remove("invalid");
+        revalidatePay();
         show("errShot", false);
       };
       img.src = ev.target.result;
@@ -699,14 +751,40 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
     reader.readAsDataURL(f);
   });
 
+  function revalidatePay(){
+    if(!$("payFormError").classList.contains("show")) return;
+    var list = [];
+    var okImg = !!state.image;
+    $("uploadBox").classList.toggle("invalid", !okImg);
+    if(!okImg) list.push("ارفعي صورة التحويل: دوسي على «اختاري الصورة من موبايلك» واختاري سكرين شوت العملية.");
+    var okTxn = !!$("txn").value.trim();
+    mark($("txn"), !okTxn);
+    if(!okTxn) list.push("اكتبي رقم العملية من رسالة البنك أو إنستا باي.");
+    var okSender = validPhone($("sender").value);
+    mark($("sender"), !okSender);
+    if(!okSender) list.push("اكتبي الرقم اللي حوّلتي منه: 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.");
+    paintError("payFormError", list, "ناقصنا حاجات في خطوة الدفع:");
+  }
+  ["txn","sender"].forEach(function(id){ $(id).addEventListener("input", revalidatePay); });
+
   /* ---------- step 2 -> payment ---------- */
   $("payBtn").addEventListener("click", function(){
-    var ok = true;
-    if(!state.image){ show("errShot",true); ok=false; } else show("errShot",false);
-    if(!$("txn").value.trim()){ show("errTxn",true); ok=false; } else show("errTxn",false);
-    if(!validPhone($("sender").value)){ show("errSender",true); ok=false; } else show("errSender",false);
+    var list = [];
+    var okImg = !!state.image;
+    $("uploadBox").classList.toggle("invalid", !okImg);
+    if(!okImg) list.push("ارفعي صورة التحويل: دوسي على «اختاري الصورة من موبايلك» واختاري سكرين شوت العملية.");
+    var okTxn = !!$("txn").value.trim();
+    mark($("txn"), !okTxn);
+    if(!okTxn) list.push("اكتبي رقم العملية من رسالة البنك أو إنستا باي.");
+    var okSender = validPhone($("sender").value);
+    mark($("sender"), !okSender);
+    if(!okSender) list.push("اكتبي الرقم اللي حوّلتي منه: 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.");
+    paintError("payFormError", list, "ناقصنا حاجات في خطوة الدفع:");
     $("payError").classList.add("hidden");
-    if(!ok) return;
+    if(list.length){
+      $("payFormError").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
 
     var btn = this;
     btn.disabled = true; btn.textContent = "بنبعت البيانات…";
