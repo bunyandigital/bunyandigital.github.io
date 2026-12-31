@@ -9,7 +9,7 @@
 <style>
 :root{--ink:#292F30;--ink2:#4d5453;--muted:#777B78;--teal:#245B57;--teal-d:#1b4643;--teal-l:#e7efed;--line:#EAE5DC;--sand:#FAF8F3;--champ:#C6A477;--ok:#2f6b4f;--bad:#a63b32;--r:16px}
 *{box-sizing:border-box}
-body{margin:0;background:#f3efe6;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
+body{margin:0;max-width:100%;overflow-x:hidden;background:#f3efe6;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
 h1,h2,h3{margin:0 0 .5em;font-weight:800;line-height:1.3}
 h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
 a{color:var(--teal-d)}
@@ -25,11 +25,12 @@ header .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
 .tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 main{padding:20px 0 60px}
 .panel{display:none}.panel.on{display:block}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;overflow:hidden}
 .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .stat b{display:block;font-size:24px;color:var(--teal-d)}
 .stat small{color:var(--muted);font-size:13px}
+#bookingsTable{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:13px;color:var(--muted);font-weight:700;background:#fafbfa}
@@ -67,7 +68,11 @@ tr:last-child td{border-bottom:0}
   .stat-row{grid-template-columns:1fr 1fr}
   .two,.three{grid-template-columns:1fr}
   table{font-size:13.5px}
-  th:nth-child(4),td:nth-child(4){display:none}
+  th:nth-child(3),td:nth-child(3){display:none}
+  table{font-size:13px}
+  th,td{padding:8px 5px}
+  td:last-child{white-space:normal!important}
+  td:last-child .btn{margin-bottom:4px}
 }
 </style>
 </head>
