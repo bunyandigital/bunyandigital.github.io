@@ -152,7 +152,9 @@ textarea{min-height:74px;resize:vertical}
 .pay-box .line span{color:var(--muted)}
 .pay-box .line b{color:var(--plum)}
 .copy{background:var(--sand);border:1px solid var(--gold-l);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--plum)}
-.upload{border:1.5px dashed #DCC9BE;border-radius:16px;padding:18px;text-align:center;background:#FFFDFB;cursor:pointer}
+.upload{position:relative;overflow:hidden;border:1.5px dashed #DCC9BE;border-radius:16px;padding:18px;text-align:center;background:#FFFDFB;cursor:pointer}
+.upload input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;z-index:2}
+.upload .up-cta{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:linear-gradient(160deg,var(--rose),var(--rose-d));color:#fff;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:700}
 .upload.has{border-style:solid;border-color:var(--ok);background:#F4FBF7}
 .upload b{display:block;font-size:15.5px;color:var(--plum)}
 .upload span{font-size:13.5px;color:var(--muted)}
@@ -352,13 +354,15 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
           </ol>
           <div class="field">
             <label>صورة التحويل</label>
-            <label class="upload" id="uploadBox" for="shot">
+            <div class="upload" id="uploadBox">
+              <input id="shot" type="file" accept="image/*" aria-label="صورة التحويل">
               <b id="uploadTitle">ارفعي سكرين شوت التحويل</b>
-              <span id="uploadHint">PNG أو JPG — من ‏موبايلك</span>
+              <span id="uploadHint">PNG أو JPG — من موبايلك</span>
+              <div class="up-cta" id="uploadCta">اختاري الصورة من موبايلك</div>
               <img id="shotPreview" class="hidden" alt="صورة التحويل">
-            </label>
-            <input id="shot" type="file" accept="image/*" class="hidden">
+            </div>
             <div class="err" id="errShot">لازم ترفعي صورة التحويل.</div>
+            <p class="mini" style="margin-top:8px;color:var(--muted);font-size:13.5px">لو الصورة مش بترفع على موبايلك، ابعتيها على <a id="waProof" href="https://wa.me/201093337977" target="_blank" rel="noopener" style="color:var(--rose-d);font-weight:700">واتساب الصالون</a> مع مرجع الحجز.</p>
           </div>
           <div class="two">
             <div class="field">
@@ -657,6 +661,11 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
     $("payAmount").textContent = money(state.booking.price);
     $("payInsta").textContent = (CFG.settings && CFG.settings.instapay) || PHONE;
     $("payRef").textContent = state.booking.ref;
+    var wa = $("waProof");
+    if(wa){
+      var txt = "حجز جديد — إنستا باي\nالمرجع: "+state.booking.ref+"\nالاسم: "+state.booking.name+"\nالخدمة: "+state.booking.item+"\nالميعاد: "+state.booking.date+" - "+state.booking.time+"\nالإجمالي: "+state.booking.price+" ج.م\n(صورة التحويل في المرفقات)";
+      wa.href = "https://wa.me/"+PHONE+"?text="+encodeURIComponent(txt);
+    }
     $("payStep").scrollIntoView({behavior:"smooth",block:"start"});
   }
 
@@ -682,6 +691,7 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
         $("uploadBox").classList.add("has");
         $("uploadTitle").textContent = "الصورة اترفعت ✓";
         $("uploadHint").textContent = "تقدري تغيّريها لو حبيتي";
+        $("uploadCta").textContent = "تغيير الصورة";
         show("errShot", false);
       };
       img.src = ev.target.result;
@@ -765,6 +775,8 @@ footer .demo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,
     $("uploadBox").classList.remove("has");
     $("uploadTitle").textContent = "ارفعي سكرين شوت التحويل";
     $("uploadHint").textContent = "PNG أو JPG — من موبايلك";
+    $("uploadCta").textContent = "اختاري الصورة من موبايلك";
+    $("shot").value = "";
     $("doneStep").classList.add("hidden");
     $("payStep").classList.add("hidden");
     $("bookForm").classList.remove("hidden");
